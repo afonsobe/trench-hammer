@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Mercenary } from '../types/index.js';
 import { KeywordChip } from './KeywordChip.js';
 import './MercenaryInfoModal.css';
@@ -9,11 +10,12 @@ interface MercenaryInfoModalProps {
 }
 
 export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenary, onClose }) => {
+  const { t } = useTranslation();
   const hasPsychic = (mercenary.psychicPowers?.length ?? 0) > 0;
 
   return (
     <div className="merc-info-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="merc-info-panel" role="dialog" aria-modal aria-label={`${mercenary.name} info`}>
+      <div className="merc-info-panel" role="dialog" aria-modal aria-label={t('mercenaryInfo.infoLabel', { name: mercenary.name })}>
 
         {/* ── Header ───────────────────────────────────────── */}
         <div className="merc-info-header">
@@ -23,16 +25,16 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
           </div>
           <div className="merc-info-header-right">
             <div className="merc-info-glory-badge">
-              {mercenary.gloryCost} <span>Glory</span>
+              {mercenary.gloryCost} <span>{t('mercenaryInfo.glory')}</span>
             </div>
-            <button className="merc-info-close-btn" onClick={onClose} aria-label="Close">✕</button>
+            <button className="merc-info-close-btn" onClick={onClose} aria-label={t('mercenaryInfo.close')}>✕</button>
           </div>
         </div>
 
         {/* ── Stats ────────────────────────────────────────── */}
         {mercenary.stats && (
           <div className="merc-info-section">
-            <div className="merc-info-section-title">Stats</div>
+            <div className="merc-info-section-title">{t('mercenaryInfo.stats')}</div>
             <div className="merc-info-stats-row">
               {[
                 { label: 'MOVEMENT', value: mercenary.stats.movement },
@@ -62,12 +64,12 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
         {/* ── Battlekit ────────────────────────────────────── */}
         {mercenary.weapons && mercenary.weapons.length > 0 && (
           <div className="merc-info-section">
-            <div className="merc-info-section-title">Battlekit</div>
+            <div className="merc-info-section-title">{t('mercenaryInfo.battlekit')}</div>
             <table className="merc-info-weapon-table">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Profile / Rules</th>
+                  <th>{t('mercenaryInfo.name')}</th>
+                  <th>{t('mercenaryInfo.profileRules')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -85,7 +87,7 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
         {/* ── Abilities ────────────────────────────────────── */}
         {mercenary.abilities && mercenary.abilities.length > 0 && (
           <div className="merc-info-section">
-            <div className="merc-info-section-title">Abilities</div>
+            <div className="merc-info-section-title">{t('mercenaryInfo.abilities')}</div>
             <div className="merc-info-abilities">
               {mercenary.abilities.map((ab, i) => (
                 <div key={i} className="merc-info-ability">
@@ -100,7 +102,7 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
         {/* ── Psychic Powers ───────────────────────────────── */}
         {hasPsychic && (
           <div className="merc-info-section merc-info-section--psychic">
-            <div className="merc-info-section-title">Psychic Powers</div>
+            <div className="merc-info-section-title">{t('mercenaryInfo.psychicPowers')}</div>
             <div className="merc-info-abilities">
               {mercenary.psychicPowers!.map((p, i) => (
                 <div key={i} className="merc-info-ability">
@@ -119,7 +121,7 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
 
         {/* ── Footer ───────────────────────────────────────── */}
         <div className="merc-info-footer">
-          <button className="merc-info-done-btn" onClick={onClose}>Close</button>
+          <button className="merc-info-done-btn" onClick={onClose}>{t('mercenaryInfo.close')}</button>
         </div>
       </div>
     </div>

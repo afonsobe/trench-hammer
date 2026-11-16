@@ -11,6 +11,7 @@
  */
 
 import type { TacticalReport } from '../utils/tacticalAnalysis.js';
+import { useTranslation } from 'react-i18next';
 import './TacticalAnalysis.css';
 
 interface Props {
@@ -49,14 +50,15 @@ function DialBar({
   value: number;   // 0–10
   leftColor: string; rightColor: string;
 }) {
+  const { t } = useTranslation();
   const pct = Math.round((value / 10) * 100);
   // Pick dominant side label
   const label = value <= 1 ? leftLabel :
-    value <= 3 ? `${leftLabel}-Heavy` :
-    value <= 4 ? `${leftLabel}-Leaning` :
-    value <= 6 ? 'Balanced' :
-    value <= 7 ? `${rightLabel}-Leaning` :
-    value <= 9 ? `${rightLabel}-Heavy` : rightLabel;
+    value <= 3 ? t('tactical.heavyLabel', { label: leftLabel }) :
+    value <= 4 ? t('tactical.leaningLabel', { label: leftLabel }) :
+    value <= 6 ? t('tactical.balanced') :
+    value <= 7 ? t('tactical.leaningLabel', { label: rightLabel }) :
+    value <= 9 ? t('tactical.heavyLabel', { label: rightLabel }) : rightLabel;
 
   // Gradient from leftColor to rightColor
   const gradient = `linear-gradient(to right, ${leftColor}, ${rightColor})`;
@@ -78,6 +80,7 @@ function DialBar({
 // ── Main component ────────────────────────────────────────────────────────────
 
 export function TacticalAnalysis({ report, warbandName, factionName, totalPoints, onClose }: Props) {
+  const { t } = useTranslation();
   const {
     mobilityScore, durabilityScore, rangedScore, meleeScore, stealthScore, psychicScore,
     combatStyle, playstyleScore,
@@ -87,63 +90,63 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
     avgMovement, avgArmourSave,
   } = report;
 
-  const armourDisplay = avgArmourSave === 0 ? 'None' : `${avgArmourSave}`;
+  const armourDisplay = avgArmourSave === 0 ? t('tactical.none') : `${avgArmourSave}`;
 
   return (
     <div className="modal-overlay ta-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="modal-content ta-modal" role="dialog" aria-label="Tactical Analysis">
+      <div className="modal-content ta-modal" role="dialog" aria-label={t('tactical.ariaLabel')}>
 
         {/* ── Header ── */}
         <div className="ta-header">
           <div className="ta-header-left">
-            <h2 className="ta-title">⚡ Tactical Analysis</h2>
+            <h2 className="ta-title">{t('tactical.title')}</h2>
             <div className="ta-subtitle">{warbandName} · {factionName}</div>
           </div>
-          <button className="modal-close-btn ta-close" onClick={onClose} aria-label="Close">✕</button>
+          <button className="modal-close-btn ta-close" onClick={onClose} aria-label={t('tactical.close')}>✕</button>
         </div>
 
         {/* ── Summary chips ── */}
         <div className="ta-summary-row">
           <div className="ta-chip">
             <span className="ta-chip-value">{totalModels}</span>
-            <span className="ta-chip-label">Models</span>
+            <span className="ta-chip-label">{t('tactical.models')}</span>
           </div>
           <div className="ta-chip">
             <span className="ta-chip-value">{eliteCount}</span>
-            <span className="ta-chip-label">Elites</span>
+            <span className="ta-chip-label">{t('tactical.elites')}</span>
           </div>
           <div className="ta-chip">
             <span className="ta-chip-value">{troopCount}</span>
-            <span className="ta-chip-label">Troops</span>
+            <span className="ta-chip-label">{t('tactical.troops')}</span>
           </div>
           <div className="ta-chip">
             <span className="ta-chip-value">{avgMovement}"</span>
-            <span className="ta-chip-label">Avg Move</span>
+            <span className="ta-chip-label">{t('tactical.avgMove')}</span>
           </div>
           <div className="ta-chip">
             <span className="ta-chip-value">{armourDisplay}</span>
-            <span className="ta-chip-label">Avg Armour</span>
+            <span className="ta-chip-label">{t('tactical.avgArmour')}</span>
           </div>
           <div className="ta-chip">
             <span className="ta-chip-value">{totalPoints}</span>
-            <span className="ta-chip-label">pts</span>
+            <span className="ta-chip-label">{t('tactical.pts')}</span>
           </div>
         </div>
 
         {/* ── Dials ── */}
         <div className="ta-dials">
           <div className="ta-dial-section">
-            <h3 className="ta-section-title">Combat Style</h3>
+            <h3 className="ta-section-title">{t('tactical.combatStyle')}</h3>
             <DialBar
-              leftLabel="Melee" rightLabel="Ranged"
+              leftLabel={t('tactical.melee')} rightLabel={t('tactical.ranged')}
               value={combatStyle}
               leftColor="#e05050" rightColor="#4090d0"
             />
           </div>
           <div className="ta-dial-section">
-            <h3 className="ta-section-title">Playstyle</h3>
+            <h3 className="ta-section-title">{t('tactical.playstyle')}</h3>
             <DialBar
-              leftLabel="Objectives" rightLabel="Combat"
+              leftLabel={t('tactical.objectives')} rightLabel={t('tactical.combat')}
               value={playstyleScore}
               leftColor="#50a86e" rightColor="#c05020"
             />
@@ -153,13 +156,13 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
 
         {/* ── Stat bars ── */}
         <div className="ta-bars-section">
-          <h3 className="ta-section-title">Capability Ratings</h3>
-          <ScoreBar label="Mobility"    score={mobilityScore}    color="#e8a020" />
-          <ScoreBar label="Durability"  score={durabilityScore}  color="#4090d0" />
-          <ScoreBar label="Ranged"      score={rangedScore}      color="#5ab8e8" />
-          <ScoreBar label="Melee"       score={meleeScore}       color="#e05050" />
-          <ScoreBar label="Stealth"     score={stealthScore}     color="#7060b8" />
-          <ScoreBar label="Psychic"     score={psychicScore}     color="#a060e0" />
+          <h3 className="ta-section-title">{t('tactical.capabilityRatings')}</h3>
+          <ScoreBar label={t('tactical.mobility')}    score={mobilityScore}    color="#e8a020" />
+          <ScoreBar label={t('tactical.durability')}  score={durabilityScore}  color="#4090d0" />
+          <ScoreBar label={t('tactical.ranged')}      score={rangedScore}      color="#5ab8e8" />
+          <ScoreBar label={t('tactical.melee')}       score={meleeScore}       color="#e05050" />
+          <ScoreBar label={t('tactical.stealth')}     score={stealthScore}     color="#7060b8" />
+          <ScoreBar label={t('tactical.psychic')}     score={psychicScore}     color="#a060e0" />
         </div>
 
         {/* ── Body: 3 columns ── */}
@@ -167,9 +170,9 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
 
           {/* Advantages */}
           <div className="ta-column">
-            <h3 className="ta-col-title ta-col-title--good">✅ Advantages</h3>
+            <h3 className="ta-col-title ta-col-title--good">{t('tactical.advantages')}</h3>
             {advantages.length === 0
-              ? <p className="ta-empty">No notable advantages identified yet.</p>
+              ? <p className="ta-empty">{t('tactical.noAdvantages')}</p>
               : (
                 <ul className="ta-list ta-list--good">
                   {advantages.map((a, i) => <li key={i}>{a}</li>)}
@@ -180,9 +183,9 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
 
           {/* Disadvantages */}
           <div className="ta-column">
-            <h3 className="ta-col-title ta-col-title--bad">⚠️ Disadvantages</h3>
+            <h3 className="ta-col-title ta-col-title--bad">{t('tactical.disadvantages')}</h3>
             {disadvantages.length === 0
-              ? <p className="ta-empty">No notable weaknesses identified.</p>
+              ? <p className="ta-empty">{t('tactical.noWeaknesses')}</p>
               : (
                 <ul className="ta-list ta-list--bad">
                   {disadvantages.map((d, i) => <li key={i}>{d}</li>)}
@@ -193,7 +196,7 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
 
           {/* Recommendations */}
           <div className="ta-column">
-            <h3 className="ta-col-title ta-col-title--tip">🎯 Tactical Focus</h3>
+            <h3 className="ta-col-title ta-col-title--tip">{t('tactical.tacticalFocus')}</h3>
             <ul className="ta-list ta-list--tip">
               {recommendations.map((r, i) => <li key={i}>{r}</li>)}
             </ul>
@@ -203,7 +206,7 @@ export function TacticalAnalysis({ report, warbandName, factionName, totalPoints
 
         {/* ── Footer ── */}
         <div className="ta-footer">
-          <button className="ta-close-btn" onClick={onClose}>Close</button>
+          <button className="ta-close-btn" onClick={onClose}>{t('tactical.close')}</button>
         </div>
 
       </div>

@@ -4,6 +4,19 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.4] - 2026-11-16
+
+### Added
+- **Phase 3 i18n**: translated the remaining modals and panels — `QuickBuildWizard`, `TerrainGenerator`, `TacticalAnalysis`, `RulesReference`, `BattleReportLog`, `PsychicPanel`, `MutationsPanel`, `SavedArmiesModal`, `MercenaryPanel`, `UpgradePanel`, `EliteProgressionModal`, the Wargear/Mercenary/SubType/Lore/WarbandLore info modals, and the Sisterhood Path banner in `ArmyBuilder` — in both `en` and `pt-BR`.
+- Wargear slot validation messages now resolve through `i18n.t` (`wargearValidation.*`).
+
+### Fixed
+- Fixed the `BattleMode` rules button using the long label instead of the short one.
+- Removed a duplicated `.md / .thjson` suffix in the opponent paste hint.
+- Fixed the Campaign guide intro rendering literal `t()` calls, and wired the existing Patron/Exploration hint keys into `CampaignManager`.
+
+---
+
 ## [2.0.3] - 2026-11-13
 
 ### Added

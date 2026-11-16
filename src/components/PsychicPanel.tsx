@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PsychicDiscipline, SelectedPsychicPower } from '../types/index.js';
 import './PsychicPanel.css';
 
@@ -19,6 +20,7 @@ export function PsychicPanel({
   onRemove,
   onClose,
 }: PsychicPanelProps) {
+  const { t } = useTranslation();
   const [openDiscipline, setOpenDiscipline] = useState<string | null>(
     disciplines.length === 1 ? disciplines[0].id : null
   );
@@ -33,9 +35,9 @@ export function PsychicPanel({
     .reduce((sum, p) => sum + p.cost, 0);
 
   const costSummary = [
-    totalCredits > 0 ? `${totalCredits} Credits` : '',
-    totalGlory > 0 ? `${totalGlory} Glory` : '',
-  ].filter(Boolean).join(' + ') || '0 Credits';
+    totalCredits > 0 ? `${totalCredits} ${t('builder.credits')}` : '',
+    totalGlory > 0 ? `${totalGlory} ${t('builder.glory')}` : '',
+  ].filter(Boolean).join(' + ') || t('psychic.noCost');
 
   return (
     <>
@@ -46,9 +48,9 @@ export function PsychicPanel({
         <div className="psychic-panel">
           <div className="psychic-header">
             <div>
-              <h2>Psychic Powers — {unitName}</h2>
+              <h2>{t('psychic.title', { name: unitName })}</h2>
               <p className="psychic-subtitle">
-                Powers cost: <strong>{costSummary}</strong>
+                {t('psychic.powersCost')} <strong>{costSummary}</strong>
               </p>
             </div>
             <button className="btn-close" onClick={onClose}>✕</button>
@@ -59,7 +61,7 @@ export function PsychicPanel({
             {/* Selected powers summary */}
             {selectedPowers.length > 0 && (
               <div className="psychic-selected">
-                <h3>Selected Powers</h3>
+                <h3>{t('psychic.selectedPowers')}</h3>
                 <div className="psychic-selected-list">
                   {selectedPowers.map(p => (
                     <div key={p.id} className="psychic-selected-item">
@@ -68,13 +70,13 @@ export function PsychicPanel({
                         <span className="psychic-sel-disc">{p.disciplineName}</span>
                       </div>
                       <span className="psychic-sel-cost">
-                        {p.cost} {p.costCurrency === 'glory' ? 'Glory' : 'Credits'}
+                        {p.cost} {p.costCurrency === 'glory' ? t('builder.glory') : t('builder.credits')}
                       </span>
                       <button
                         className="btn-remove-psychic"
                         onClick={() => onRemove(p.id)}
                       >
-                        Remove
+                        {t('psychic.remove')}
                       </button>
                     </div>
                   ))}
@@ -125,14 +127,14 @@ export function PsychicPanel({
                               <p className="power-description">{power.description}</p>
                               <div className="power-footer">
                                 <span className="power-cost">
-                                  {power.cost} {power.costCurrency === 'glory' ? 'Glory' : 'Credits'}
+                                  {power.cost} {power.costCurrency === 'glory' ? t('builder.glory') : t('builder.credits')}
                                 </span>
                                 {selected ? (
                                   <button
                                     className="btn-power-remove"
                                     onClick={() => onRemove(power.id)}
                                   >
-                                    Remove
+                                    {t('psychic.remove')}
                                   </button>
                                 ) : (
                                   <button
@@ -148,7 +150,7 @@ export function PsychicPanel({
                                       })
                                     }
                                   >
-                                    Add
+                                    {t('psychic.add')}
                                   </button>
                                 )}
                               </div>

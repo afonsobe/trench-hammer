@@ -1493,7 +1493,7 @@ export function ArmyBuilder({
                       return (
                         <div className="sisterhood-chain-banner">
                           <div className="sisterhood-chain-title">
-                            ✝ Path of Sisterhood
+                            {t('sisterhood.title')}
                           </div>
                           <div className="sisterhood-chain-steps">
                             <span className={`sisterhood-step ${isNovitiate && !promoted ? 'sisterhood-step-active' : ''}`}>Novitiate</span>
@@ -1506,42 +1506,42 @@ export function ArmyBuilder({
                           {isNovitiate && !promoted && (
                             <div className="sisterhood-chain-info">
                               <div className="sisterhood-mission-row">
-                                <span className="sisterhood-mission-label">Missions participated:</span>
+                                <span className="sisterhood-mission-label">{t('sisterhood.missionsParticipated')}</span>
                                 <button className="sisterhood-mission-btn" onClick={() => handleChangeMissionCount(idx, -1)} disabled={missions === 0}>−</button>
                                 <span className={`sisterhood-mission-count ${missions >= 2 ? 'sisterhood-mission-ready' : ''}`}>{missions}</span>
                                 <button className="sisterhood-mission-btn" onClick={() => handleChangeMissionCount(idx, 1)}>+</button>
                               </div>
                               <div className={`sisterhood-condition ${novEligible ? 'sisterhood-condition-met' : ''}`}>
-                                {novEligible ? '✅' : '⏳'} Promote after <strong>2 missions</strong>, OR a <strong>Glorious Deed</strong>, OR taking an <strong>Elite Out of Action</strong>
+                                {novEligible ? '✅' : '⏳'} {t('sisterhood.promoteAfter')} <strong>{t('sisterhood.twoMissions')}</strong>{t('sisterhood.orGloriousDeed')} <strong>{t('sisterhood.gloriousDeed')}</strong>{t('sisterhood.orTakingAn')} <strong>{t('sisterhood.eliteOoa')}</strong>
                               </div>
-                              <div className="sisterhood-note">After promotion: must equip Power Armour (40 cr) before next mission. Uses Battle Sister cost (75 cr) for mission limits.</div>
+                              <div className="sisterhood-note">{t('sisterhood.promotionNote')}</div>
                             </div>
                           )}
                           {/* Novitiate already promoted */}
                           {isNovitiate && promoted && (
                             <div className="sisterhood-chain-info">
-                              <div className="sisterhood-condition sisterhood-condition-met">✅ Promoted — now counts as Battle Sister. Equip Power Armour if not yet done.</div>
-                              <div className="sisterhood-note">⭐ Retains <strong style={{color:'#e0c0f0'}}>Impetuous Fervor</strong> permanently — unique to sisters promoted from the Novitiate.</div>
+                              <div className="sisterhood-condition sisterhood-condition-met">{t('sisterhood.promoted')}</div>
+                              <div className="sisterhood-note">{t('sisterhood.retainsBefore')} <strong style={{color:'#e0c0f0'}}>{t('sisterhood.impetuousFervor')}</strong> {t('sisterhood.retainsAfter')}</div>
                             </div>
                           )}
                           {/* Battle Sister: demotion condition */}
                           {isSister && (
                             <div className="sisterhood-chain-info">
-                              <div className="sisterhood-condition">⚠ Can be demoted to Repentia if a <strong>Morale test was failed</strong> in battle (up to 2 Battle Sisters that were not taken Out of Action). Use the Upgrades panel to apply a "Penitence" marker to track this.</div>
+                              <div className="sisterhood-condition">{t('sisterhood.demoteBefore')} <strong>{t('sisterhood.moraleFailed')}</strong> {t('sisterhood.demoteAfter')}</div>
                             </div>
                           )}
                           {/* Repentia: not yet promoted */}
                           {isRepentia && !repPromoted && (
                             <div className="sisterhood-chain-info">
-                              <div className="sisterhood-condition">⏳ Return to Battle Sister by scoring a <strong>Glorious Deed</strong> OR taking an <strong>Elite Out of Action</strong>. Use Upgrades → <em>Promoted to Battle Sister (Repentance)</em> to apply.</div>
-                              <div className="sisterhood-note">Costs 20 cr for Power Armour (or use existing suit from armoury). Permanently gains NEGATE FEAR.</div>
+                              <div className="sisterhood-condition">{t('sisterhood.returnBefore')} <strong>{t('sisterhood.gloriousDeed')}</strong>{t('sisterhood.orTakingAn')} <strong>{t('sisterhood.eliteOoa')}</strong>{t('sisterhood.returnAfter')} <em>{t('sisterhood.promotedRepentance')}</em> {t('sisterhood.returnTail')}</div>
+                              <div className="sisterhood-note">{t('sisterhood.repentiaNote')}</div>
                             </div>
                           )}
                           {/* Repentia already promoted back */}
                           {isRepentia && repPromoted && (
                             <div className="sisterhood-chain-info">
-                              <div className="sisterhood-condition sisterhood-condition-met">✅ Redeemed — now counts as Battle Sister. Equip Power Armour if not yet done.</div>
-                              <div className="sisterhood-note">⭐ Permanently gains <strong style={{color:'#e0c0f0'}}>NEGATE FEAR</strong> (replaces Penitence of Cowardice — she can never be demoted again).</div>
+                              <div className="sisterhood-condition sisterhood-condition-met">{t('sisterhood.redeemed')}</div>
+                              <div className="sisterhood-note">{t('sisterhood.gainsBefore')} <strong style={{color:'#e0c0f0'}}>{t('sisterhood.negateFear')}</strong> {t('sisterhood.gainsAfter')}</div>
                             </div>
                           )}
                         </div>

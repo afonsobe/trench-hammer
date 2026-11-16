@@ -219,7 +219,7 @@ function UnitCard({
                   <td><span className={`weapon-type-badge type-${w.type}`}>{weaponTypeLabel(w)}</span></td>
                   <td>{weaponRangeLabel(w)}</td>
                   <td className="keywords-cell"><KeywordList keywords={w.keywords} /></td>
-                  <td><button className="btn-wg-eye" title={`View ${w.name} details`} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
+                  <td><button className="btn-wg-eye" title={t('wargear.viewDetails', { name: w.name })} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
                 </tr>
               ))}
             </tbody>
@@ -243,7 +243,7 @@ function UnitCard({
               <li key={g.id}>
                 <strong>{g.name}.</strong>{' '}
                 {g.description ?? (g.keywords.length ? <KeywordList keywords={g.keywords} /> : '')}
-                <button className="btn-wg-eye btn-wg-eye-inline" title={`View ${g.name} details`} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
+                <button className="btn-wg-eye btn-wg-eye-inline" title={t('wargear.viewDetails', { name: g.name })} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
               </li>
             ))}
           </ul>
@@ -265,7 +265,7 @@ function UnitCard({
                   <td><span className={`weapon-type-badge type-${w.type}`}>{weaponTypeLabel(w)}</span></td>
                   <td>{weaponRangeLabel(w)}</td>
                   <td className="keywords-cell"><KeywordList keywords={w.keywords} /></td>
-                  <td><button className="btn-wg-eye" title={`View ${w.name} details`} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
+                  <td><button className="btn-wg-eye" title={t('wargear.viewDetails', { name: w.name })} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
                 </tr>
               ))}
             </tbody>
@@ -282,7 +282,7 @@ function UnitCard({
               <li key={sw.id}>
                 <strong>{g.name}.</strong>{' '}
                 {g.description ?? (g.keywords.length ? <KeywordList keywords={g.keywords} /> : '')}
-                <button className="btn-wg-eye btn-wg-eye-inline" title={`View ${g.name} details`} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
+                <button className="btn-wg-eye btn-wg-eye-inline" title={t('wargear.viewDetails', { name: g.name })} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
               </li>
             ))}
           </ul>
@@ -765,7 +765,7 @@ export function BattleMode({
                 {t('battle.battleReport')}
               </button>
               <button className="bm-rules-ref-btn" onClick={() => setShowRulesReference(true)} title={t('battle.quickRules')}>
-                {t('battle.rules')}
+                {t('battle.rulesShort')}
               </button>
               <button className="bm-print-btn" onClick={handlePrint} title={t('battle.print')}>
                 {t('battle.printShort')}
@@ -871,7 +871,7 @@ export function BattleMode({
             {matchupTab === 'paste' && (
               <div className="bm-matchup-paste">
                 <p className="bm-matchup-hint">
-                  {t('battle.pasteHint')} <code>.md</code> / <code>.thjson</code> roster file.
+                  {t('battle.pasteHint')}
                 </p>
                 <textarea
                   className="bm-matchup-textarea"

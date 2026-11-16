@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import './MercenaryPanel.css';
 import { WarbandMercenary } from '../types/index';
 import { Mercenary } from '../types/index';
@@ -34,6 +35,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
   onGloryLimitChange,
   onClose,
 }) => {
+  const { t } = useTranslation();
   const [search, setSearch] = useState('');
   const [infoMerc, setInfoMerc] = useState<Mercenary | null>(null);
   const [pickingOptionForMercId, setPickingOptionForMercId] = useState<string | null>(null);
@@ -129,14 +131,14 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
   return (
     <>
     <div className="mercenary-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="mercenary-panel" role="dialog" aria-modal aria-label="Hire Mercenaries">
+      <div className="mercenary-panel" role="dialog" aria-modal aria-label={t('mercenaries.title')}>
         {/* ── Header ── */}
         <div className="mercenary-header">
           <div className="mercenary-header-left">
-            <h2>Hire Mercenaries</h2>
-            <p>Mercenaries are paid in Glory, not Credits.</p>
+            <h2>{t('mercenaries.title')}</h2>
+            <p>{t('mercenaries.paidNote')}</p>
             <div className="mercenary-limit-row">
-              <label htmlFor="glory-cap">Glory cap:</label>
+              <label htmlFor="glory-cap">{t('mercenaries.gloryCap')}</label>
               <input
                 id="glory-cap"
                 type="number"
@@ -144,21 +146,21 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                 max={999}
                 step={1}
                 value={gloryLimit === 0 ? '' : gloryLimit}
-                placeholder="none"
+                placeholder={t('mercenaries.nonePlaceholder')}
                 onChange={(e) => {
                   const v = parseInt(e.target.value, 10);
                   onGloryLimitChange(isNaN(v) ? 0 : Math.max(0, v));
                 }}
               />
-              <span>{gloryLimit > 0 ? `(${currentGlory} / ${gloryLimit} Glory)` : '(no cap)'}</span>
+              <span>{gloryLimit > 0 ? `(${t('mercenaries.capValue', { current: currentGlory, limit: gloryLimit })})` : t('mercenaries.noCap')}</span>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <div className={`mercenary-glory-badge${overLimit ? ' over-limit' : ''}`}>
-              ⚔ {mercGlory} Glory
+              ⚔ {mercGlory} {t('mercenaries.glory')}
             </div>
-            <button className="mercenary-close-btn" onClick={onClose} aria-label="Close">
+            <button className="mercenary-close-btn" onClick={onClose} aria-label={t('savedArmies.close')}>
               ✕
             </button>
           </div>
@@ -166,12 +168,12 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
 
         {/* ── Toolbar ── */}
         <div className="mercenary-toolbar">
-          <label htmlFor="merc-search">Search:</label>
+          <label htmlFor="merc-search">{t('mercenaries.search')}</label>
           <input
             id="merc-search"
             className="mercenary-search"
             type="text"
-            placeholder="Filter mercenaries…"
+            placeholder={t('mercenaries.filterPlaceholder')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -218,15 +220,15 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                           <button
                             className="merc-info-btn"
                             onClick={() => setInfoMerc(merc)}
-                            aria-label={`View ${merc.name} details`}
-                            title="View details"
+                            aria-label={t('mercenaries.viewDetailsAria', { name: merc.name })}
+                            title={t('mercenaries.viewDetails')}
                           >
                             ℹ
                           </button>
                         ) : <span className="merc-info-placeholder" />}
 
                         <div className="merc-glory-cost">
-                          {merc.gloryCost}<span> Glory</span>
+                          {merc.gloryCost}<span> {t('mercenaries.glory')}</span>
                         </div>
 
                         {/* Options toggle button — always visible when merc has choices */}
@@ -234,9 +236,9 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                           <button
                             className={`merc-options-toggle${isPicking ? ' active' : ''}${chosenOption ? ' chosen' : ''}`}
                             onClick={() => setPickingOptionForMercId(isPicking ? null : merc.id)}
-                            title={chosenOption ? `Chosen: ${chosenOption.label}` : (merc.recruitPrompt ?? 'Choose an option')}
+                            title={chosenOption ? t('mercenaries.chosen', { label: chosenOption.label }) : (merc.recruitPrompt ?? t('mercenaries.chooseOption'))}
                           >
-                            {chosenOption ? `⚙ ${chosenOption.label}` : '⚙ Choose…'}
+                            {chosenOption ? `⚙ ${chosenOption.label}` : t('mercenaries.chooseCta')}
                           </button>
                         ) : null}
 
@@ -245,7 +247,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                             className="merc-count-btn"
                             onClick={() => handleRemove(merc)}
                             disabled={count === 0}
-                            aria-label={`Remove ${merc.name}`}
+                            aria-label={t('mercenaries.removeAria', { name: merc.name })}
                           >
                             −
                           </button>
@@ -260,7 +262,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                               }
                             }}
                             disabled={atMax}
-                            aria-label={`Add ${merc.name}`}
+                            aria-label={t('mercenaries.addAria', { name: merc.name })}
                           >
                             +
                           </button>
@@ -270,7 +272,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                       {/* Inline option picker — expands below when open */}
                       {isPicking && merc.recruitOptions && (
                         <div className="merc-option-picker">
-                          <span className="merc-option-prompt">{merc.recruitPrompt ?? 'Choose an option:'}</span>
+                          <span className="merc-option-prompt">{merc.recruitPrompt ?? `${t('mercenaries.chooseOption')}:`}</span>
                           <div className="merc-option-buttons">
                             {merc.recruitOptions.map((opt) => (
                               <button
@@ -291,14 +293,14 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                                   }
                                 }}
                               >
-                                {opt.label}{opt.gloryCostModifier ? ` (+${opt.gloryCostModifier} Glory)` : ''}
+                                {opt.label}{opt.gloryCostModifier ? ` ${t('mercenaries.optionGlory', { cost: opt.gloryCostModifier })}` : ''}
                               </button>
                             ))}
                             <button
                               className="merc-option-cancel"
                               onClick={() => setPickingOptionForMercId(null)}
                             >
-                              Cancel
+                              {t('mercenaries.cancel')}
                             </button>
                           </div>
                         </div>
@@ -315,16 +317,16 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
         <div className="mercenary-footer">
           <div className="mercenary-footer-stats">
             <div className={`mercenary-footer-total${overLimit ? ' over-limit' : ''}`}>
-              {mercGlory} Glory spent on mercenaries
-              {gloryLimit > 0 && ` / ${gloryLimit} cap`}
-              {overLimit && ' — OVER LIMIT'}
+              {t('mercenaries.spent', { glory: mercGlory })}
+              {gloryLimit > 0 && t('mercenaries.capSuffix', { limit: gloryLimit })}
+              {overLimit && ` ${t('mercenaries.overLimit')}`}
             </div>
             <div className="mercenary-footer-count">
-              {totalHired} mercenari{totalHired === 1 ? 'y' : 'es'} hired
+              {t('mercenaries.hired', { count: totalHired })}
             </div>
           </div>
           <button className="mercenary-done-btn" onClick={onClose}>
-            Done
+            {t('mercenaries.done')}
           </button>
         </div>
       </div>

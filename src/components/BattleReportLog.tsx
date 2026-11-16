@@ -6,6 +6,7 @@
  */
 
 import { useState, useId } from 'react';
+import { useTranslation } from 'react-i18next';
 import type {
   BattleReport, BattleTurn, BattleActivation, BattleAction,
   ActionType, ArmySide, AttackRoll, AttackOutcome,
@@ -30,25 +31,25 @@ function uid(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-const ACTION_TYPE_LABELS: Record<ActionType, string> = {
-  dash:         '🏃 Dash',
-  ranged_attack:'🔫 Ranged Attack',
-  melee_attack: '⚔ Melee Attack',
-  charge:       '⚡ Charge',
-  climb:        '🧗 Climb / Jump',
-  hide:         '🫥 Hide',
-  rally:        '📯 Rally',
-  psychic:      '🔮 Psychic',
-  other:        '✏ Other',
-};
+const ACTION_TYPE_KEYS = {
+  dash:          'battleReport.action.dash',
+  ranged_attack: 'battleReport.action.rangedAttack',
+  melee_attack:  'battleReport.action.meleeAttack',
+  charge:        'battleReport.action.charge',
+  climb:         'battleReport.action.climb',
+  hide:          'battleReport.action.hide',
+  rally:         'battleReport.action.rally',
+  psychic:       'battleReport.action.psychic',
+  other:         'battleReport.action.other',
+} as const;
 
-const OUTCOME_LABELS: Record<AttackOutcome, string> = {
-  hit:           'HIT',
-  critical:      'CRITICAL',
-  miss:          'MISS',
-  down:          'DOWN',
-  out_of_action: 'OUT OF ACTION',
-};
+const OUTCOME_KEYS = {
+  hit:           'battleReport.outcome.hit',
+  critical:      'battleReport.outcome.critical',
+  miss:          'battleReport.outcome.miss',
+  down:          'battleReport.outcome.down',
+  out_of_action: 'battleReport.outcome.outOfAction',
+} as const;
 
 const OUTCOME_CLASS: Record<AttackOutcome, string> = {
   hit:           'brlog-roll--hit',
@@ -70,6 +71,7 @@ function AttackRollRow({
   onUpdate: (r: AttackRoll) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="brlog-roll-row">
       <span className="brlog-roll-index">#{roll.index}</span>
@@ -79,14 +81,14 @@ function AttackRollRow({
         value={roll.outcome}
         onChange={e => onUpdate({ ...roll, outcome: e.target.value as AttackOutcome })}
       >
-        {(Object.keys(OUTCOME_LABELS) as AttackOutcome[]).map(o => (
-          <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>
+        {(Object.keys(OUTCOME_KEYS) as AttackOutcome[]).map(o => (
+          <option key={o} value={o}>{t(OUTCOME_KEYS[o])}</option>
         ))}
       </select>
 
       {roll.outcome !== 'miss' && (
         <>
-          <label className="brlog-roll-label">Injury:</label>
+          <label className="brlog-roll-label">{t('battleReport.injury')}</label>
           <input
             type="number"
             className="brlog-roll-num"
@@ -95,7 +97,7 @@ function AttackRollRow({
             value={roll.injuryRoll ?? ''}
             onChange={e => onUpdate({ ...roll, injuryRoll: e.target.value ? parseInt(e.target.value) : undefined })}
           />
-          <label className="brlog-roll-label">Mod:</label>
+          <label className="brlog-roll-label">{t('battleReport.mod')}</label>
           <input
             type="number"
             className="brlog-roll-num brlog-roll-num--mod"
@@ -104,7 +106,7 @@ function AttackRollRow({
             value={roll.injuryModifier ?? ''}
             onChange={e => onUpdate({ ...roll, injuryModifier: e.target.value ? parseInt(e.target.value) : undefined })}
           />
-          <label className="brlog-roll-label">+BM:</label>
+          <label className="brlog-roll-label">{t('battleReport.bm')}</label>
           <input
             type="number"
             className="brlog-roll-num brlog-roll-num--bm"
@@ -119,12 +121,12 @@ function AttackRollRow({
       <input
         type="text"
         className="brlog-roll-note"
-        placeholder="note…"
+        placeholder={t('battleReport.notePlaceholder')}
         value={roll.note ?? ''}
         onChange={e => onUpdate({ ...roll, note: e.target.value || undefined })}
       />
 
-      <button className="brlog-remove-btn" onClick={onRemove} title="Remove roll">✕</button>
+      <button className="brlog-remove-btn" onClick={onRemove} title={t('battleReport.removeRoll')}>✕</button>
     </div>
   );
 }
@@ -139,6 +141,7 @@ function ActionEditor({
   onUpdate: (a: BattleAction) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   const isAttack = action.type === 'ranged_attack' || action.type === 'melee_attack';
   const needsRoll = action.type !== 'other' && action.type !== 'dash';
 
@@ -163,15 +166,15 @@ function ActionEditor({
   return (
     <div className="brlog-action">
       <div className="brlog-action-header">
-        <span className="brlog-action-index">Action {action.index}</span>
+        <span className="brlog-action-index">{t('battleReport.actionIndex', { index: action.index })}</span>
 
         <select
           className="brlog-action-type"
           value={action.type}
           onChange={e => onUpdate({ ...action, type: e.target.value as ActionType, attackRolls: [] })}
         >
-          {(Object.entries(ACTION_TYPE_LABELS) as [ActionType, string][]).map(([k, v]) => (
-            <option key={k} value={k}>{v}</option>
+          {(Object.keys(ACTION_TYPE_KEYS) as ActionType[]).map(k => (
+            <option key={k} value={k}>{t(ACTION_TYPE_KEYS[k])}</option>
           ))}
         </select>
 
@@ -181,14 +184,14 @@ function ActionEditor({
             value={action.rollResult ?? ''}
             onChange={e => onUpdate({ ...action, rollResult: e.target.value as BattleAction['rollResult'] || undefined })}
           >
-            <option value="">— result —</option>
-            <option value="success">✓ Succeeded</option>
-            <option value="critical">✦ Critical</option>
-            <option value="failure">✗ Failed</option>
+            <option value="">{t('battleReport.resultPlaceholder')}</option>
+            <option value="success">{t('battleReport.succeeded')}</option>
+            <option value="critical">{t('battleReport.critical')}</option>
+            <option value="failure">{t('battleReport.failed')}</option>
           </select>
         )}
 
-        <button className="brlog-remove-btn" onClick={onRemove} title="Remove action">✕</button>
+        <button className="brlog-remove-btn" onClick={onRemove} title={t('battleReport.removeAction')}>✕</button>
       </div>
 
       {/* Attack-specific fields */}
@@ -197,21 +200,21 @@ function ActionEditor({
           <input
             type="text"
             className="brlog-input brlog-input--weapon"
-            placeholder="Weapon name…"
+            placeholder={t('battleReport.weaponName')}
             value={action.weaponName ?? ''}
             onChange={e => onUpdate({ ...action, weaponName: e.target.value || undefined })}
           />
           <input
             type="text"
             className="brlog-input brlog-input--profile"
-            placeholder='Profile, e.g. 24", AUTOMATIC 2, ASSAULT'
+            placeholder={t('battleReport.profilePlaceholder')}
             value={action.weaponProfile ?? ''}
             onChange={e => onUpdate({ ...action, weaponProfile: e.target.value || undefined })}
           />
           <input
             type="text"
             className="brlog-input brlog-input--target"
-            placeholder="Target model…"
+            placeholder={t('battleReport.targetModel')}
             value={action.targetName ?? ''}
             onChange={e => onUpdate({ ...action, targetName: e.target.value || undefined })}
           />
@@ -219,7 +222,7 @@ function ActionEditor({
             <input
               type="number"
               className="brlog-input brlog-input--dist"
-              placeholder='Dist "'
+              placeholder={t('battleReport.distPlaceholder')}
               min={0}
               value={action.targetDistance ?? ''}
               onChange={e => onUpdate({ ...action, targetDistance: e.target.value ? parseFloat(e.target.value) : undefined })}
@@ -231,7 +234,7 @@ function ActionEditor({
       {/* Description / free text */}
       <textarea
         className="brlog-action-desc"
-        placeholder={isAttack ? 'Additional notes…' : 'Describe what happened…'}
+        placeholder={isAttack ? t('battleReport.notesPlaceholder') : t('battleReport.describePlaceholder')}
         value={action.description}
         onChange={e => onUpdate({ ...action, description: e.target.value })}
         rows={2}
@@ -249,7 +252,7 @@ function ActionEditor({
             />
           ))}
           <button className="brlog-add-roll-btn" onClick={addRoll}>
-            + Add Roll
+            {t('battleReport.addRoll')}
           </button>
         </div>
       )}
@@ -271,6 +274,7 @@ function ActivationEditor({
   onUpdate: (a: BattleActivation) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
 
   const addAction = () => {
@@ -302,19 +306,19 @@ function ActivationEditor({
     <div className={`brlog-activation ${sideClass}`}>
       <div className="brlog-activation-header" onClick={() => setCollapsed(c => !c)}>
         <span className="brlog-activation-collapse">{collapsed ? '▶' : '▼'}</span>
-        <span className="brlog-activation-num">Activation {activation.index}</span>
+        <span className="brlog-activation-num">{t('battleReport.activationIndex', { index: activation.index })}</span>
         <span className="brlog-activation-side">
-          {activation.armySide === 'player' ? '⚔ Your Army' : '🛡 Opponent'}
+          {activation.armySide === 'player' ? t('battleReport.sidePlayer') : t('battleReport.sideOpponent')}
         </span>
         <span className="brlog-activation-model">
           {activation.customModelName || activation.modelName || '—'}
           {activation.armyName ? ` (${activation.armyName})` : ''}
         </span>
-        <span className="brlog-activation-actions-count">{activation.actions.length} action{activation.actions.length !== 1 ? 's' : ''}</span>
+        <span className="brlog-activation-actions-count">{t('battleReport.actionCount', { count: activation.actions.length })}</span>
         <button
           className="brlog-remove-btn brlog-remove-btn--activation"
           onClick={e => { e.stopPropagation(); onRemove(); }}
-          title="Remove activation"
+          title={t('battleReport.removeActivation')}
         >✕</button>
       </div>
 
@@ -327,14 +331,14 @@ function ActivationEditor({
               value={activation.armySide}
               onChange={e => onUpdate({ ...activation, armySide: e.target.value as ArmySide })}
             >
-              <option value="player">⚔ Your Army</option>
-              <option value="opponent">🛡 Opponent</option>
+              <option value="player">{t('battleReport.sidePlayer')}</option>
+              <option value="opponent">{t('battleReport.sideOpponent')}</option>
             </select>
 
             <input
               type="text"
               className="brlog-input"
-              placeholder="Army / warband name"
+              placeholder={t('battleReport.armyName')}
               value={activation.armyName}
               onChange={e => onUpdate({ ...activation, armyName: e.target.value })}
             />
@@ -346,9 +350,9 @@ function ActivationEditor({
                 value={activation.modelName}
                 onChange={e => onUpdate({ ...activation, modelName: e.target.value, customModelName: undefined })}
               >
-                <option value="">— pick model —</option>
+                <option value="">{t('battleReport.pickModel')}</option>
                 {allModels.map(m => <option key={m} value={m}>{m}</option>)}
-                <option value="__custom__">✏ Enter manually…</option>
+                <option value="__custom__">{t('battleReport.enterManually')}</option>
               </select>
             ) : null}
 
@@ -356,7 +360,7 @@ function ActivationEditor({
               <input
                 type="text"
                 className="brlog-input"
-                placeholder="Model name"
+                placeholder={t('battleReport.modelName')}
                 value={activation.customModelName ?? ''}
                 onChange={e => onUpdate({ ...activation, customModelName: e.target.value })}
               />
@@ -367,7 +371,7 @@ function ActivationEditor({
           <input
             type="text"
             className="brlog-input brlog-input--note"
-            placeholder="Activation note (optional)…"
+            placeholder={t('battleReport.activationNote')}
             value={activation.note ?? ''}
             onChange={e => onUpdate({ ...activation, note: e.target.value || undefined })}
           />
@@ -385,7 +389,7 @@ function ActivationEditor({
           </div>
 
           <button className="brlog-add-action-btn" onClick={addAction}>
-            + Add Action
+            {t('battleReport.addAction')}
           </button>
         </div>
       )}
@@ -411,6 +415,7 @@ function TurnPanel({
   onUpdate: (t: BattleTurn) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
 
   const addActivation = (side: ArmySide) => {
@@ -441,12 +446,12 @@ function TurnPanel({
     <div className="brlog-turn">
       <div className="brlog-turn-header" onClick={() => setCollapsed(c => !c)}>
         <span className="brlog-turn-collapse">{collapsed ? '▶' : '▼'}</span>
-        <h3 className="brlog-turn-title">Turn {turn.turnNumber}</h3>
-        <span className="brlog-turn-count">{turn.activations.length} activation{turn.activations.length !== 1 ? 's' : ''}</span>
+        <h3 className="brlog-turn-title">{t('battleReport.turnIndex', { turn: turn.turnNumber })}</h3>
+        <span className="brlog-turn-count">{t('battleReport.activationCount', { count: turn.activations.length })}</span>
         <button
           className="brlog-remove-btn brlog-remove-btn--turn"
           onClick={e => { e.stopPropagation(); onRemove(); }}
-          title="Remove turn"
+          title={t('battleReport.removeTurn')}
         >✕</button>
       </div>
 
@@ -456,7 +461,7 @@ function TurnPanel({
           <input
             type="text"
             className="brlog-input brlog-input--turn-note"
-            placeholder="Turn note, e.g. Priority: Thousand Sons…"
+            placeholder={t('battleReport.turnNote')}
             value={turn.note ?? ''}
             onChange={e => onUpdate({ ...turn, note: e.target.value || undefined })}
           />
@@ -481,13 +486,13 @@ function TurnPanel({
               className="brlog-add-activation-btn brlog-add-activation-btn--player"
               onClick={() => addActivation('player')}
             >
-              + Your Activation
+              {t('battleReport.addYourActivation')}
             </button>
             <button
               className="brlog-add-activation-btn brlog-add-activation-btn--opponent"
               onClick={() => addActivation('opponent')}
             >
-              + Opponent Activation
+              {t('battleReport.addOpponentActivation')}
             </button>
           </div>
         </div>
@@ -499,6 +504,7 @@ function TurnPanel({
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function BattleReportLog({ report, onChange, playerModels, opponentModels }: Props) {
+  const { t } = useTranslation();
   const formId = useId();
 
   const addTurn = () => {
@@ -549,7 +555,7 @@ export function BattleReportLog({ report, onChange, playerModels, opponentModels
             id={`${formId}-mission`}
             type="text"
             className="brlog-input brlog-input--mission"
-            placeholder="Mission / scenario name (optional)…"
+            placeholder={t('battleReport.missionPlaceholder')}
             value={report.missionName ?? ''}
             onChange={e => onChange({ ...report, missionName: e.target.value || undefined })}
           />
@@ -557,25 +563,25 @@ export function BattleReportLog({ report, onChange, playerModels, opponentModels
             id={`${formId}-outcome`}
             type="text"
             className="brlog-input brlog-input--outcome"
-            placeholder="Battle outcome, e.g. Victory — held 3 objectives…"
+            placeholder={t('battleReport.outcomePlaceholder')}
             value={report.outcome ?? ''}
             onChange={e => onChange({ ...report, outcome: e.target.value || undefined })}
           />
         </div>
         <div className="brlog-report-stats">
-          <span className="brlog-report-stat">{report.turns.length} turn{report.turns.length !== 1 ? 's' : ''}</span>
-          <span className="brlog-report-stat">{totalActivations} activation{totalActivations !== 1 ? 's' : ''}</span>
-          <span className="brlog-report-stat">{totalActions} action{totalActions !== 1 ? 's' : ''}</span>
+          <span className="brlog-report-stat">{t('battleReport.turnCount', { count: report.turns.length })}</span>
+          <span className="brlog-report-stat">{t('battleReport.activationCount', { count: totalActivations })}</span>
+          <span className="brlog-report-stat">{t('battleReport.actionCount', { count: totalActions })}</span>
         </div>
-        <button className="brlog-export-btn" onClick={handleExport} title="Download battle report as text file">
-          ⬇ Export Report
+        <button className="brlog-export-btn" onClick={handleExport} title={t('battleReport.exportTitle')}>
+          {t('battleReport.export')}
         </button>
       </div>
 
       {/* Army name row */}
       <div className="brlog-army-names">
         <div className="brlog-army-name brlog-army-name--player">
-          <label>Your Army</label>
+          <label>{t('battleReport.yourArmy')}</label>
           <input
             type="text"
             className="brlog-input"
@@ -583,9 +589,9 @@ export function BattleReportLog({ report, onChange, playerModels, opponentModels
             onChange={e => onChange({ ...report, playerArmyName: e.target.value })}
           />
         </div>
-        <div className="brlog-army-name brlog-army-name--vs">VS</div>
+        <div className="brlog-army-name brlog-army-name--vs">{t('battleReport.vs')}</div>
         <div className="brlog-army-name brlog-army-name--opponent">
-          <label>Opponent Army</label>
+          <label>{t('battleReport.opponentArmy')}</label>
           <input
             type="text"
             className="brlog-input"
@@ -599,7 +605,7 @@ export function BattleReportLog({ report, onChange, playerModels, opponentModels
       <div className="brlog-turns">
         {report.turns.length === 0 && (
           <div className="brlog-empty">
-            No turns yet. Click <strong>+ Add Turn</strong> to begin recording the battle.
+            {t('battleReport.emptyStart')} <strong>{t('battleReport.emptyStrong')}</strong> {t('battleReport.emptyTail')}
           </div>
         )}
         {report.turns.map((turn, i) => (
@@ -617,7 +623,7 @@ export function BattleReportLog({ report, onChange, playerModels, opponentModels
       </div>
 
       <button className="brlog-add-turn-btn" onClick={addTurn}>
-        + Add Turn {report.turns.length + 1}
+        {t('battleReport.addTurn', { number: report.turns.length + 1 })}
       </button>
     </div>
   );

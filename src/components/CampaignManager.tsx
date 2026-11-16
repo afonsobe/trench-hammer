@@ -206,7 +206,7 @@ export function CampaignManager({
                     <span className="campaign-stat-value">{campaign.gameNumber}</span>
                     <button onClick={() => update({ gameNumber: Math.min(12, campaign.gameNumber + 1) })}>+</button>
                   </div>
-                  <div className="campaign-stat-sub">{missionTable.label} bracket</div>
+                  <div className="campaign-stat-sub">{t('campaign.bracket', { label: missionTable.label })}</div>
                 </div>
 
                 <div className="campaign-stat">
@@ -310,7 +310,7 @@ export function CampaignManager({
           {activeTab === 'exploration' && (
             <div className="campaign-exploration">
               <div className="campaign-section">
-                <h3>Exploration — {t('campaign.exploration')} {explorationDiceCount} {t('campaign.dice')}</h3>
+                <h3>{t('campaign.exploration')} {explorationDiceCount} {t('campaign.dice')}</h3>
                 <p className="campaign-hint">
                   {t('campaign.availableTables')} {availableTables.map(t => EXPLORATION_TABLES[t].label).join(', ')}
                 </p>
@@ -501,7 +501,7 @@ export function CampaignManager({
                   <div className="campaign-section">
                     <h3>{t('campaign.patronSkills')}</h3>
                     <p className="campaign-hint">
-                      When a model rolls a 2 or 12 on any Skill table, they may choose one of these {t('campaign.patronSkills')}.
+                      {t('campaign.patronSkillsDesc')}
                     </p>
                     <ul className="campaign-patron-skills">
                       {patronAbilities.map((ability, i) => (
@@ -516,7 +516,7 @@ export function CampaignManager({
                     <div className="campaign-section">
                       <h3>{t('campaign.activeEffects')}</h3>
                       <p className="campaign-hint">
-                        These {t('campaign.patronSkills')} are held by models in your warband and provide ongoing benefits during campaign phases.
+                        {t('campaign.activeEffectsDesc')}
                       </p>
                       {(['cost', 'limit', 'income', 'battle'] as PatronWarbandEffectCategory[]).map(cat => {
                         const effects = activeWarbandEffects.filter(e => e.category === cat);
@@ -544,8 +544,7 @@ export function CampaignManager({
                   <div className="campaign-section campaign-patrons-visit">
                     <h3>{t('campaign.patronsVisit')}</h3>
                     <p className="campaign-hint">
-                      During the Campaign Phase, your Patron may intercede on your behalf.
-                      Spend 1 {t('campaign.reserveGloryLabel')} to gain 1 Campaign Victory Point — a direct translation of divine favour into strategic advantage.
+                      {t('campaign.patronsVisitDesc')}
                     </p>
                     <div className="campaign-patrons-visit-row">
                       <div className="campaign-patrons-visit-stat">
@@ -577,7 +576,7 @@ export function CampaignManager({
           {activeTab === 'guide' && (
             <div className="campaign-guide">
               <p className="campaign-guide-intro">
-                t('campaign.guideIntro') <strong>t('campaign.patronSystem')</strong> t('campaign.guideOutro')
+                {t('campaign.guideIntro')} <strong>{t('campaign.patronSystem')}</strong> {t('campaign.guideOutro')}
               </p>
               {PATRON_GUIDE_STEPS.map((step, i) => (
                 <div key={i} className="campaign-guide-step">

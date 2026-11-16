@@ -234,7 +234,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                               <td><span className={`weapon-type-badge type-${w.type}`}>{weaponTypeLabel(w)}</span></td>
                               <td>{weaponRangeLabel(w)}</td>
                               <td className="keywords-cell"><KeywordList keywords={w.keywords} /></td>
-                              <td><button className="btn-wg-eye" title={`View ${w.name} details`} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
+                              <td><button className="btn-wg-eye" title={t('wargear.viewDetails', { name: w.name })} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
                             </tr>
                           ))}
                         </tbody>
@@ -262,7 +262,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                           {g.description ?? (g.keywords.length
                             ? <KeywordList keywords={g.keywords} hide={new Set()} />
                             : '')}
-                          <button className="btn-wg-eye btn-wg-eye-inline" title={`View ${g.name} details`} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
+                          <button className="btn-wg-eye btn-wg-eye-inline" title={t('wargear.viewDetails', { name: g.name })} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button>
                         </li>
                       ))}
                     </ul>
@@ -296,7 +296,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                         <td>{weaponRangeLabel(w)}</td>
                         <td className="keywords-cell"><KeywordList keywords={w.keywords} /></td>
                         <td>{sw.cost * sw.quantity} {sw.costCurrency === 'glory' ? t('builder.glory') : t('builder.credits')}</td>
-                        <td><button className="btn-wg-eye" title={`View ${w.name} details`} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
+                        <td><button className="btn-wg-eye" title={t('wargear.viewDetails', { name: w.name })} onClick={() => setInfoItem({ item: w, catType: 'weapon' })}>👁</button></td>
                       </tr>
                     ))}
                   </tbody>
@@ -329,7 +329,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                         <td>{g.slot ?? '—'}</td>
                         <td className="keywords-cell"><KeywordList keywords={g.keywords} /></td>
                         <td>{sw.cost * sw.quantity} {sw.costCurrency === 'glory' ? t('builder.glory') : t('builder.credits')}</td>
-                        <td><button className="btn-wg-eye" title={`View ${g.name} details`} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button></td>
+                        <td><button className="btn-wg-eye" title={t('wargear.viewDetails', { name: g.name })} onClick={() => setInfoItem({ item: g, catType: g.type === 'armor' ? 'armor' : 'equipment' })}>👁</button></td>
                       </tr>
                     ))}
                   </tbody>

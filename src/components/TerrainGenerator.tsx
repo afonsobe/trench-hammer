@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BOARD_SIZES,
   TERRAIN_THEMES,
@@ -16,6 +17,7 @@ interface Props {
 const SCALE = 10; // SVG units per inch
 
 export function TerrainGenerator({ onClose }: Props) {
+  const { t } = useTranslation();
   const [boardSize, setBoardSize] = useState('24x24');
   const [theme,     setTheme]     = useState('urban_ruins');
   const [scenario,  setScenario]  = useState('standard');
@@ -39,8 +41,8 @@ export function TerrainGenerator({ onClose }: Props) {
 
         {/* ── Header ── */}
         <div className="tg-header">
-          <span className="tg-title">🗺 Terrain Setup Generator</span>
-          <button className="tg-close" onClick={onClose} aria-label="Close">✕</button>
+          <span className="tg-title">{t('terrain.title')}</span>
+          <button className="tg-close" onClick={onClose} aria-label={t('terrain.close')}>✕</button>
         </div>
 
         {/* ── Body: two-column on desktop, single column on mobile ── */}
@@ -52,7 +54,7 @@ export function TerrainGenerator({ onClose }: Props) {
 
               {/* Board Size */}
               <div className="tg-option-group">
-                <span className="tg-option-label">Board Size</span>
+                <span className="tg-option-label">{t('terrain.boardSize')}</span>
                 <div className="tg-pills">
                   {Object.values(BOARD_SIZES).map(b => (
                     <button
@@ -66,7 +68,7 @@ export function TerrainGenerator({ onClose }: Props) {
 
               {/* Density */}
               <div className="tg-option-group">
-                <span className="tg-option-label">Density</span>
+                <span className="tg-option-label">{t('terrain.density')}</span>
                 <div className="tg-pills">
                   {DENSITY_OPTIONS.map(d => (
                     <button
@@ -80,7 +82,7 @@ export function TerrainGenerator({ onClose }: Props) {
 
               {/* Theme */}
               <div className="tg-option-group">
-                <span className="tg-option-label">Theme</span>
+                <span className="tg-option-label">{t('terrain.theme')}</span>
                 <select value={theme} onChange={e => setTheme(e.target.value)} className="tg-select">
                   {Object.values(TERRAIN_THEMES).map(t => (
                     <option key={t.id} value={t.id}>{t.icon} {t.name}</option>
@@ -90,7 +92,7 @@ export function TerrainGenerator({ onClose }: Props) {
 
               {/* Scenario */}
               <div className="tg-option-group">
-                <span className="tg-option-label">Scenario</span>
+                <span className="tg-option-label">{t('terrain.scenario')}</span>
                 <select value={scenario} onChange={e => setScenario(e.target.value)} className="tg-select">
                   {SCENARIOS.map(s => (
                     <option key={s.id} value={s.id}>{s.name}</option>
@@ -104,7 +106,7 @@ export function TerrainGenerator({ onClose }: Props) {
 
             {/* Generate Button */}
             <button className="tg-generate-btn" onClick={doGenerate}>
-              {setup ? '🔄 Regenerate' : '🎲 Generate Terrain Setup'}
+              {setup ? t('terrain.regenerate') : t('terrain.generate')}
             </button>
           </div>
 
@@ -115,7 +117,7 @@ export function TerrainGenerator({ onClose }: Props) {
                 {/* Hazard note */}
                 {scenarioConfig?.hazardStrip && scenarioConfig.hazardNote && (
                   <div className="tg-hazard-note">
-                    ⚠️ <strong>Hazard Strip:</strong> {scenarioConfig.hazardNote}
+                    ⚠️ <strong>{t('terrain.hazardStrip')}</strong> {scenarioConfig.hazardNote}
                   </div>
                 )}
 
@@ -167,7 +169,7 @@ export function TerrainGenerator({ onClose }: Props) {
                       x={svgW / 2} y={deployH / 2}
                       textAnchor="middle" dominantBaseline="middle"
                       fill="rgba(130,180,255,0.9)" fontSize="8" fontFamily="sans-serif"
-                    >Player 2 Deployment ({board.deploymentDepthIn}")</text>
+                    >{t('terrain.player2Deployment', { depth: board.deploymentDepthIn })}</text>
 
                     <rect x="0" y={svgH - deployH} width={svgW} height={deployH}
                       fill="rgba(255,130,60,0.13)"
@@ -176,7 +178,7 @@ export function TerrainGenerator({ onClose }: Props) {
                       x={svgW / 2} y={svgH - deployH / 2}
                       textAnchor="middle" dominantBaseline="middle"
                       fill="rgba(255,180,130,0.9)" fontSize="8" fontFamily="sans-serif"
-                    >Player 1 Deployment ({board.deploymentDepthIn}")</text>
+                    >{t('terrain.player1Deployment', { depth: board.deploymentDepthIn })}</text>
 
                     {/* Board center marker */}
                     <line
@@ -223,10 +225,10 @@ export function TerrainGenerator({ onClose }: Props) {
                   </svg>
 
                   <div className="tg-map-key">
-                    <span className="tg-map-key-p1">🟠 Player 1 deployment ({board.deploymentDepthIn}")</span>
-                    <span className="tg-map-key-p2">🔵 Player 2 deployment ({board.deploymentDepthIn}")</span>
+                    <span className="tg-map-key-p1">{t('terrain.keyP1', { depth: board.deploymentDepthIn })}</span>
+                    <span className="tg-map-key-p2">{t('terrain.keyP2', { depth: board.deploymentDepthIn })}</span>
                     {scenarioConfig?.hazardStrip && (
-                      <span className="tg-map-key-hazard">🔴 Hazard strip (4" wide)</span>
+                      <span className="tg-map-key-hazard">{t('terrain.keyHazard')}</span>
                     )}
                   </div>
                 </div>
@@ -234,12 +236,12 @@ export function TerrainGenerator({ onClose }: Props) {
                 {/* Legend */}
                 <div className="tg-legend">
                   <div className="tg-legend-stats">
-                    <span className="tg-stat">{setup.length} pieces total</span>
+                    <span className="tg-stat">{t('terrain.piecesTotal', { count: setup.length })}</span>
                     <span className="tg-stat tg-stat-los">
-                      👁 {setup.filter(p => p.type.isLOSBlocker).length} LOS blockers
+                      {t('terrain.losBlockers', { count: setup.filter(p => p.type.isLOSBlocker).length })}
                     </span>
                     <span className="tg-stat">
-                      🪨 {setup.filter(p => p.type.isScatter).length} scatter
+                      {t('terrain.scatter', { count: setup.filter(p => p.type.isScatter).length })}
                     </span>
                   </div>
                   {setup.map(pt => {
@@ -255,14 +257,14 @@ export function TerrainGenerator({ onClose }: Props) {
                           <div className="tg-legend-name-row">
                             <span className="tg-legend-name">{pt.type.name}</span>
                             {pt.type.isLOSBlocker && (
-                              <span className="tg-los-badge" title="Blocks line of sight across the board">👁 LOS</span>
+                              <span className="tg-los-badge" title={t('terrain.losTitle')}>{t('terrain.los')}</span>
                             )}
                             {pt.type.isScatter && (
-                              <span className="tg-scatter-badge" title="Scatter piece — breaks fire lanes">scatter</span>
+                              <span className="tg-scatter-badge" title={t('terrain.scatterTitle')}>{t('terrain.scatterBadge')}</span>
                             )}
                           </div>
                           <span className="tg-legend-meta">
-                            {footW}"×{footH}" · {pt.type.cover} Cover · {pt.type.elevation}
+                            {t('terrain.coverMeta', { w: footW, h: footH, cover: pt.type.cover, elevation: pt.type.elevation })}
                           </span>
                           <span className="tg-legend-desc">{pt.type.description}</span>
                         </div>
@@ -273,19 +275,15 @@ export function TerrainGenerator({ onClose }: Props) {
 
                 {/* Setup note */}
                 <div className="tg-setup-note">
-                  <strong>How to use:</strong> Place each terrain piece within 1" of the position shown on the map.
-                  Pieces marked in the deployment zones should be set up <em>before</em> warbands are deployed.
-                  Players alternate placing one piece at a time, starting with the player who won the setup roll.
+                  <strong>{t('terrain.howToUseTitle')}</strong> {t('terrain.howToUseText')} <em>{t('terrain.before')}</em> {t('terrain.howToUseTail')}
                   <br /><br />
-                  <strong>Coverage guidelines:</strong> Aim for 50–70% table coverage.
-                  Include at least 4–6 <em>LOS-blocking</em> pieces that completely break sight lines across the board.
-                  No unobstructed line of sight should exceed 12" without a model being in an exposed position.
+                  <strong>{t('terrain.coverageTitle')}</strong> {t('terrain.coverageText')} <em>{t('terrain.losBlocking')}</em> {t('terrain.coverageTail')}
                 </div>
               </>
             ) : (
               <div className="tg-no-map-placeholder">
                 <span>🎲</span>
-                <p>Configure options and click <strong>Generate Terrain Setup</strong> to create a board layout.</p>
+                <p>{t('terrain.placeholder')} <strong>{t('terrain.placeholderStrong')}</strong> {t('terrain.placeholderTail')}</p>
               </div>
             )}
           </div>

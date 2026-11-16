@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { UnitUpgrade } from '../types/index.js';
 import { KeywordChip } from './KeywordChip.js';
 import './UpgradePanel.css';
@@ -43,6 +44,7 @@ export function UpgradePanel({
   onSet,
   onClose,
 }: UpgradePanelProps) {
+  const { t } = useTranslation();
   const isLargeWarband = totalWarbandPoints >= 1200;
 
   // Track which upgrade is being previewed in each group tab bar
@@ -72,7 +74,7 @@ export function UpgradePanel({
 
         <div className="upgrade-panel-header">
           <div>
-            <h2 className="upgrade-panel-title">Unit Upgrade</h2>
+            <h2 className="upgrade-panel-title">{t('upgrades.title')}</h2>
             <div className="upgrade-panel-subtitle">{unitName}</div>
           </div>
           <button className="upgrade-close-btn" onClick={onClose}>✕</button>
@@ -80,15 +82,14 @@ export function UpgradePanel({
 
         {classUpgrade && (
           <div className="upgrade-current-notice">
-            Class upgrade: <strong>{classUpgrade.name}</strong>
-            {classUpgrade.cost > 0 && ` (+${classUpgrade.cost} Credits)`}
+            {t('upgrades.classUpgrade')} <strong>{classUpgrade.name}</strong>
+            {classUpgrade.cost > 0 && ` ${t('upgrades.costPlusInParens', { cost: classUpgrade.cost })}`}
           </div>
         )}
 
         {hasClassUpgrades && (
           <p className="upgrade-panel-note">
-            Each unit can take <strong>at most one class upgrade</strong>.
-            Stat boosts (e.g. Primaris) are independent and can be combined with a class upgrade.
+            {t('upgrades.noteBefore')} <strong>{t('upgrades.noteStrong')}</strong>{t('upgrades.noteAfter')}
           </p>
         )}
 
@@ -101,17 +102,17 @@ export function UpgradePanel({
                     <div className="upgrade-name">
                       <span className="upgrade-auto-dot">⚡</span>
                       {tier.name}
-                      <span className="upgrade-auto-badge">Auto-applied</span>
+                      <span className="upgrade-auto-badge">{t('upgrades.autoApplied')}</span>
                     </div>
                     <div className="upgrade-cost">
-                      {tier.cost === 0 ? 'Included' : `+${tier.cost} Credits`}
+                      {tier.cost === 0 ? t('upgrades.included') : t('upgrades.costPlus', { cost: tier.cost })}
                     </div>
                   </div>
                   <div className="upgrade-description">{tier.description}</div>
                 </div>
               ))}
               {upgrades.length > 0 && (
-                <div className="upgrade-subtier-label">↳ Optional sub-upgrade</div>
+                <div className="upgrade-subtier-label">{t('upgrades.optionalSub')}</div>
               )}
             </>
           )}
@@ -132,7 +133,7 @@ export function UpgradePanel({
                   <span className="upgrade-group-label">{groupLabel}</span>
                   {selectedInGroup
                     ? <span className="upgrade-group-selected"> – <strong>{selectedInGroup.name}</strong></span>
-                    : <span className="upgrade-group-none"> – none chosen</span>
+                    : <span className="upgrade-group-none"> {t('upgrades.noneChosen')}</span>
                   }
                 </div>
 
@@ -178,17 +179,17 @@ export function UpgradePanel({
                     <div className={['upgrade-group-detail', isSelected ? 'upgrade-group-detail--selected' : ''].filter(Boolean).join(' ')}>
                       <div className="upgrade-group-detail-header">
                         <span className="upgrade-group-detail-name">
-                          {isSelected && <span className="upgrade-selected-dot" title="Active">●</span>}
+                          {isSelected && <span className="upgrade-selected-dot" title={t('upgrades.active')}>●</span>}
                           {upg.name}
                         </span>
                         <span className="upgrade-cost">
-                          {upg.cost === 0 ? 'Free' : upg.cost > 0 ? `+${upg.cost} Credits` : `${upg.cost} Credits`}
+                          {upg.cost === 0 ? t('upgrades.free') : upg.cost > 0 ? t('upgrades.costPlus', { cost: upg.cost }) : t('upgrades.cost', { cost: upg.cost })}
                         </span>
                       </div>
 
                       {upg.grantedKeywords && upg.grantedKeywords.length > 0 && (
                         <div className="upgrade-keywords">
-                          <span className="upgrade-kw-label">Grants:</span>
+                          <span className="upgrade-kw-label">{t('upgrades.grants')}</span>
                           {upg.grantedKeywords.map(kw => (
                             <KeywordChip key={kw} keyword={kw} className="upgrade-kw-chip" />
                           ))}
@@ -199,9 +200,9 @@ export function UpgradePanel({
 
                       <div className="upgrade-footer">
                         <div className="upgrade-limit">
-                          {takenByOthers}/{maxAllowed === 99 ? '∞' : maxAllowed} units
+                          {takenByOthers}/{maxAllowed === 99 ? '∞' : maxAllowed} {t('upgrades.unitsLabel')}
                           {!canSelect && !isSelected && (
-                            <span className="upgrade-full-label"> · Warband full</span>
+                            <span className="upgrade-full-label">{t('upgrades.warbandFull')}</span>
                           )}
                         </div>
                         <div className="upgrade-action-row">
@@ -210,7 +211,7 @@ export function UpgradePanel({
                               className="upgrade-btn-action upgrade-btn-remove"
                               onClick={() => onSet(upg.id, 0)}
                             >
-                              ✕ Remove
+                              {t('upgrades.remove')}
                             </button>
                           ) : (
                             <button
@@ -221,7 +222,7 @@ export function UpgradePanel({
                                 onSet(upg.id, 1);
                               }}
                             >
-                              ⬆ Select
+                              {t('upgrades.select')}
                             </button>
                           )}
                         </div>
@@ -245,7 +246,7 @@ export function UpgradePanel({
         </div>
 
         <div className="upgrade-panel-footer">
-          <button className="upgrade-done-btn" onClick={onClose}>Done</button>
+          <button className="upgrade-done-btn" onClick={onClose}>{t('upgrades.done')}</button>
         </div>
       </div>
     </div>
@@ -286,17 +287,17 @@ export function UpgradePanel({
           >
             <div className="upgrade-card-header">
               <div className="upgrade-name">
-                {isSelected && <span className="upgrade-selected-dot" title="Active upgrade">●</span>}
+                {isSelected && <span className="upgrade-selected-dot" title={t('upgrades.activeUpgrade')}>●</span>}
                 {upg.name}
               </div>
               <div className="upgrade-cost">
-                {upg.cost === 0 ? 'Free' : upg.cost > 0 ? `+${upg.cost} Credits` : `${upg.cost} Credits`}
+                {upg.cost === 0 ? t('upgrades.free') : upg.cost > 0 ? t('upgrades.costPlus', { cost: upg.cost }) : t('upgrades.cost', { cost: upg.cost })}
               </div>
             </div>
 
             {upg.grantedKeywords && upg.grantedKeywords.length > 0 && (
               <div className="upgrade-keywords">
-                <span className="upgrade-kw-label">Grants:</span>
+                <span className="upgrade-kw-label">{t('upgrades.grants')}</span>
                 {upg.grantedKeywords.map(kw => (
                   <KeywordChip key={kw} keyword={kw} className="upgrade-kw-chip" />
                 ))}
@@ -307,19 +308,19 @@ export function UpgradePanel({
             
             {!isParentSelected && parentId && (
                <div className="upgrade-req-warning" style={{ color: '#ff6b6b', fontSize: '0.85rem', marginTop: '4px' }}>
-                 ⚠ Requires parent upgrade selection
+                 {t('upgrades.requiresParent')}
                </div>
             )}
 
             <div className="upgrade-footer">
               <div className="upgrade-limit">
-                {takenByOthers}/{maxAllowed} units upgraded
+                {takenByOthers}/{maxAllowed} {t('upgrades.unitsUpgraded', { count: maxAllowed })}
                 {isLargeWarband && upg.maxCountLarge != null && ` (1200+ Cr)`}
                 {!canSelect && !isSelected && isParentSelected && (
-                  <span className="upgrade-full-label"> · Warband full</span>
+                  <span className="upgrade-full-label">{t('upgrades.warbandFull')}</span>
                 )}
                 {canSelect && !isSelected && slotsLeft > 0 && (
-                  <span className="upgrade-slots-left"> · {slotsLeft} slot{slotsLeft !== 1 ? 's' : ''} left</span>
+                  <span className="upgrade-slots-left"> {t('upgrades.slotsLeft', { count: slotsLeft })}</span>
                 )}
               </div>
               <div className="upgrade-action-row">
@@ -328,7 +329,7 @@ export function UpgradePanel({
                     className="upgrade-btn-action upgrade-btn-remove"
                     onClick={() => onSet(upg.id, 0)}
                   >
-                    ✕ Remove
+                    {t('upgrades.remove')}
                   </button>
                 ) : (
                   <button
@@ -362,7 +363,7 @@ export function UpgradePanel({
                       onSet(upg.id, 1);
                     }}
                   >
-                    ⬆ Select
+                    {t('upgrades.select')}
                   </button>
                 )}
               </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   quickBuild,
   PLAY_STYLE_LABELS,
@@ -31,6 +32,7 @@ const ALL_PLAY_STYLES: PlayStyle[] = ['balanced', 'aggressive', 'ranged', 'horde
 const CREDIT_PRESETS = [500, 700, 1000, 1200, 1500];
 
 export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
+  const { t } = useTranslation();
   // ── Step 1 state ──────────────────────────────────────────────────────────
   const [creditLimit, setCreditLimit] = useState(700);
   const [gloryLimit,  setGloryLimit]  = useState(0);
@@ -75,8 +77,8 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
         {/* Header */}
         <div className="qbw-header">
           <div className="qbw-header-left">
-            <h2 className="qbw-title">🎲 Quick Build</h2>
-            <p className="qbw-subtitle">Generate a recommended army for your budget</p>
+            <h2 className="qbw-title">{t('quickBuild.title')}</h2>
+            <p className="qbw-subtitle">{t('quickBuild.subtitle')}</p>
           </div>
           <button className="qbw-close" onClick={onClose}>✕</button>
         </div>
@@ -85,10 +87,10 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
           <div className="qbw-body">
             {/* Budget */}
             <section className="qbw-section">
-              <h3 className="qbw-section-title">Budget</h3>
+              <h3 className="qbw-section-title">{t('quickBuild.budget')}</h3>
               <div className="qbw-budget-row">
                 <div className="qbw-field">
-                  <label className="qbw-label">Credits</label>
+                  <label className="qbw-label">{t('quickBuild.credits')}</label>
                   <div className="qbw-number-row">
                     <button className="qbw-spin" onClick={() => setCreditLimit(v => Math.max(200, v - 50))}>−</button>
                     <input
@@ -112,7 +114,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
                 </div>
 
                 <div className="qbw-field">
-                  <label className="qbw-label">Glory Points</label>
+                  <label className="qbw-label">{t('quickBuild.gloryPoints')}</label>
                   <div className="qbw-number-row">
                     <button className="qbw-spin" onClick={() => setGloryLimit(v => Math.max(0, v - 1))}>−</button>
                     <input
@@ -124,21 +126,21 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
                     />
                     <button className="qbw-spin" onClick={() => setGloryLimit(v => Math.min(30, v + 1))}>+</button>
                   </div>
-                  <p className="qbw-hint">0 = disabled (recommended for new players)</p>
+                  <p className="qbw-hint">{t('quickBuild.gloryHint')}</p>
                 </div>
               </div>
             </section>
 
             {/* Faction */}
             <section className="qbw-section">
-              <h3 className="qbw-section-title">Faction</h3>
+              <h3 className="qbw-section-title">{t('quickBuild.faction')}</h3>
               <select
                 className="qbw-select"
                 value={factionId}
                 onChange={e => setFactionId(e.target.value)}
               >
-                <option value="__beginner__">✨ Best for Beginners (show top 5)</option>
-                <optgroup label="─ All Factions ─────────────">
+                <option value="__beginner__">{t('quickBuild.beginnerOption')}</option>
+                <optgroup label={t('quickBuild.allFactions')}>
                   {allFactions.map(f => (
                     <option key={f.id} value={f.id}>{f.name}</option>
                   ))}
@@ -146,7 +148,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
               </select>
               {isBeginnerMode && (
                 <p className="qbw-hint qbw-hint--info">
-                  We'll generate a build for each of our top 5 beginner-friendly factions so you can compare.
+                  {t('quickBuild.beginnerHint')}
                 </p>
               )}
             </section>
@@ -154,7 +156,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
             {/* Warband Variant (subfaction) — only when a specific faction is chosen and it has variants */}
             {!isBeginnerMode && factionHasSubFactions(factionId) && (
               <section className="qbw-section">
-                <h3 className="qbw-section-title">Warband Variant</h3>
+                <h3 className="qbw-section-title">{t('quickBuild.warbandVariant')}</h3>
                 <select
                   className="qbw-select"
                   value={subfactionId}
@@ -169,7 +171,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
 
             {/* Play style */}
             <section className="qbw-section">
-              <h3 className="qbw-section-title">Play Style</h3>
+              <h3 className="qbw-section-title">{t('quickBuild.playStyle')}</h3>
               <div className="qbw-style-grid">
                 {ALL_PLAY_STYLES.map(s => (
                   <button
@@ -191,8 +193,9 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
           /* ── Beginner multi-card view ───────────────────────────────────── */
           <div className="qbw-body">
             <p className="qbw-results-intro">
-              Here are <strong>{results.length}</strong> starter builds for <strong>{creditLimit} credits</strong>.
-              Click <em>Load</em> on the one you like, or click a build for details.
+              {t('quickBuild.resultsStart')} <strong>{results.length}</strong> {t('quickBuild.resultsBuilds')}{' '}
+              <strong>{creditLimit} {t('quickBuild.resultsCredits')}</strong>. {t('quickBuild.resultsEnd')}{' '}
+              <em>{t('quickBuild.loadWord')}</em> {t('quickBuild.resultsTail')}
             </p>
             <div className="qbw-cards-grid">
               {results.map(r => (
@@ -202,7 +205,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
                     <span className="qbw-fc-badge">{PLAY_STYLE_ICONS[r.playStyle]} {PLAY_STYLE_LABELS[r.playStyle]}</span>
                   </div>
                   <div className="qbw-fc-stats">
-                    <span>{r.totalModels} models</span>
+                    <span>{t('quickBuild.models', { count: r.totalModels })}</span>
                     <span>{r.totalCredits} cr</span>
                   </div>
                   <p className="qbw-fc-tip">{r.factionTip}</p>
@@ -212,10 +215,10 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
                         {li.count}× {li.unit.name}
                       </span>
                     ))}
-                    {r.units.length > 4 && <span className="qbw-fc-unit qbw-fc-unit--more">+{r.units.length - 4} more</span>}
+                    {r.units.length > 4 && <span className="qbw-fc-unit qbw-fc-unit--more">{t('quickBuild.more', { count: r.units.length - 4 })}</span>}
                   </div>
                   <button className="qbw-load-btn" onClick={e => { e.stopPropagation(); handleLoad(r); }}>
-                    ✓ Load This Build
+                    {t('quickBuild.loadThisBuild')}
                   </button>
                 </div>
               ))}
@@ -230,7 +233,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
               <div>
                 <h3 className="qbw-detail-title">{detail.buildLabel}</h3>
                 <div className="qbw-detail-chips">
-                  <span className="qbw-chip">{detail.totalModels} models</span>
+                  <span className="qbw-chip">{t('quickBuild.models', { count: detail.totalModels })}</span>
                   <span className="qbw-chip">{detail.totalCredits} / {creditLimit} cr</span>
                   <span className="qbw-chip">{PLAY_STYLE_ICONS[detail.playStyle]} {PLAY_STYLE_LABELS[detail.playStyle]}</span>
                 </div>
@@ -241,12 +244,12 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
             <table className="qbw-unit-table">
               <thead>
                 <tr>
-                  <th>Unit</th>
-                  <th>Type</th>
-                  <th>Role</th>
+                  <th>{t('quickBuild.unit')}</th>
+                  <th>{t('quickBuild.type')}</th>
+                  <th>{t('quickBuild.role')}</th>
                   <th className="qbw-th-r">×</th>
-                  <th className="qbw-th-r">ea.</th>
-                  <th className="qbw-th-r">total</th>
+                  <th className="qbw-th-r">{t('quickBuild.ea')}</th>
+                  <th className="qbw-th-r">{t('quickBuild.totalCol')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -275,7 +278,7 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
               </tbody>
               <tfoot>
                 <tr>
-                  <td colSpan={3} className="qbw-tfoot-label">Total</td>
+                  <td colSpan={3} className="qbw-tfoot-label">{t('quickBuild.totalLabel')}</td>
                   <td className="qbw-td-r">{detail.totalModels}</td>
                   <td />
                   <td className="qbw-td-r qbw-td-total">{detail.totalCredits} cr</td>
@@ -286,17 +289,17 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
             {/* Tips */}
             <div className="qbw-tips-grid">
               <div className="qbw-tip-box qbw-tip-box--faction">
-                <h4>About this faction</h4>
+                <h4>{t('quickBuild.aboutFaction')}</h4>
                 <p>{detail.factionTip}</p>
               </div>
               <div className="qbw-tip-box qbw-tip-box--style">
-                <h4>Play style: {PLAY_STYLE_LABELS[detail.playStyle]}</h4>
+                <h4>{t('quickBuild.playStyleLine', { style: PLAY_STYLE_LABELS[detail.playStyle] })}</h4>
                 <p>{detail.playstyleTip}</p>
               </div>
             </div>
 
             <details className="qbw-tips-expand">
-              <summary>📋 General beginner tips</summary>
+              <summary>{t('quickBuild.beginnerTips')}</summary>
               <ul className="qbw-tips-list">
                 {detail.generalTips.map((t, i) => <li key={i}>{t}</li>)}
               </ul>
@@ -308,16 +311,16 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
         <div className="qbw-footer">
           {step === 1 && (
             <>
-              <button className="qbw-btn qbw-btn--secondary" onClick={onClose}>Cancel</button>
+              <button className="qbw-btn qbw-btn--secondary" onClick={onClose}>{t('quickBuild.cancel')}</button>
               <button className="qbw-btn qbw-btn--primary" onClick={handleGenerate}>
-                Generate Build →
+                {t('quickBuild.generate')}
               </button>
             </>
           )}
           {step === 2 && !detail && (
             <>
-              <button className="qbw-btn qbw-btn--secondary" onClick={() => setStep(1)}>← Back</button>
-              <span className="qbw-footer-note">Click a build card for details or load it directly.</span>
+              <button className="qbw-btn qbw-btn--secondary" onClick={() => setStep(1)}>{t('quickBuild.back')}</button>
+              <span className="qbw-footer-note">{t('quickBuild.cardHint')}</span>
             </>
           )}
           {step === 2 && detail && (
@@ -325,9 +328,9 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
               <button className="qbw-btn qbw-btn--secondary" onClick={() => {
                 if (isBeginnerMode) setDetail(null);
                 else setStep(1);
-              }}>← Back</button>
+              }}>{t('quickBuild.back')}</button>
               <button className="qbw-btn qbw-btn--primary" onClick={() => handleLoad(detail)}>
-                ✓ Load This Build
+                {t('quickBuild.loadThisBuild')}
               </button>
             </>
           )}

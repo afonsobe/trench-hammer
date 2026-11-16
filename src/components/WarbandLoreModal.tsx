@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { WarbandLoreEntry } from '../data/warbandLore.js';
 import './LoreModal.css';
 
@@ -7,6 +8,7 @@ interface WarbandLoreModalProps {
 }
 
 export function WarbandLoreModal({ lore, onClose }: WarbandLoreModalProps) {
+  const { t } = useTranslation();
   return (
     <div className="lore-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lore-modal">
@@ -16,24 +18,24 @@ export function WarbandLoreModal({ lore, onClose }: WarbandLoreModalProps) {
             <h2 className="lore-title">{lore.name}</h2>
             {lore.motto && <p className="lore-motto">{lore.motto}</p>}
           </div>
-          <button className="lore-close-btn" onClick={onClose}>✕ Close</button>
+          <button className="lore-close-btn" onClick={onClose}>{t('lore.close')}</button>
         </header>
 
         {/* Overview */}
         <section className="lore-section">
-          <h3 className="lore-section-title">Overview</h3>
+          <h3 className="lore-section-title">{t('lore.overview')}</h3>
           <p className="lore-text">{lore.overview}</p>
         </section>
 
         {/* History */}
         <section className="lore-section">
-          <h3 className="lore-section-title">History</h3>
+          <h3 className="lore-section-title">{t('lore.history')}</h3>
           <p className="lore-text">{lore.history}</p>
         </section>
 
         {/* Leader / Primarch */}
         <section className="lore-section">
-          <h3 className="lore-section-title">Leader</h3>
+          <h3 className="lore-section-title">{t('lore.leader')}</h3>
           <div className="lore-leader">
             <span className="lore-leader-name">{lore.leader.name}</span>
             <span className="lore-leader-title">{lore.leader.title}</span>
@@ -43,7 +45,7 @@ export function WarbandLoreModal({ lore, onClose }: WarbandLoreModalProps) {
 
         {/* Notable Traits */}
         <section className="lore-section">
-          <h3 className="lore-section-title">Notable Traits</h3>
+          <h3 className="lore-section-title">{t('lore.notableTraits')}</h3>
           <ul className="lore-list">
             {lore.notableTraits.map((t, i) => <li key={i}>{t}</li>)}
           </ul>
@@ -51,13 +53,13 @@ export function WarbandLoreModal({ lore, onClose }: WarbandLoreModalProps) {
 
         {/* Combat Doctrine */}
         <section className="lore-section">
-          <h3 className="lore-section-title">Combat Doctrine</h3>
+          <h3 className="lore-section-title">{t('lore.combatDoctrine')}</h3>
           <p className="lore-text">{lore.combatDoctrine}</p>
         </section>
 
         {/* Why Play */}
         <section className="lore-section lore-why-play">
-          <h3 className="lore-section-title">Why Play This Warband?</h3>
+          <h3 className="lore-section-title">{t('lore.whyPlayWarband')}</h3>
           <p className="lore-text">{lore.whyPlay}</p>
         </section>
       </div>

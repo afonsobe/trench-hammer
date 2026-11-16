@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RULES_ENTRIES, RULES_CATEGORIES, searchRules } from '../data/rulesReference.js';
 import { KEYWORD_GLOSSARY } from '../data/keywordGlossary.js';
 import './RulesReference.css';
@@ -10,6 +11,7 @@ interface Props {
 type Tab = 'rules' | 'keywords';
 
 export function RulesReference({ onClose }: Props) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>('rules');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -40,17 +42,17 @@ export function RulesReference({ onClose }: Props) {
       <div className="rules-ref-modal" onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div className="rules-ref-header">
-          <h2>Rules Reference</h2>
+          <h2>{t('rulesRef.title')}</h2>
           <button className="rules-ref-close" onClick={onClose}>✕</button>
         </div>
 
         {/* Tabs */}
         <div className="rules-ref-tabs">
           <button className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>
-            Rules
+            {t('rulesRef.rules')}
           </button>
           <button className={tab === 'keywords' ? 'active' : ''} onClick={() => setTab('keywords')}>
-            Keywords ({Object.keys(KEYWORD_GLOSSARY).length})
+            {t('rulesRef.keywords', { count: Object.keys(KEYWORD_GLOSSARY).length })}
           </button>
         </div>
 
@@ -58,7 +60,7 @@ export function RulesReference({ onClose }: Props) {
         <div className="rules-ref-search">
           <input
             type="text"
-            placeholder={tab === 'rules' ? 'Search rules…' : 'Search keywords…'}
+            placeholder={tab === 'rules' ? t('rulesRef.searchRules') : t('rulesRef.searchKeywords')}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
           />
@@ -73,7 +75,7 @@ export function RulesReference({ onClose }: Props) {
             <button
               className={selectedCategory === 'All' ? 'active' : ''}
               onClick={() => setSelectedCategory('All')}
-            >All</button>
+            >{t('rulesRef.all')}</button>
             {RULES_CATEGORIES.map(cat => (
               <button
                 key={cat}
@@ -91,7 +93,7 @@ export function RulesReference({ onClose }: Props) {
           {tab === 'rules' && (
             <>
               {filteredRules.length === 0 && (
-                <div className="rules-ref-empty">No rules match your search.</div>
+                <div className="rules-ref-empty">{t('rulesRef.noRules')}</div>
               )}
               {filteredRules.map(entry => (
                 <div key={entry.id} className="rules-entry">
@@ -112,7 +114,7 @@ export function RulesReference({ onClose }: Props) {
           {tab === 'keywords' && (
             <>
               {filteredKeywords.length === 0 && (
-                <div className="rules-ref-empty">No keywords match your search.</div>
+                <div className="rules-ref-empty">{t('rulesRef.noKeywords')}</div>
               )}
               <div className="keyword-list">
                 {filteredKeywords.map(([key, desc]) => (

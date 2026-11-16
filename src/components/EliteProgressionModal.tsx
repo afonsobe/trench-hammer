@@ -13,6 +13,7 @@
  */
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type {
   WarbandUnit,
   CampaignSkill,
@@ -57,29 +58,31 @@ function XpCounter({
   onAdd: (amount: number) => void;
   onRemove: (amount: number) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="ep-xp-block">
       <span className="ep-xp-label">XP</span>
-      <button className="ep-xp-btn ep-btn-minus" onClick={() => onRemove(1)} disabled={xp <= 0} title="Remove 1 XP">−</button>
+      <button className="ep-xp-btn ep-btn-minus" onClick={() => onRemove(1)} disabled={xp <= 0} title={t('elite.xpRemove')}>−</button>
       <span className="ep-xp-value">{xp}</span>
-      <button className="ep-xp-btn ep-btn-plus" onClick={() => onAdd(1)} title="+1 XP">+1</button>
-      <button className="ep-xp-btn ep-btn-plus5" onClick={() => onAdd(5)} title="+5 XP">+5</button>
+      <button className="ep-xp-btn ep-btn-plus" onClick={() => onAdd(1)} title={t('elite.xpAdd1')}>+1</button>
+      <button className="ep-xp-btn ep-btn-plus5" onClick={() => onAdd(5)} title={t('elite.xpAdd5')}>+5</button>
     </div>
   );
 }
 
 function SkillRow({ skill, onRemove }: { skill: CampaignSkill; onRemove: () => void }) {
+  const { t } = useTranslation();
   const tableLabel = SKILL_TABLE_LABELS[skill.table];
   const isPatron = skill.source === 'patron';
   return (
     <li className="ep-list-item ep-skill-item">
       <div className="ep-item-header">
         <span className="ep-item-name">
-          {isPatron && <span className="ep-patron-badge" title="Patron Skill">⚜</span>}
+          {isPatron && <span className="ep-patron-badge" title={t('elite.patronSkill')}>⚜</span>}
           {skill.name}
         </span>
-        <span className="ep-item-tag">{tableLabel} — Roll {skill.roll}</span>
-        <button className="ep-remove-btn" onClick={onRemove} title="Remove skill">✕</button>
+        <span className="ep-item-tag">{tableLabel} {t('elite.roll', { roll: skill.roll })}</span>
+        <button className="ep-remove-btn" onClick={onRemove} title={t('elite.removeSkill')}>✕</button>
       </div>
       <p className="ep-item-desc">{skill.description}</p>
     </li>
@@ -87,12 +90,13 @@ function SkillRow({ skill, onRemove }: { skill: CampaignSkill; onRemove: () => v
 }
 
 function TraumaRow({ trauma, onRemove }: { trauma: EliteTrauma; onRemove: () => void }) {
+  const { t } = useTranslation();
   return (
     <li className="ep-list-item ep-trauma-item">
       <div className="ep-item-header">
         <span className="ep-item-name">{trauma.name}</span>
-        {trauma.canRecover && <span className="ep-item-tag ep-tag-recoverable">Recoverable</span>}
-        <button className="ep-remove-btn" onClick={onRemove} title="Remove trauma">✕</button>
+        {trauma.canRecover && <span className="ep-item-tag ep-tag-recoverable">{t('elite.recoverable')}</span>}
+        <button className="ep-remove-btn" onClick={onRemove} title={t('elite.removeTrauma')}>✕</button>
       </div>
       <p className="ep-item-desc">{trauma.description}</p>
     </li>
@@ -130,13 +134,14 @@ function PatronSkillPicker({
   triggerTable, triggerRoll, patronId, factionId, subfactionName,
   unitKeywords, alreadyPickedNames, onAdd,
 }: PatronSkillPickerProps) {
+  const { t } = useTranslation();
   const patron = patronId ? getPatronById(patronId, factionId) : undefined;
 
   if (!patron) {
     return (
       <div className="ep-patron-picker ep-patron-picker--empty">
         <span className="ep-patron-picker-icon">⚜</span>
-        <p>No Patron selected. Set a Patron in the Army Builder to pick Patron Skills.</p>
+        <p>{t('elite.noPatron')}</p>
       </div>
     );
   }
@@ -167,7 +172,7 @@ function PatronSkillPicker({
       </div>
       {available.length === 0 ? (
         <p className="ep-patron-picker-empty">
-          This model has already picked all available Patron Skills.
+          {t('elite.allPatronPicked')}
         </p>
       ) : (
         <ul className="ep-patron-skill-list">
@@ -181,7 +186,7 @@ function PatronSkillPicker({
                   )}
                 </div>
                 <button className="ep-patron-skill-pick-btn" onClick={() => pickAbility(ability)}>
-                  Pick ⚜
+                  {t('elite.pick')}
                 </button>
               </div>
               <p className="ep-patron-skill-desc">{ability.description}</p>
@@ -191,7 +196,7 @@ function PatronSkillPicker({
       )}
       {alreadyTaken.length > 0 && (
         <p className="ep-patron-picker-taken">
-          Already taken: {alreadyTaken.map(a => a.name).join(', ')}
+          {t('elite.alreadyTaken', { names: alreadyTaken.map(a => a.name).join(', ') })}
         </p>
       )}
     </div>
@@ -212,6 +217,7 @@ interface AddSkillPanelProps {
 function AddSkillPanel({
   onAdd, patronId, factionId, subfactionName, unitKeywords, alreadyPickedPatronSkillNames,
 }: AddSkillPanelProps) {
+  const { t } = useTranslation();
   const [table, setTable] = useState<CampaignSkillTable>('melee');
   const [roll, setRoll] = useState<number>(7);
 
@@ -221,9 +227,9 @@ function AddSkillPanel({
 
   return (
     <div className="ep-add-panel">
-      <h4 className="ep-add-title">Add Campaign Skill</h4>
+      <h4 className="ep-add-title">{t('elite.addCampaignSkill')}</h4>
       <div className="ep-add-row">
-        <label className="ep-add-label">Table</label>
+        <label className="ep-add-label">{t('elite.table')}</label>
         <select
           className="ep-add-select"
           value={table}
@@ -235,7 +241,7 @@ function AddSkillPanel({
         </select>
       </div>
       <div className="ep-add-row">
-        <label className="ep-add-label">Roll (2–12)</label>
+        <label className="ep-add-label">{t('elite.rollRange')}</label>
         <select
           className="ep-add-select"
           value={roll}
@@ -262,7 +268,7 @@ function AddSkillPanel({
           className="ep-add-btn"
           onClick={() => onAdd(makeCampaignSkill(table, roll))}
         >
-          Add Skill
+          {t('elite.addSkill')}
         </button>
       )}
     </div>
@@ -270,18 +276,19 @@ function AddSkillPanel({
 }
 
 function AddTraumaPanel({ onAdd, existing: _existing }: { onAdd: (trauma: EliteTrauma) => void; existing: EliteTrauma[] }) {
+  const { t } = useTranslation();
   const options = ELITE_TRAUMAS; // show all; player decides duplicates
   const [selectedId, setSelectedId] = useState<string>(options[0]?.id ?? '');
   const selected = options.find(t => t.id === selectedId) ?? options[0];
 
   return (
     <div className="ep-add-panel">
-      <h4 className="ep-add-title">Add Trauma</h4>
+      <h4 className="ep-add-title">{t('elite.addTrauma')}</h4>
       <p className="ep-add-hint">
-        Adding a Trauma also adds 1 Battle Scar. Removing a Trauma does <em>not</em> remove the scar.
+        {t('elite.traumaHintBefore')} <em>{t('elite.not')}</em> {t('elite.traumaHintAfter')}
       </p>
       <div className="ep-add-row">
-        <label className="ep-add-label">Trauma</label>
+        <label className="ep-add-label">{t('elite.trauma')}</label>
         <select
           className="ep-add-select"
           value={selectedId}
@@ -296,7 +303,7 @@ function AddTraumaPanel({ onAdd, existing: _existing }: { onAdd: (trauma: EliteT
       <button className="ep-add-btn" onClick={() => {
         if (selected) onAdd({ ...selected, id: `${selected.id}_${Date.now()}` });
       }}>
-        Add Trauma (+1 Scar)
+        {t('elite.addTraumaScar')}
       </button>
     </div>
   );
@@ -305,6 +312,7 @@ function AddTraumaPanel({ onAdd, existing: _existing }: { onAdd: (trauma: EliteT
 // ── Main modal ────────────────────────────────────────────────────────────────
 
 export function EliteProgressionModal({ unit, factionId, patronId, subfactionName, isElite = false, onChange, onClose }: EliteProgressionModalProps) {
+  const { t } = useTranslation();
   const xp = unit.xp ?? 0;
   const skills = unit.campaignSkills ?? [];
   const scarCount = unit.scarCount ?? 0;
@@ -367,13 +375,13 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
     }
   }
 
-  const isPromotedLabel = unit.isPromoted ? ' (Promoted)' : '';
-  const unitTypeLabel = unit.unitType === 'elite' ? 'Elite' : 'Troop';
+  const isPromotedLabel = unit.isPromoted ? t('elite.promotedSuffix') : '';
+  const unitTypeLabel = unit.unitType === 'elite' ? t('unitInfo.elite') : t('unitInfo.troop');
   const isDead = scarCount >= 3;
 
   return (
     <div className="modal-overlay ep-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="modal-content ep-modal" role="dialog" aria-label="Elite Progression">
+      <div className="modal-content ep-modal" role="dialog" aria-label={t('elite.title')}>
 
         {/* ── Header ── */}
         <div className="ep-header">
@@ -383,7 +391,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
               {unitTypeLabel}{isPromotedLabel}
             </span>
           </div>
-          <button className="modal-close-btn ep-close" onClick={onClose} aria-label="Close">✕</button>
+          <button className="modal-close-btn ep-close" onClick={onClose} aria-label={t('elite.close')}>✕</button>
         </div>
 
         {/* ── XP Counter (Elite-eligible only) ── */}
@@ -395,8 +403,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
               onRemove={delta => adjustXp(-delta)}
             />
             <p className="ep-xp-hint">
-              Elites earn XP from battles, Glorious Deeds, and campaign events.
-              Spend XP to roll on Campaign Skill tables.
+              {t('elite.xpHint')}
             </p>
           </div>
         )}
@@ -408,27 +415,27 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
               className={`ep-tab ${activeTab === 'skills' ? 'ep-tab--active' : ''}`}
               onClick={() => setActiveTab('skills')}
             >
-              Campaign Skills {skills.length > 0 && <span className="ep-badge">{skills.length}</span>}
+              {t('unitInfo.campaignSkills')} {skills.length > 0 && <span className="ep-badge">{skills.length}</span>}
             </button>
           )}
           <button
             className={`ep-tab ${activeTab === 'scars' ? 'ep-tab--active' : ''}`}
             onClick={() => setActiveTab('scars')}
           >
-            Battle Scars <span className={`ep-badge ${isDead ? 'ep-badge--danger' : ''}`}>{scarCount}/3</span>
+            {t('unitInfo.battleScars')} <span className={`ep-badge ${isDead ? 'ep-badge--danger' : ''}`}>{scarCount}/3</span>
           </button>
           <button
             className={`ep-tab ${activeTab === 'traumas' ? 'ep-tab--active' : ''}`}
             onClick={() => setActiveTab('traumas')}
           >
-            Traumas {traumas.length > 0 && <span className="ep-badge">{traumas.length}</span>}
+            {t('unitInfo.traumas')} {traumas.length > 0 && <span className="ep-badge">{traumas.length}</span>}
           </button>
           {isAM && (
             <button
               className={`ep-tab ${activeTab === 'commendations' ? 'ep-tab--active' : ''}`}
               onClick={() => setActiveTab('commendations')}
             >
-              Commendations {commendations.length > 0 && <span className="ep-badge">{commendations.length}</span>}
+              {t('elite.commendations')} {commendations.length > 0 && <span className="ep-badge">{commendations.length}</span>}
             </button>
           )}
         </div>
@@ -447,7 +454,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
                 alreadyPickedPatronSkillNames={skills.filter(s => s.source === 'patron').map(s => s.name)}
               />
               {skills.length === 0
-                ? <p className="ep-empty">No campaign skills yet.</p>
+                ? <p className="ep-empty">{t('elite.noSkills')}</p>
                 : (
                   <ul className="ep-list">
                     {skills.map((s, i) => (
@@ -463,15 +470,14 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
             <div className="ep-section">
               <div className="ep-scar-counter-block">
                 <p className="ep-scar-rule">
-                  Battle Scars are a count. At <strong>3 Battle Scars</strong> the model is permanently removed from your roster.
-                  The named mechanical effects from rolling on the injury table are <strong>Traumas</strong> (see Traumas tab).
+                  {t('elite.scarRuleBefore')} <strong>{t('elite.scarRuleStrong1')}</strong> {t('elite.scarRuleMiddle')} <strong>{t('elite.scarRuleStrong2')}</strong> {t('elite.scarRuleAfter')}
                 </p>
                 <div className="ep-scar-counter">
                   <button
                     className="ep-xp-btn ep-btn-minus"
                     onClick={() => adjustScarCount(-1)}
                     disabled={scarCount <= 0}
-                    title="Remove 1 Battle Scar"
+                    title={t('elite.removeScar')}
                   >−</button>
                   <span className={`ep-scar-value ${isDead ? 'ep-scar-value--dead' : scarCount === 2 ? 'ep-scar-value--warning' : ''}`}>
                     {scarCount}
@@ -479,17 +485,17 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
                   <button
                     className="ep-xp-btn ep-btn-plus"
                     onClick={() => adjustScarCount(1)}
-                    title="Add 1 Battle Scar"
+                    title={t('elite.addScar')}
                   >+</button>
                 </div>
                 {isDead && (
                   <div className="ep-scar-death-warning">
-                    ⚠ 3 Battle Scars — this model is permanently removed from your roster.
+                    {t('elite.deathWarning')}
                   </div>
                 )}
                 {!isDead && scarCount === 2 && (
                   <div className="ep-scar-caution">
-                    ⚠ 2 Battle Scars — one more scar and this model dies!
+                    {t('elite.scarCaution')}
                   </div>
                 )}
               </div>
@@ -500,10 +506,10 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
             <div className="ep-section">
               <AddTraumaPanel onAdd={addTrauma} existing={traumas} />
               <p className="ep-trauma-note">
-                ✦ = Recoverable trauma (may be cleared between battles; scar count remains). Removing a Trauma here does <em>not</em> reduce the Battle Scar count.
+                {t('elite.traumaNoteBefore')} <em>{t('elite.not')}</em> {t('elite.traumaNoteAfter')}
               </p>
               {traumas.length === 0
-                ? <p className="ep-empty">No traumas yet.</p>
+                ? <p className="ep-empty">{t('elite.noTraumas')}</p>
                 : (
                   <ul className="ep-list">
                     {traumas.map((t, i) => (
@@ -518,8 +524,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
           {activeTab === 'commendations' && isAM && (
             <div className="ep-section">
               <p className="ep-commendation-intro">
-                Astra Militarum Commendations are awarded after each battle. A model may hold multiple commendations but only one of each.
-                Tick a commendation to record it for this model.
+                {t('elite.commendationIntro')}
               </p>
               <ul className="ep-list ep-commendation-list">
                 {ASTRA_MILITARUM_COMMENDATIONS.map(cm => {
@@ -536,11 +541,11 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
                           />
                           <span className="ep-item-name">{cm.name}</span>
                         </label>
-                        {cm.uniquePerWarband && <span className="ep-item-tag ep-tag-unique">Once per warband</span>}
+                        {cm.uniquePerWarband && <span className="ep-item-tag ep-tag-unique">{t('elite.oncePerWarband')}</span>}
                       </div>
-                      {cm.restrictions && <p className="ep-item-restriction">Eligible: {cm.restrictions}</p>}
-                      <p className="ep-item-req"><strong>Requirement:</strong> {cm.requirements}</p>
-                      <p className="ep-item-benefit"><strong>Benefit:</strong> {cm.benefit}</p>
+                      {cm.restrictions && <p className="ep-item-restriction">{t('elite.eligible', { value: cm.restrictions })}</p>}
+                      <p className="ep-item-req"><strong>{t('elite.requirement')}</strong> {cm.requirements}</p>
+                      <p className="ep-item-benefit"><strong>{t('elite.benefit')}</strong> {cm.benefit}</p>
                     </li>
                   );
                 })}
@@ -552,7 +557,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
 
         {/* ── Footer ── */}
         <div className="ep-footer">
-          <button className="ep-done-btn" onClick={onClose}>Done</button>
+          <button className="ep-done-btn" onClick={onClose}>{t('elite.done')}</button>
         </div>
 
       </div>

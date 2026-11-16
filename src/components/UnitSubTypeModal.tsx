@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { UnitOption, UnitSubType } from '../types/index.js';
 import { KeywordChip } from './KeywordChip.js';
 import './UnitSubTypeModal.css';
@@ -11,10 +12,11 @@ interface Props {
 
 function costBadge(mod: number): string {
   if (mod === 0) return '';
-  return mod > 0 ? `+${mod} Credits` : `${mod} Credits`;
+  return mod > 0 ? `+${mod}` : `${mod}`;
 }
 
 export function UnitSubTypeModal({ unit, onConfirm, onCancel }: Props) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<string | null>(null);
 
   const subTypes = unit.unitSubTypes ?? [];
@@ -24,11 +26,11 @@ export function UnitSubTypeModal({ unit, onConfirm, onCancel }: Props) {
     <div className="subtype-modal-overlay" onClick={onCancel}>
       <div className="subtype-modal" onClick={e => e.stopPropagation()}>
         <div className="subtype-modal-header">
-          <h2>Recruit: {unit.name}</h2>
+          <h2>{t('subType.recruit', { name: unit.name })}</h2>
           <p className="subtype-modal-prompt">
-            Choose a Type before adding this unit to your warband.
+            {t('subType.chooseHint')}
           </p>
-          <button className="subtype-modal-close" onClick={onCancel} aria-label="Close">×</button>
+          <button className="subtype-modal-close" onClick={onCancel} aria-label={t('subType.close')}>×</button>
         </div>
 
         <div className="subtype-options-list">
@@ -45,11 +47,11 @@ export function UnitSubTypeModal({ unit, onConfirm, onCancel }: Props) {
                 <div className="subtype-option-titlerow">
                   <span className="subtype-option-name">{st.name}</span>
                   <span className="subtype-option-badges">
-                    {badge && <span className="subtype-cost-badge">{badge}</span>}
+                    {badge && <span className="subtype-cost-badge">{badge} {t('builder.credits')}</span>}
                     {st.limit != null && (
-                      <span className="subtype-limit-badge">LIMIT: {st.limit}</span>
+                      <span className="subtype-limit-badge">{t('subType.limit', { limit: st.limit })}</span>
                     )}
-                    <span className="subtype-final-cost">{finalCost} Credits/model</span>
+                    <span className="subtype-final-cost">{t('subType.perModel', { cost: finalCost })}</span>
                   </span>
                 </div>
                 {st.grantedKeywords && st.grantedKeywords.length > 0 && (
@@ -66,13 +68,13 @@ export function UnitSubTypeModal({ unit, onConfirm, onCancel }: Props) {
         </div>
 
         <div className="subtype-modal-footer">
-          <button className="btn-cancel" onClick={onCancel}>Cancel</button>
+          <button className="btn-cancel" onClick={onCancel}>{t('subType.cancel')}</button>
           <button
             className="btn-confirm"
             disabled={!chosenSubType}
             onClick={() => chosenSubType && onConfirm(chosenSubType)}
           >
-            Add {chosenSubType ? chosenSubType.name : unit.name}
+            {t('subType.add', { name: chosenSubType ? chosenSubType.name : unit.name })}
           </button>
         </div>
       </div>

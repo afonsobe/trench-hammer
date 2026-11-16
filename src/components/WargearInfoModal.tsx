@@ -1,4 +1,5 @@
 import { Weapon, WargearOption } from '../types/index.js';
+import { useTranslation } from 'react-i18next';
 import { KeywordChip, KeywordList } from './KeywordChip.js';
 import './WargearInfoModal.css';
 
@@ -33,6 +34,7 @@ function weaponRangeLabel(w: Weapon): string {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export function WargearInfoModal({ item, catType, costOverride, costCurrencyOverride, factionNote, onClose }: WargearInfoModalProps) {
+  const { t } = useTranslation();
   const isWeapon = catType === 'weapon';
   const weapon   = isWeapon ? (item as Weapon) : null;
   const gear     = !isWeapon ? (item as WargearOption) : null;
@@ -41,8 +43,8 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
 
   const costLabel =
     effectiveCostCurrency === 'glory'
-      ? `${effectiveCost} Glory`
-      : `${effectiveCost} Credits`;
+      ? `${effectiveCost} ${t('builder.glory')}`
+      : `${effectiveCost} ${t('builder.credits')}`;
 
   return (
     <div className="wginfo-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
@@ -53,7 +55,7 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
           <div>
             <h3 className="wginfo-title">{item.name}</h3>
             <p className="wginfo-subtitle">
-              {isWeapon ? 'Weapon' : gear?.type === 'armor' ? 'Armour' : 'Equipment'} · {costLabel}
+              {isWeapon ? t('wargearInfo.weapon') : gear?.type === 'armor' ? t('wargearInfo.armour') : t('wargearInfo.equipment')} · {costLabel}
             </p>
           </div>
           <button className="wginfo-close" onClick={onClose}>✕</button>
@@ -65,15 +67,15 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
           {/* ── Weapon table ──────────────────────────────────────── */}
           {weapon && (
             <section className="wginfo-section">
-              <h4 className="wginfo-section-title">Weapon Profile</h4>
+              <h4 className="wginfo-section-title">{t('wargearInfo.weaponProfile')}</h4>
               <div className="wginfo-table-wrap">
                 <table className="wginfo-table">
                   <thead>
                     <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Range</th>
-                      <th>Rules</th>
+                      <th>{t('wargearInfo.name')}</th>
+                      <th>{t('wargearInfo.type')}</th>
+                      <th>{t('wargearInfo.range')}</th>
+                      <th>{t('wargearInfo.rules')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -99,21 +101,21 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
           {/* ── Battlekit table ───────────────────────────────────── */}
           {gear && (
             <section className="wginfo-section">
-              <h4 className="wginfo-section-title">Battlekit Profile</h4>
+              <h4 className="wginfo-section-title">{t('wargearInfo.battlekitProfile')}</h4>
               <div className="wginfo-table-wrap">
                 <table className="wginfo-table">
                   <thead>
                     <tr>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Slot</th>
-                      <th>Keywords</th>
+                      <th>{t('wargearInfo.name')}</th>
+                      <th>{t('wargearInfo.type')}</th>
+                      <th>{t('wargearInfo.slot')}</th>
+                      <th>{t('wargearInfo.keywords')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td><strong>{gear.name}</strong></td>
-                      <td>{gear.type === 'armor' ? 'Armour' : 'Equipment'}</td>
+                      <td>{gear.type === 'armor' ? t('wargearInfo.armour') : t('wargearInfo.equipment')}</td>
                       <td>{gear.slot ?? '—'}</td>
                       <td className="wginfo-keywords-cell">
                         <KeywordList keywords={gear.keywords} />
@@ -127,7 +129,7 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
               )}
               {gear.grantsKeywords && gear.grantsKeywords.length > 0 && (
                 <p className="wginfo-grants">
-                  <strong>Grants keywords:</strong>{' '}
+                  <strong>{t('wargearInfo.grantsKeywords')}</strong>{' '}
                   {gear.grantsKeywords.map((kw, i) => (
                     <span key={kw}>
                       {i > 0 && <span className="kw-sep">, </span>}
@@ -138,7 +140,7 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
               )}
               {gear.conflictsWith && gear.conflictsWith.length > 0 && (
                 <p className="wginfo-conflicts">
-                  <strong>Cannot combine with:</strong>{' '}
+                  <strong>{t('wargearInfo.cannotCombine')}</strong>{' '}
                   {gear.conflictsWith.join(', ')}
                 </p>
               )}
@@ -147,7 +149,7 @@ export function WargearInfoModal({ item, catType, costOverride, costCurrencyOver
 
           {/* ── Faction restriction note ─────────────────────────── */}
           {factionNote && (
-            <p className="wginfo-faction-note">⚠ <strong>Restriction:</strong> {factionNote}</p>
+            <p className="wginfo-faction-note">⚠ <strong>{t('wargearInfo.restriction')}</strong> {factionNote}</p>
           )}
 
         </div>

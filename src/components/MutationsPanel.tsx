@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { GiftOfChaos, SelectedGiftOfChaos } from '../types/index.js';
 import './MutationsPanel.css';
 
@@ -22,6 +23,7 @@ export function MutationsPanel({
   onRemove,
   onClose,
 }: MutationsPanelProps) {
+  const { t } = useTranslation();
   const [search, setSearch] = useState('');
 
   const selectedMap = new Map(selectedGifts.map(g => [g.id, g]));
@@ -50,12 +52,12 @@ export function MutationsPanel({
         {/* Header */}
         <div className="mutations-header">
           <div>
-            <h2>☠ Gifts of Chaos — {unitName}</h2>
+            <h2>{t('mutations.title', { name: unitName })}</h2>
             <p className="mutations-subtitle">
-              Selected: <strong>{selectedGifts.length}/{maxGifts}</strong>
+              {t('mutations.selected')} <strong>{selectedGifts.length}/{maxGifts}</strong>
               {totalCost > 0 && (
                 <>
-                  {' '}· Cost: <strong>{totalCost} Credits</strong>
+                  {' '}{t('mutations.cost')} <strong>{totalCost} {t('builder.credits')}</strong>
                 </>
               )}
             </p>
@@ -68,14 +70,13 @@ export function MutationsPanel({
         <div className="mutations-scroll-body">
           {/* Rule reminder */}
           <div className="mutations-rule-note">
-            <strong>Accursed Gifts:</strong> Each Gift can be gained only once. ELITE models / Chaos
-            Spawns may have up to 4; others up to 2. During a one-off battle each costs 10 credits.
+            <strong>{t('mutations.ruleNoteStrong')}</strong> {t('mutations.ruleNote')}
           </div>
 
           {/* Selected gifts summary */}
           {selectedGifts.length > 0 && (
             <div className="mutations-selected">
-              <h3>Selected Gifts</h3>
+              <h3>{t('mutations.selectedGifts')}</h3>
               <div className="mutations-selected-list">
                 {selectedGifts.map(g => (
                   <div key={g.id} className="mutations-selected-item">
@@ -83,12 +84,12 @@ export function MutationsPanel({
                       <span className="mutations-sel-dice">{g.diceResult}</span>
                       <span className="mutations-sel-name">{g.name}</span>
                     </div>
-                    <span className="mutations-sel-cost">{g.cost} Credits</span>
+                    <span className="mutations-sel-cost">{g.cost} {t('builder.credits')}</span>
                     <button
                       className="btn-remove-mutation"
                       onClick={() => onRemove(g.id)}
                     >
-                      Remove
+                      {t('mutations.remove')}
                     </button>
                   </div>
                 ))}
@@ -101,12 +102,12 @@ export function MutationsPanel({
             <input
               className="mutations-search"
               type="text"
-              placeholder="Search gifts by name, dice result or keyword…"
+              placeholder={t('mutations.searchPlaceholder')}
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
             {atMax && (
-              <span className="mutations-at-max">Maximum gifts reached</span>
+              <span className="mutations-at-max">{t('mutations.atMax')}</span>
             )}
           </div>
 
@@ -125,13 +126,13 @@ export function MutationsPanel({
                   </div>
                   <p className="gift-description">{gift.description}</p>
                   <div className="gift-footer">
-                    <span className="gift-cost">{gift.cost} Credits</span>
+                    <span className="gift-cost">{gift.cost} {t('builder.credits')}</span>
                     {selected ? (
                       <button
                         className="btn-gift-remove"
                         onClick={() => onRemove(gift.id)}
                       >
-                        Remove
+                        {t('mutations.remove')}
                       </button>
                     ) : (
                       <button
@@ -147,7 +148,7 @@ export function MutationsPanel({
                           })
                         }
                       >
-                        Add
+                        {t('mutations.add')}
                       </button>
                     )}
                   </div>
@@ -155,7 +156,7 @@ export function MutationsPanel({
               );
             })}
             {filtered.length === 0 && (
-              <p className="mutations-no-results">No gifts match your search.</p>
+              <p className="mutations-no-results">{t('mutations.noResults')}</p>
             )}
           </div>
         </div>

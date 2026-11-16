@@ -25,6 +25,7 @@
  */
 
 import { SelectedWargear, Weapon, WargearOption } from '../types/index.js';
+import i18n from '../i18n/index.js';
 import { allWeapons } from './weapons.js';
 import { armourOptions, equipmentOptions, allFactionEquipment } from './equipment.js';
 
@@ -377,7 +378,7 @@ export function validateAddWargear(
     if (gear) {
       errors.push({
         code: 'DREADNOUGHT_NO_GEAR',
-        message: `The Dreadnought cannot be equipped with equipment or armour — only TWO-HANDED or HEAVY weapons from the Adeptus Astartes armoury.`,
+        message: i18n.t('wargearValidation.dreadNoGear'),
       });
       return errors;
     }
@@ -386,7 +387,7 @@ export function validateAddWargear(
       if (weapon.type === 'thrown' || weapon.keywords.includes('THROWN')) {
         errors.push({
           code: 'DREADNOUGHT_NO_THROWN',
-          message: `The Dreadnought cannot be equipped with thrown weapons.`,
+          message: i18n.t('wargearValidation.dreadNoThrown'),
         });
         return errors;
       }
@@ -398,7 +399,7 @@ export function validateAddWargear(
       if (!isEligible) {
         errors.push({
           code: 'DREADNOUGHT_WEAPONS_ONLY',
-          message: `The Dreadnought can only be equipped with TWO-HANDED or HEAVY weapons.`,
+          message: i18n.t('wargearValidation.dreadWeaponsOnly'),
         });
         return errors;
       }
@@ -415,7 +416,7 @@ export function validateAddWargear(
       if (dreadnoughtWeaponCount >= 2) {
         errors.push({
           code: 'DREADNOUGHT_WEAPON_LIMIT',
-          message: `The Dreadnought can only be equipped with up to 2 TWO-HANDED or HEAVY weapons.`,
+          message: i18n.t('wargearValidation.dreadWeaponLimit'),
         });
         return errors;
       }
@@ -435,7 +436,7 @@ export function validateAddWargear(
       if (alreadyEquipped && alreadyEquipped.quantity >= effectivePerModelLimit * unitCount) {
         errors.push({
           code: 'WEAPON_LIMIT',
-          message: `${weapon.name} can only be equipped ${effectivePerModelLimit} time(s) per model.`,
+          message: i18n.t('wargearValidation.weaponLimit', { name: weapon.name, limit: effectivePerModelLimit }),
         });
         return errors;
       }
@@ -452,7 +453,7 @@ export function validateAddWargear(
         const existingWeapon = lookupWeapon(existingThrown.id);
         errors.push({
           code: 'GRENADE_SLOT_FULL',
-          message: `Only 1 grenade/thrown weapon may be equipped. Remove ${existingWeapon?.name ?? existingThrown.id} first.`,
+          message: i18n.t('wargearValidation.grenadeSlotFull', { name: existingWeapon?.name ?? existingThrown.id }),
         });
         return errors;
       }
@@ -470,7 +471,7 @@ export function validateAddWargear(
       if (isSekhetar && isHeavy && usage.heavyRangedCount >= 1) {
         errors.push({
           code: 'SEKHETAR_HEAVY_LIMIT',
-          message: `Sekhetar Robot can only carry 1 HEAVY ranged weapon.`,
+          message: i18n.t('wargearValidation.sekhetarHeavyLimit'),
         });
       }
 
@@ -479,12 +480,12 @@ export function validateAddWargear(
         if (isTwo) {
           errors.push({
             code: 'NO_RANGED_HANDS_TWO',
-            message: `Cannot equip two-handed ranged weapon: only ${usage.maxRangedHands - usage.rangedHandsUsed} ranged hand slot(s) remaining.`,
+            message: i18n.t('wargearValidation.noRangedHandsTwo', { count: usage.maxRangedHands - usage.rangedHandsUsed }),
           });
         } else {
           errors.push({
             code: 'NO_RANGED_HANDS_ONE',
-            message: `Cannot equip another one-handed ranged weapon: no ranged hand slots remaining.`,
+            message: i18n.t('wargearValidation.noRangedHandsOne'),
           });
         }
       }
@@ -495,7 +496,7 @@ export function validateAddWargear(
         if (usage.meleeHandsUsed > projectedMaxMelee) {
           errors.push({
             code: 'SEKHETAR_HEAVY_BLOCKS_MELEE',
-            message: `Equipping a HEAVY ranged weapon would block a melee hand. Remove a melee weapon first.`,
+            message: i18n.t('wargearValidation.sekhetarHeavyBlocksMelee'),
           });
         }
       }
@@ -507,7 +508,7 @@ export function validateAddWargear(
       if (!isSekhetar && !isTwo && !isThrown && usage.hasTwoHandedRanged) {
         errors.push({
           code: 'TWO_HANDED_RANGED_CONFLICT',
-          message: `Cannot equip a one-handed ranged weapon while a two-handed ranged weapon is equipped.`,
+          message: i18n.t('wargearValidation.twoHandedRangedConflict'),
         });
       }
 
@@ -515,7 +516,7 @@ export function validateAddWargear(
       if (isTwo && usage.hasShield) {
         errors.push({
           code: 'TWO_HANDED_BLOCKS_SHIELD',
-          message: `Cannot equip a two-handed ranged weapon while a Shield is equipped. Remove the Shield first.`,
+          message: i18n.t('wargearValidation.twoHandedBlocksShield'),
         });
       }
 
@@ -526,7 +527,7 @@ export function validateAddWargear(
         if (heldCross > 0 && usage.meleeHandsUsed + heldCross > usage.maxMeleeHands) {
           errors.push({
             code: 'HELD_BLOCKS_MELEE',
-            message: `This HELD weapon permanently occupies ${heldCross} hand(s), but only ${Math.max(0, usage.maxMeleeHands - usage.meleeHandsUsed)} melee hand slot(s) available.`,
+            message: i18n.t('wargearValidation.heldBlocksMelee', { held: heldCross, available: Math.max(0, usage.maxMeleeHands - usage.meleeHandsUsed) }),
           });
         }
       }
@@ -546,7 +547,7 @@ export function validateAddWargear(
       if (isMainHandOnly && usage.hasMainHandWeapon) {
         errors.push({
           code: 'MAIN_HAND_ALREADY_USED',
-          message: `Only 1 MAIN HAND ONLY weapon can be equipped — the main hand is already occupied.`,
+          message: i18n.t('wargearValidation.mainHandAlreadyUsed'),
         });
       }
 
@@ -556,12 +557,12 @@ export function validateAddWargear(
         if (isTwo && !isStrong) {
           errors.push({
             code: 'NO_MELEE_HANDS_TWO',
-            message: `Cannot equip two-handed melee weapon: only ${usage.maxMeleeHands - usage.meleeHandsUsed} melee hand slot(s) remaining.`,
+            message: i18n.t('wargearValidation.noMeleeHandsTwo', { count: usage.maxMeleeHands - usage.meleeHandsUsed }),
           });
         } else {
           errors.push({
             code: 'NO_MELEE_HANDS_ONE',
-            message: `Cannot equip another melee weapon: no melee hand slots remaining.`,
+            message: i18n.t('wargearValidation.noMeleeHandsOne'),
           });
         }
       }
@@ -572,7 +573,7 @@ export function validateAddWargear(
         if (heldCross > 0 && usage.rangedHandsUsed + heldCross > usage.maxRangedHands) {
           errors.push({
             code: 'HELD_BLOCKS_RANGED',
-            message: `This HELD weapon permanently occupies ${heldCross} hand(s), but only ${Math.max(0, usage.maxRangedHands - usage.rangedHandsUsed)} ranged hand slot(s) available.`,
+            message: i18n.t('wargearValidation.heldBlocksRanged', { held: heldCross, available: Math.max(0, usage.maxRangedHands - usage.rangedHandsUsed) }),
           });
         }
       }
@@ -586,13 +587,13 @@ export function validateAddWargear(
       if (usage.hasShield) {
         errors.push({
           code: 'SHIELD_ALREADY_EQUIPPED',
-          message: `Only 1 Shield may be equipped.`,
+          message: i18n.t('wargearValidation.shieldAlreadyEquipped'),
         });
       }
       if (usage.hasTwoHandedRanged) {
         errors.push({
           code: 'SHIELD_BLOCKED_BY_TWO_HANDED_RANGED',
-          message: `Cannot equip a Shield while a two-handed ranged weapon is equipped.`,
+          message: i18n.t('wargearValidation.shieldBlockedByTwoHandedRanged'),
         });
       }
     }
@@ -601,7 +602,7 @@ export function validateAddWargear(
     if (gear.slot === 'body-armour' && usage.hasBodyArmour) {
       errors.push({
         code: 'ARMOUR_ALREADY_EQUIPPED',
-        message: `Only 1 body armour may be equipped. Remove the existing armour first.`,
+        message: i18n.t('wargearValidation.armourAlreadyEquipped'),
       });
     }
 
@@ -612,7 +613,7 @@ export function validateAddWargear(
     ) {
       errors.push({
         code: 'HEADGEAR_ALREADY_EQUIPPED',
-        message: `Only 1 headgear item may be equipped.`,
+        message: i18n.t('wargearValidation.headgearAlreadyEquipped'),
       });
     }
 
@@ -620,7 +621,7 @@ export function validateAddWargear(
     if (gear.slot === 'mark' && usage.hasMarkOfChaos) {
       errors.push({
         code: 'MARK_ALREADY_EQUIPPED',
-        message: `Only 1 Mark of Chaos may be equipped per model.`,
+        message: i18n.t('wargearValidation.markAlreadyEquipped'),
       });
     }
 
@@ -631,7 +632,7 @@ export function validateAddWargear(
           const conflictItem = lookupAnyItem(conflictId);
           errors.push({
             code: 'ITEM_CONFLICT',
-            message: `${gear.name} cannot be combined with ${conflictItem?.name ?? conflictId}.`,
+            message: i18n.t('wargearValidation.itemConflict', { name: gear.name, conflict: conflictItem?.name ?? conflictId }),
           });
         }
       }
@@ -645,7 +646,7 @@ export function validateAddWargear(
         const conflictItem = lookupAnyItem(conflictId);
         errors.push({
           code: 'ITEM_CONFLICT',
-          message: `${weapon.name} cannot be combined with ${conflictItem?.name ?? conflictId}.`,
+          message: i18n.t('wargearValidation.itemConflict', { name: weapon.name, conflict: conflictItem?.name ?? conflictId }),
         });
       }
     }
@@ -680,7 +681,7 @@ export function validateLoadout(
   if (usage.rangedHandsUsed > usage.maxRangedHands) {
     errors.push({
       code: 'RANGED_HANDS_EXCEEDED',
-      message: `Ranged hand slots exceeded: ${usage.rangedHandsUsed} / ${usage.maxRangedHands}.`,
+      message: i18n.t('wargearValidation.rangedHandsExceeded', { used: usage.rangedHandsUsed, max: usage.maxRangedHands }),
     });
   }
 
@@ -688,7 +689,7 @@ export function validateLoadout(
   if (usage.meleeHandsUsed > usage.maxMeleeHands) {
     errors.push({
       code: 'MELEE_HANDS_EXCEEDED',
-      message: `Melee hand slots exceeded: ${usage.meleeHandsUsed} / ${usage.maxMeleeHands}.`,
+      message: i18n.t('wargearValidation.meleeHandsExceeded', { used: usage.meleeHandsUsed, max: usage.maxMeleeHands }),
     });
   }
 
@@ -696,7 +697,7 @@ export function validateLoadout(
   if (usage.hasShield && usage.hasTwoHandedRanged) {
     errors.push({
       code: 'SHIELD_TWO_HANDED_CONFLICT',
-      message: `Shield cannot be equipped alongside a two-handed ranged weapon.`,
+      message: i18n.t('wargearValidation.shieldTwoHandedConflict'),
     });
   }
 
@@ -709,7 +710,7 @@ export function validateLoadout(
           const conflictItem = lookupAnyItem(conflictId);
           errors.push({
             code: 'ITEM_CONFLICT',
-            message: `${gear.name} cannot be combined with ${conflictItem?.name ?? conflictId}.`,
+            message: i18n.t('wargearValidation.itemConflict', { name: gear.name, conflict: conflictItem?.name ?? conflictId }),
           });
         }
       }
@@ -721,7 +722,7 @@ export function validateLoadout(
           const conflictItem = lookupAnyItem(conflictId);
           errors.push({
             code: 'ITEM_CONFLICT',
-            message: `${weapon.name} cannot be combined with ${conflictItem?.name ?? conflictId}.`,
+            message: i18n.t('wargearValidation.itemConflict', { name: weapon.name, conflict: conflictItem?.name ?? conflictId }),
           });
         }
       }
