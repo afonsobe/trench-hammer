@@ -4,6 +4,13 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.11] - 2026-11-29
+
+### Changed
+- Translated the remaining hardcoded UI text to pt-BR: the Patron Guide tab in Campaign Manager and the Sisterhood path labels (Novitiate / Battle Sister / Repentia).
+
+---
+
 ## [2.0.10] - 2026-11-29
 
 ### Added
@@ -56,7 +63,7 @@ All notable changes to the Trench Hammer Army Builder application are documented
 ## [2.0.4] - 2026-11-16
 
 ### Added
-- **Phase 3 i18n**: translated the remaining modals and panels — `QuickBuildWizard`, `TerrainGenerator`, `TacticalAnalysis`, `RulesReference`, `BattleReportLog`, `PsychicPanel`, `MutationsPanel`, `SavedArmiesModal`, `MercenaryPanel`, `UpgradePanel`, `EliteProgressionModal`, the Wargear/Mercenary/SubType/Lore/WarbandLore info modals, and the Sisterhood Path banner in `ArmyBuilder` — in both `en` and `pt-BR`.
+- **Phase 3 i18n**: translated the remaining modals and panels â€” `QuickBuildWizard`, `TerrainGenerator`, `TacticalAnalysis`, `RulesReference`, `BattleReportLog`, `PsychicPanel`, `MutationsPanel`, `SavedArmiesModal`, `MercenaryPanel`, `UpgradePanel`, `EliteProgressionModal`, the Wargear/Mercenary/SubType/Lore/WarbandLore info modals, and the Sisterhood Path banner in `ArmyBuilder` â€” in both `en` and `pt-BR`.
 - Wargear slot validation messages now resolve through `i18n.t` (`wargearValidation.*`).
 
 ### Fixed
@@ -125,7 +132,7 @@ All notable changes to the Trench Hammer Army Builder application are documented
 ## [1.4.2] - 2026-05-30
 
 ### Fixed
-- **Foetid Blight-Drone weapon mutual exclusion**: The Drone's three integrated weapon options (Fleshmower, Twin Plague Spewers, Twin Blight Launchers) can now only be equipped one at a time — adding any one of them blocks the other two, matching the "choose one" rule from the Death Guard roster. Added `conflictsWith` support to the `Weapon` type and extended `validateAddWargear` / `validateLoadout` in `wargearSlotValidation.ts` to enforce weapon-level conflicts.
+- **Foetid Blight-Drone weapon mutual exclusion**: The Drone's three integrated weapon options (Fleshmower, Twin Plague Spewers, Twin Blight Launchers) can now only be equipped one at a time â€” adding any one of them blocks the other two, matching the "choose one" rule from the Death Guard roster. Added `conflictsWith` support to the `Weapon` type and extended `validateAddWargear` / `validateLoadout` in `wargearSlotValidation.ts` to enforce weapon-level conflicts.
 
 ---
 

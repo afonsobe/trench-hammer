@@ -1496,11 +1496,11 @@ export function ArmyBuilder({
                             {t('sisterhood.title')}
                           </div>
                           <div className="sisterhood-chain-steps">
-                            <span className={`sisterhood-step ${isNovitiate && !promoted ? 'sisterhood-step-active' : ''}`}>Novitiate</span>
+                            <span className={`sisterhood-step ${isNovitiate && !promoted ? 'sisterhood-step-active' : ''}`}>{t('sisterhood.novitiate')}</span>
                             <span className="sisterhood-step-arrow">→</span>
-                            <span className={`sisterhood-step ${(isSister) || (isNovitiate && promoted) || (isRepentia && repPromoted) ? 'sisterhood-step-active' : ''}`}>Battle Sister</span>
+                            <span className={`sisterhood-step ${(isSister) || (isNovitiate && promoted) || (isRepentia && repPromoted) ? 'sisterhood-step-active' : ''}`}>{t('sisterhood.battleSister')}</span>
                             <span className="sisterhood-step-arrow">↔</span>
-                            <span className={`sisterhood-step ${isRepentia && !repPromoted ? 'sisterhood-step-active' : ''}`}>Repentia</span>
+                            <span className={`sisterhood-step ${isRepentia && !repPromoted ? 'sisterhood-step-active' : ''}`}>{t('sisterhood.repentia')}</span>
                           </div>
                           {/* Novitiate: mission counter + promotion condition */}
                           {isNovitiate && !promoted && (

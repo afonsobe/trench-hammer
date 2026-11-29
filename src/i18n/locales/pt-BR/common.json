@@ -387,7 +387,106 @@
     "tabResources": "Recursos",
     "tabSkills": "Habilidades",
     "tabPatron": "Patrono",
-    "tabGuide": "? Guia"
+    "tabGuide": "? Guia",
+    "patronGuide": [
+      {
+        "phase": "Preparação da Campanha  (uma vez)",
+        "title": "Escolha Seu Patrono",
+        "description": "Antes do seu primeiro jogo de campanha, selecione um Patrono para sua warband. Essa escolha é permanente — escolha com base na sua facção e estilo de jogo.",
+        "bullets": [
+          "Abra o Construtor de Exércitos → encontre a seção Patrono no painel da warband.",
+          "Escolha entre os Patronos disponíveis para sua facção (Imperial / Caos / específicos da facção).",
+          "Volte aqui à aba Patrono para ver todas as Habilidades de Patrono que seus modelos podem obter."
+        ],
+        "tip": "Warbands do Caos escolhem entre Patronos do Caos; warbands Imperiais, entre Patronos Imperiais. Alguns Patronos exigem uma subfacção específica."
+      },
+      {
+        "phase": "Fase Pré-Jogo  (a cada batalha)",
+        "title": "Aplique os Efeitos de Patrono do Início da Batalha",
+        "description": "Antes do deploy, verifique se algum modelo possui uma Habilidade de Patrono que é ativada no início do jogo.",
+        "bullets": [
+          "Abra a aba Patrono → Efeitos Ativos da Warband → categoria \"⚔ Battle Setup\".",
+          "Legal Action: após o deploy, mova um modelo inimigo até 6\" (não para dentro de Melee nem de terreno intransponível).",
+          "Master of Spies (apenas Inquisition): role sua Shadow Operation duas vezes e escolha um resultado.",
+          "Master of the Void: até 2 modelos ROGUE TRADER não-Elite ganham DEEP STRIKE nesta batalha."
+        ],
+        "tip": "Se nenhum modelo tem habilidades de Battle Setup ainda, pule esta etapa. Você as desbloqueará pela Progressão de Elite."
+      },
+      {
+        "phase": "Durante a Batalha",
+        "title": "Use as Habilidades de Patrono nos Seus Modelos",
+        "description": "As Habilidades de Patrono funcionam exatamente como habilidades comuns — estão sempre ativas no modelo que as possui.",
+        "bullets": [
+          "Bônus passivos (ex.: Brazen Hide, Loathsome Grace) estão sempre ativos.",
+          "Habilidades acionadas (ex.: Profane Zeal, Zealous Persecution) disparam quando sua condição é cumprida.",
+          "Habilidades ativas (ex.: Daemonic Whispers, Exalted Possessor) exigem uma Ação ou Teste de Sucesso durante a Ativação desse modelo."
+        ],
+        "tip": "Use a aba Patrono → lista de Habilidades do Patrono como referência rápida do que cada habilidade faz durante o jogo."
+      },
+      {
+        "phase": "Pós-Jogo  →  Progressão de Elite",
+        "title": "Ganhe Habilidades de Patrono com um Resultado 2 ou 12",
+        "description": "Após a batalha, modelos Elite rolam em uma Tabela de Habilidades. Um resultado 2 ou 12 permite que o modelo escolha uma Habilidade de Patrono.",
+        "bullets": [
+          "Abra o Construtor de Exércitos → selecione o modelo Elite → toque em Progressão de Elite.",
+          "Role uma tabela de habilidades. Quando o resultado for 2 ou 12, o Seletor de Habilidades de Patrono aparece automaticamente.",
+          "Navegue pelas habilidades disponíveis — filtradas pelas palavras-chave do modelo (Leader Only, Psyker Only, etc.).",
+          "Escolha uma. A habilidade é salva com um selo ⚜. Um modelo não pode pegar a mesma Habilidade de Patrono duas vezes."
+        ],
+        "tip": "Habilidades com condições \"Leader Only\" ou \"Psyker Only\" só aparecem no seletor para modelos qualificados."
+      },
+      {
+        "phase": "Pós-Jogo  →  Etapa do Intendente",
+        "title": "Aplique as Habilidades de Patrono de Redução de Custo",
+        "description": "Se algum modelo possui Supply Shipment ou uma Habilidade de Patrono similar, aplique esses descontos ao comprar novo equipamento.",
+        "bullets": [
+          "Abra a aba Patrono → Efeitos Ativos da Warband → \"💰 Cost Reductions\".",
+          "Supply Shipment: Armour & Equipment — itens que custam ≥15cr custam 5cr a menos (LIMIT: 1 modelo).",
+          "Supply Shipment: Melee Weapons — armas corpo a corpo que custam ≥10cr custam 5cr a menos (LIMIT: 1 modelo).",
+          "Supply Shipment: Ranged Weapons — armas à distância que custam ≥20cr custam 5cr a menos (LIMIT: 1 modelo).",
+          "Esses descontos ficam ativos enquanto o portador da habilidade estiver na warband (não morto nem aposentado)."
+        ],
+        "tip": "Dois modelos não podem acumular o mesmo tipo de Supply Shipment. Cada LIMIT:1 significa que apenas um modelo da warband pode ter aquela habilidade específica."
+      },
+      {
+        "phase": "Pós-Jogo  →  Etapa de Reforços",
+        "title": "Verifique as Habilidades de Patrono de Aumento de Limite",
+        "description": "Algumas Habilidades de Patrono aumentam permanentemente o LIMIT de certas unidades, armas ou equipamentos.",
+        "bullets": [
+          "Abra a aba Patrono → Efeitos Ativos da Warband → \"📋 Limit Increases\".",
+          "Organizational Talent: o LIMIT de um item de battlekit aumenta em 1 (anote sua escolha).",
+          "Secret Forces: o LIMIT de um tipo de Troop aumenta em 1 (não pode escolher LIMIT:1 nem modelos LARGE).",
+          "Port Contacts: o LIMIT de qualquer arma, armadura ou equipamento aumenta em 1.",
+          "Tactical Acumen: o limite de um tipo de modelo não-ELITE aumenta em 1."
+        ],
+        "tip": "O app registra quem possui cada habilidade, mas o item/unidade específico que você escolheu para um aumento de Limite fica por sua conta anotar."
+      },
+      {
+        "phase": "Pós-Jogo  →  Etapa de Renda",
+        "title": "Colete Renda de Glória e Créditos",
+        "description": "Após cada batalha, colete qualquer Glória ou Crédito concedido por Habilidades de Patrono.",
+        "bullets": [
+          "Abra a aba Patrono → Efeitos Ativos da Warband → \"⭐ Glory & Credit Income\".",
+          "Guild Affiliate: ganhe +2D6×10 créditos — role e some aos Créditos de Reserva na aba Visão Geral.",
+          "Trusted War Leader (Leader Only): ganhe +1 Glória de Reserva.",
+          "Inquisitorial Honor (apenas não-Inquisition): ganhe +1 Glória de Reserva se este modelo participou.",
+          "Acquisitions: seu limite de créditos para missões aumenta permanentemente em 25."
+        ],
+        "tip": "Atualize os Créditos de Reserva e a Glória de Reserva na aba Visão Geral após coletar a renda."
+      },
+      {
+        "phase": "Pós-Jogo  →  Visita do Patrono  (opcional)",
+        "title": "Troque Glória por Pontos de Vitória de Campanha",
+        "description": "A qualquer momento durante a Fase de Campanha, seu Patrono pode interceder em seu favor. Gaste 1 Glória de Reserva para ganhar 1 PV de Campanha.",
+        "bullets": [
+          "Abra a aba Patrono → role até a Visita do Patrono no final.",
+          "Toque em \"Trocar 1 Glória → 1 PV de Campanha\" (botão desativado se a Glória de Reserva for 0).",
+          "A Glória de Reserva diminui em 1; o PV de Campanha aumenta em 1.",
+          "Use isso quando estiver perto de um marco de PV ou indo para o Finale."
+        ],
+        "tip": "A Glória também paga outras ações de campanha. Troque-a por PV apenas quando tiver excedente ou precisar urgentemente de PV de Campanha."
+      }
+    ]
   },
   "validation": {
     "pointsExceeded": "Warband excede o limite de créditos: {{total}} / {{limit}} Créditos",
@@ -1009,6 +1108,9 @@
     "redeemed": "✅ Redimida — agora conta como Battle Sister. Equipe Power Armour se ainda não o fez.",
     "gainsBefore": "⭐ Ganha permanentemente",
     "negateFear": "NEGATE FEAR",
-    "gainsAfter": "(substitui Penitence of Cowardice — ela nunca poderá ser rebaixada novamente)."
+    "gainsAfter": "(substitui Penitence of Cowardice — ela nunca poderá ser rebaixada novamente).",
+    "novitiate": "Novitiate",
+    "battleSister": "Battle Sister",
+    "repentia": "Repentia"
   }
 }
