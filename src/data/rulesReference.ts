@@ -752,7 +752,9 @@ As Melee: use the weapon's Ranged or Melee Characteristic. Can be used as an Off
     category: 'Keywords',
     body: `On a BLAST miss: scatter distance = 7 minus the Success Roll result.
 
-Opponent moves the impact point that many inches in a direction of their choice (must have LoS to the original target).`,
+Opponent moves the impact point that many inches in a direction of their choice (must have LoS to the original target).
+
+A BLAST weapon without SCATTER cannot target a point on the battlefield.`,
     tags: ['scatter', 'blast', 'miss', 'deviate', 'opponent'],
   },
   {
@@ -939,8 +941,15 @@ A model can have up to 6 STUN MARKERS in addition to any BLOOD or INFECTION MARK
 
 When an effect allows you to remove BLOOD MARKERS, you can remove STUN MARKERS instead, or a mix of both.
 
-Stunlock: When an enemy model activates, you can spend 6 of its STUN MARKERS to Stunlock it — the model falls Down and its Activation ends immediately. If the model is already Down, you can spend 3 STUN MARKERS instead and it remains Down.`,
+Stunlock: When an enemy model activates, you can spend 6 of its STUN MARKERS to Stunlock it. The model must make a Success Roll (modified by its BLOOD/STUN MARKERS); if it fails, it falls Down and its Activation immediately ends. If the model is already Down, you can spend 3 STUN MARKERS instead.`,
     tags: ['stun', 'marker', 'stunlock', 'blood', 'down'],
+  },
+  {
+    id: 'controlled_markers',
+    title: 'CONTROLLED MARKERS',
+    category: 'Markers',
+    body: `Controlled Markers are objective markers that a Warband can control during a mission. Check the mission rules for how a marker is controlled and scored.`,
+    tags: ['controlled', 'marker', 'objective'],
   },
   {
     id: 'blood_markers',
