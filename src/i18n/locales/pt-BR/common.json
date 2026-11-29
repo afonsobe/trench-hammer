@@ -491,6 +491,7 @@
   "validation": {
     "pointsExceeded": "Warband excede o limite de créditos: {{total}} / {{limit}} Créditos",
     "gloryDisabled": "Warband está gastando {{glory}} Glória mas o Limite de Glória está em 0 (desativado)",
+    "mercenaryLimit": "Mercenários demais: {{count}} / {{limit}} (um terço da Força de Campo máxima)",
     "gloryExceeded": "Warband excede o limite de glória: {{glory}} / {{limit}} Glória",
     "noModels": "Warband deve conter pelo menos um modelo",
     "minLeaders": "Mínimo recomendado de {{min}} líder(es), você tem {{count}}",

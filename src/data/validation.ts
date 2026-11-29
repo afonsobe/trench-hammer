@@ -103,6 +103,18 @@ export function validateWarband(warband: Warband): ValidationResult {
     });
   }
 
+  // Mercenary Limit: one third of max Field Strength (Smaller Start table: 500 → 8 … 1600 → 19), rounded
+  const fieldStrength = Math.min(19, Math.max(8, Math.round(warband.pointLimit / 100) + 3));
+  const mercLimit = Math.round(fieldStrength / 3);
+  const mercCount = (warband.mercenaries ?? []).reduce((n, m) => n + (m.count || 1), 0);
+  if (mercCount > mercLimit) {
+    errors.push({
+      code: 'MERCENARY_LIMIT',
+      message: i18n.t('validation.mercenaryLimit', { count: mercCount, limit: mercLimit }),
+      severity: 'error',
+    });
+  }
+
   // Check minimum models
   const totalModels = calculateTotalModels(warband);
   if (totalModels === 0) {
