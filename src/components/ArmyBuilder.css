@@ -616,6 +616,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* Validation badges and translated labels can be wider than the
+     selected-units column; wrap them instead of collapsing the unit name. */
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.8rem;
 }
@@ -632,8 +635,9 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  flex: 1;
-  min-width: 0;
+  /* Keep the unit name visible even when the cost/badge/buttons wrap. */
+  flex: 1 1 110px;
+  min-width: 110px;
 }
 .unit-name-block h4 {
   margin: 0;
@@ -713,8 +717,9 @@
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
+  /* Allow longer translated validation text to wrap inside the card. */
+  white-space: normal;
+  flex-shrink: 1;
   cursor: default;
 }
 
@@ -821,12 +826,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  /* Longer translated button labels need a second row instead of forcing
+     the selected-unit panel to scroll horizontally. */
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .unit-actions-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin-left: auto;
 }

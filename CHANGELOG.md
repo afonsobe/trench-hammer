@@ -4,6 +4,14 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.8] - 2026-11-29
+
+### Fixed
+- Fixed horizontal overflow in the desktop selected-units panel: translated unit action buttons and validation badges now wrap, and the unit name stays visible.
+- Completed the `pt-BR` layout audit across the remaining desktop modals/panels and the mobile UI at 390px; no further horizontal overflow was found.
+
+---
+
 ## [2.0.7] - 2026-11-29
 
 ### Changed
