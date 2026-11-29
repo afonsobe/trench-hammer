@@ -4,6 +4,13 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.7] - 2026-11-29
+
+### Changed
+- Translated the remaining UI chrome in `App.tsx`: the "session restored" and "shared warband loaded" toasts now follow the selected language. All other remaining English text is game data/rules and stays unchanged.
+
+---
+
 ## [2.0.6] - 2026-11-29
 
 ### Changed

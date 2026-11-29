@@ -5,7 +5,9 @@
   },
   "app": {
     "name": "Trench Hammer - Construtor de Exércitos",
-    "tagline": "Monte e valide suas warbands"
+    "tagline": "Monte e valide suas warbands",
+    "sessionRestored": "Sessão restaurada ✓",
+    "sharedWarbandLoaded": "Warband compartilhada carregada ✓"
   },
   "nav": {
     "build": "Montar",

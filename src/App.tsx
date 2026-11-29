@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArmyBuilder } from './components/ArmyBuilder'
 import { MobileApp } from './components/mobile/MobileApp'
 import { useMobile } from './hooks/useMobile'
@@ -53,6 +54,7 @@ const _blankWarband: Warband = {
 
 function App() {
   const isMobile = useMobile()
+  const { t } = useTranslation()
 
   // ── Shared warband state — initialised from saved draft when available ────
   const [selectedFaction,    setSelectedFaction]    = useState<string>(_savedDraft?.selectedFaction    ?? _defaultFaction)
@@ -76,7 +78,7 @@ function App() {
       _savedDraft?.warband &&
       ((_savedDraft.warband.units?.length ?? 0) > 0 ||
         _savedDraft.warband.name !== 'My Warband')
-    ) return 'Session restored ✓'
+    ) return t('app.sessionRestored')
     return null
   })
   useEffect(() => {
@@ -97,7 +99,7 @@ function App() {
       setGloryLimit(payload.gloryLimit)
       setWarband(migrated)
       clearShareHash()
-      setDraftToast('Shared warband loaded ✓')
+      setDraftToast(t('app.sharedWarbandLoaded'))
     })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 

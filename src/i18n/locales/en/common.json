@@ -5,7 +5,9 @@
   },
   "app": {
     "name": "Trench Hammer - Army Builder",
-    "tagline": "Build and validate your warbands"
+    "tagline": "Build and validate your warbands",
+    "sessionRestored": "Session restored ✓",
+    "sharedWarbandLoaded": "Shared warband loaded ✓"
   },
   "nav": {
     "build": "Build",
