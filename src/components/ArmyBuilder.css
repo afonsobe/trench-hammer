@@ -40,7 +40,10 @@
 }
 
 .builder-sidebar {
-  width: 300px;
+  /* Wide enough for the longer pt-BR tool labels; don't let flex shrink it. */
+  width: 360px;
+  flex: 0 0 360px;
+  min-width: 360px;
   background-color: #242424;
   border-right: 2px solid #444;
   padding: 1.5rem;
@@ -277,11 +280,10 @@
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.1s;
-  /* Let longer translations wrap instead of overflowing the grid. */
+  /* Wrap only at word boundaries — never split a word or token such as ".md". */
   white-space: normal;
   line-height: 1.25;
   text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .btn-army-io:hover  { opacity: 0.85; transform: translateY(-1px); }

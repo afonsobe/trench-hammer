@@ -4,6 +4,13 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.6] - 2026-11-29
+
+### Changed
+- Widened the desktop sidebar (360px, no flex shrink) so the pt-BR Warband Tools labels stay on one line. Long phrases such as "Link de Compartilhamento" still wrap at word boundaries, but tokens like ".md" are never split.
+
+---
+
 ## [2.0.5] - 2026-11-29
 
 ### Fixed
