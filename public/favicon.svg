@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f1722"/>
+  <rect x="24" y="24" width="464" height="464" rx="80" fill="none" stroke="#16566a" stroke-width="12"/>
+
+  <!-- Hammer behind the helmet: head upper-left, handle lower-right -->
+  <g transform="rotate(-38 256 256)">
+    <rect x="240" y="92" width="32" height="286" rx="16" fill="#c4a862"/>
+    <rect x="184" y="72" width="144" height="62" rx="12" fill="#e7dfd1"/>
+    <rect x="164" y="84" width="30" height="38" rx="7" fill="#a8843e"/>
+    <rect x="318" y="84" width="30" height="38" rx="7" fill="#a8843e"/>
+  </g>
+
+  <!-- Trench helmet -->
+  <path d="M104 300 C104 186 172 118 256 118 C340 118 408 186 408 300 Z" fill="#0e7490"/>
+  <path d="M136 292 C136 202 190 146 256 146 C322 146 376 202 376 292 Z" fill="#155f72"/>
+  <rect x="86" y="292" width="340" height="44" rx="22" fill="#c4a862"/>
+  <rect x="106" y="302" width="300" height="8" rx="4" fill="#f1d98a" opacity="0.65"/>
+  <circle cx="256" cy="126" r="11" fill="#e7dfd1"/>
+  <circle cx="172" cy="174" r="9" fill="#e7dfd1" opacity="0.8"/>
+  <circle cx="340" cy="174" r="9" fill="#e7dfd1" opacity="0.8"/>
+
+  <!-- Trench lines -->
+  <path d="M120 388 H392" stroke="#16566a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M152 428 H360" stroke="#124856" stroke-width="12" stroke-linecap="round"/>
+</svg>

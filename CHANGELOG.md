@@ -4,6 +4,13 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.9] - 2026-11-29
+
+### Changed
+- Replaced the browser tab/page icon with a new trench helmet and hammer design. Added a vector favicon, PNG fallbacks, and updated the PWA manifest and service worker cache.
+
+---
+
 ## [2.0.8] - 2026-11-29
 
 ### Fixed
