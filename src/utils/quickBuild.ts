@@ -14,6 +14,7 @@ import { getAllowedWargearIds } from '../data/faction_wargear.js';
 import { lookupWeapon, lookupWargear } from '../data/wargearSlotValidation.js';
 import { getDisciplinesForFaction } from '../data/psychicDisciplines.js';
 import { getSubFactionById, getDefaultSubFactionId } from '../data/subfactions.js';
+import i18n from '../i18n/index.js';
 
 // ─── Public types ────────────────────────────────────────────────────────────
 
@@ -78,51 +79,42 @@ export const BEGINNER_FACTION_IDS = [
   'necromunda_gang',
 ] as const;
 
+// Tip/label text is resolved through getters so it follows the active i18n
+// language whenever a build is generated or a label is rendered.
 const FACTION_TIPS: Partial<Record<string, string>> = {
-  adeptus_astartes:
-    'Space Marines are elite warriors with great armour and stats. Fewer models but each one punches hard — ideal first choice.',
-  astra_militarum:
-    'The Imperial Guard fights with massed infantry and firepower. Lots of models to learn the rules with, and very familiar to 40k fans.',
-  chaos_cult:
-    'Cheap, numerous cultists make this forgiving for beginners. Overwhelming numbers compensate for weaker individuals.',
-  orks:
-    'Big green fighting machines. Low complexity — just charge the enemy! Great for a fun, aggressive first game.',
-  necromunda_gang:
-    'Flexible gang fighters with cheap base costs. Great for trying many unit types without blowing the whole budget on one model.',
-  adeptus_sororitas:
-    'Sisters of Battle: faith-driven warriors with solid armour and ranged firepower plus support abilities.',
-  heretic_astartes:
-    'Chaos Space Marines mirror the loyalists but with darker flavour and access to Marks of Chaos.',
-  chaos_daemons:
-    'Summoned daemons with powerful special rules. Higher complexity, but fun and thematic.',
-  t_au_empire:
-    "T'au excel at ranged combat with battlesuits and drones. Very shooty, moderate complexity.",
-  necrons:
-    'Undying automata that can reanimate after being struck down. Tanky and methodical.',
+  get adeptus_astartes() { return i18n.t('quickBuild.tipFactionAdeptusAstartes'); },
+  get astra_militarum() { return i18n.t('quickBuild.tipFactionAstraMilitarum'); },
+  get chaos_cult() { return i18n.t('quickBuild.tipFactionChaosCult'); },
+  get orks() { return i18n.t('quickBuild.tipFactionOrks'); },
+  get necromunda_gang() { return i18n.t('quickBuild.tipFactionNecromundaGang'); },
+  get adeptus_sororitas() { return i18n.t('quickBuild.tipFactionAdeptusSororitas'); },
+  get heretic_astartes() { return i18n.t('quickBuild.tipFactionHereticAstartes'); },
+  get chaos_daemons() { return i18n.t('quickBuild.tipFactionChaosDaemons'); },
+  get t_au_empire() { return i18n.t('quickBuild.tipFactionTauEmpire'); },
+  get necrons() { return i18n.t('quickBuild.tipFactionNecrons'); },
 };
 
-const DEFAULT_FACTION_TIP = 'A capable warband. Read their faction rules for special abilities.';
+function defaultFactionTip(): string {
+  return i18n.t('quickBuild.tipFactionDefault');
+}
 
 const PLAY_STYLE_TIPS: Record<PlayStyle, string> = {
-  balanced:
-    'A balanced mix of elites and troops. No extreme weaknesses — great for learning all the mechanics.',
-  aggressive:
-    'Close-combat focused. Rush the enemy and win in melee. Keep moving and use terrain for cover on the way in.',
-  ranged:
-    'Stand back, take cover, and shoot. Focus fire on single targets to take them off the board quickly.',
-  horde:
-    'Maximum models on a budget. Losing a few hurts less. Overwhelm the enemy with activations and board presence.',
-  elite:
-    'A small warband of hard-hitting elites. Every model matters — play carefully, use cover, and pick your fights.',
+  get balanced() { return i18n.t('quickBuild.tipStyleBalanced'); },
+  get aggressive() { return i18n.t('quickBuild.tipStyleAggressive'); },
+  get ranged() { return i18n.t('quickBuild.tipStyleRanged'); },
+  get horde() { return i18n.t('quickBuild.tipStyleHorde'); },
+  get elite() { return i18n.t('quickBuild.tipStyleElite'); },
 };
 
-const GENERAL_TIPS = [
-  'Start with the standard 700-credit game size to learn the core rules.',
-  'Always use terrain — cover is critical. Shooting from behind a wall is much safer.',
-  'Blood Markers slow your models: try to remove them or force the enemy to spend theirs.',
-  'ELITE models can earn XP and Campaign Skills during a campaign. Protect them!',
-  'Read the keywords on your units before the game — they unlock a lot of special plays.',
-];
+function generalTips(): string[] {
+  return [
+    i18n.t('quickBuild.generalTip1'),
+    i18n.t('quickBuild.generalTip2'),
+    i18n.t('quickBuild.generalTip3'),
+    i18n.t('quickBuild.generalTip4'),
+    i18n.t('quickBuild.generalTip5'),
+  ];
+}
 
 // ─── Scoring ─────────────────────────────────────────────────────────────────
 
@@ -718,9 +710,9 @@ function buildForFaction(
     totalModels: 0,
     playStyle,
     buildLabel: `${faction?.name ?? factionId}`,
-    factionTip: FACTION_TIPS[factionId] ?? DEFAULT_FACTION_TIP,
+    factionTip: FACTION_TIPS[factionId] ?? defaultFactionTip(),
     playstyleTip: PLAY_STYLE_TIPS[playStyle],
-    generalTips: GENERAL_TIPS,
+    generalTips: generalTips(),
     warbandUnits: [],
     infeasible: true,
   };
@@ -859,7 +851,12 @@ function buildForFaction(
   const totalCredits = lineItems.reduce((s, l) => s + l.creditCost, 0);
   const totalModels  = lineItems.reduce((s, l) => s + l.count,      0);
 
-  const styleLabel = playStyle.charAt(0).toUpperCase() + playStyle.slice(1);
+  const styleLabel =
+    playStyle === 'balanced'   ? i18n.t('quickBuild.styleBalanced') :
+    playStyle === 'aggressive' ? i18n.t('quickBuild.styleAggressive') :
+    playStyle === 'ranged'     ? i18n.t('quickBuild.styleRanged') :
+    playStyle === 'horde'      ? i18n.t('quickBuild.styleHorde') :
+                                 i18n.t('quickBuild.styleElite');
 
   // Tiered wargear budget: elites get more, troops get less.
   // Any leftover budget from unit selection is divided proportionally
@@ -895,9 +892,9 @@ function buildForFaction(
     totalModels,
     playStyle,
     buildLabel: `${styleLabel} ${faction.name}`,
-    factionTip: FACTION_TIPS[factionId] ?? DEFAULT_FACTION_TIP,
+    factionTip: FACTION_TIPS[factionId] ?? defaultFactionTip(),
     playstyleTip: PLAY_STYLE_TIPS[playStyle],
-    generalTips: GENERAL_TIPS,
+    generalTips: generalTips(),
     warbandUnits,
   };
 }
@@ -929,11 +926,11 @@ export function quickBuild(config: QuickBuildConfig): QuickBuildResult[] {
 }
 
 export const PLAY_STYLE_LABELS: Record<PlayStyle, string> = {
-  balanced:   'Balanced',
-  aggressive: 'Aggressive',
-  ranged:     'Ranged',
-  horde:      'Horde',
-  elite:      'Elite',
+  get balanced()   { return i18n.t('quickBuild.styleBalanced'); },
+  get aggressive() { return i18n.t('quickBuild.styleAggressive'); },
+  get ranged()     { return i18n.t('quickBuild.styleRanged'); },
+  get horde()      { return i18n.t('quickBuild.styleHorde'); },
+  get elite()      { return i18n.t('quickBuild.styleElite'); },
 };
 
 export const PLAY_STYLE_ICONS: Record<PlayStyle, string> = {
@@ -945,20 +942,20 @@ export const PLAY_STYLE_ICONS: Record<PlayStyle, string> = {
 };
 
 export const PLAY_STYLE_DESCS: Record<PlayStyle, string> = {
-  balanced:   'Mix of elites & troops',
-  aggressive: 'Melee-heavy fighters',
-  ranged:     'Shoot from a distance',
-  horde:      'Many cheap models',
-  elite:      'Few powerful models',
+  get balanced()   { return i18n.t('quickBuild.styleDescBalanced'); },
+  get aggressive() { return i18n.t('quickBuild.styleDescAggressive'); },
+  get ranged()     { return i18n.t('quickBuild.styleDescRanged'); },
+  get horde()      { return i18n.t('quickBuild.styleDescHorde'); },
+  get elite()      { return i18n.t('quickBuild.styleDescElite'); },
 };
 
 export const ROLE_LABELS: Record<BattlefieldRole, string> = {
-  brawler:    'Brawler',
-  gunner:     'Gunner',
-  skirmisher: 'Skirmisher',
-  sniper:     'Sniper',
-  support:    'Support',
-  specialist: 'Specialist',
+  get brawler()    { return i18n.t('quickBuild.roleBrawler'); },
+  get gunner()     { return i18n.t('quickBuild.roleGunner'); },
+  get skirmisher() { return i18n.t('quickBuild.roleSkirmisher'); },
+  get sniper()     { return i18n.t('quickBuild.roleSniper'); },
+  get support()    { return i18n.t('quickBuild.roleSupport'); },
+  get specialist() { return i18n.t('quickBuild.roleSpecialist'); },
 };
 
 export const ROLE_ICONS: Record<BattlefieldRole, string> = {
@@ -972,10 +969,10 @@ export const ROLE_ICONS: Record<BattlefieldRole, string> = {
 
 /** Short one-line description of how to use each battlefield role. */
 export const ROLE_TIPS: Record<BattlefieldRole, string> = {
-  brawler:    'Close-combat specialist. Advance on the enemy and win in melee.',
-  gunner:     'Fire-support. Hold ground or take cover and shoot at long range.',
-  skirmisher: 'Mobile shooter. Advance and shoot — favours ASSAULT weapons.',
-  sniper:     'Precision ranged. Stay hidden, pick off key targets from range.',
-  support:    'Leader / Icon. Stays near allies to grant bonuses and hold objectives.',
-  specialist: 'Unique role (psyker, vehicle). Follow the unit\'s special rules.',
+  get brawler()    { return i18n.t('quickBuild.roleTipBrawler'); },
+  get gunner()     { return i18n.t('quickBuild.roleTipGunner'); },
+  get skirmisher() { return i18n.t('quickBuild.roleTipSkirmisher'); },
+  get sniper()     { return i18n.t('quickBuild.roleTipSniper'); },
+  get support()    { return i18n.t('quickBuild.roleTipSupport'); },
+  get specialist() { return i18n.t('quickBuild.roleTipSpecialist'); },
 };

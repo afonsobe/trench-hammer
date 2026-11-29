@@ -23,6 +23,16 @@ interface Props {
   onClose: () => void;
 }
 
+const TAB_LABEL_KEYS = {
+  overview: 'campaign.tabOverview',
+  missions: 'campaign.tabMissions',
+  exploration: 'campaign.tabExploration',
+  resources: 'campaign.tabResources',
+  skills: 'campaign.tabSkills',
+  patron: 'campaign.tabPatron',
+  guide: 'campaign.tabGuide',
+} as const;
+
 function rollDice(sides: number): number {
   return Math.floor(Math.random() * sides) + 1;
 }
@@ -186,9 +196,9 @@ export function CampaignManager({
 
         {/* ── Tabs ────────────────────────────────────────────── */}
         <div className="campaign-tabs">
-          {(['overview', 'missions', 'exploration', 'resources', 'skills', 'patron', 'guide'] as const).map(t => (
-            <button key={t} className={activeTab === t ? 'active' : ''} onClick={() => setActiveTab(t)}>
-              {t === 'overview' ? 'Overview' : t === 'missions' ? 'Missions' : t === 'exploration' ? 'Exploration' : t === 'resources' ? 'Resources' : t === 'skills' ? 'Skills' : t === 'patron' ? 'Patron' : '? Guide'}
+          {(['overview', 'missions', 'exploration', 'resources', 'skills', 'patron', 'guide'] as const).map(tab => (
+            <button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>
+              {t(TAB_LABEL_KEYS[tab])}
             </button>
           ))}
         </div>

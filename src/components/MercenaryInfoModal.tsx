@@ -37,11 +37,11 @@ export const MercenaryInfoModal: React.FC<MercenaryInfoModalProps> = ({ mercenar
             <div className="merc-info-section-title">{t('mercenaryInfo.stats')}</div>
             <div className="merc-info-stats-row">
               {[
-                { label: 'MOVEMENT', value: mercenary.stats.movement },
-                { label: 'RANGED', value: mercenary.stats.ranged },
-                { label: 'MELEE', value: mercenary.stats.melee },
-                { label: 'ARMOUR', value: mercenary.stats.armour },
-                { label: 'BASE', value: mercenary.stats.base },
+                { label: t('battle.movement'), value: mercenary.stats.movement },
+                { label: t('battle.ranged'), value: mercenary.stats.ranged },
+                { label: t('battle.melee'), value: mercenary.stats.melee },
+                { label: t('battle.armour'), value: mercenary.stats.armour },
+                { label: t('battle.base'), value: mercenary.stats.base },
               ].map(({ label, value }) => (
                 <div key={label} className="merc-info-stat-cell">
                   <div className="merc-info-stat-label">{label}</div>

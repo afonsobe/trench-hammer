@@ -175,7 +175,7 @@ export function ArmyBuilder({
     setPointLimit(700);
     setGloryLimit(0);
     setWarband(createEmptyWarband(defaultFaction, 700, 0));
-    flashMsg('New build started!', true);
+    flashMsg(t('builder.newBuildStarted'), true);
   };
 
   const handleNewBuild = () => {
@@ -193,7 +193,7 @@ export function ArmyBuilder({
       setShowNewBuildConfirm,
       createFreshWarband,
       flashMsg,
-      saveAndNewMessage: 'Saved! Starting new build…',
+      saveAndNewMessage: t('builder.savedStartingNew'),
     });
   };
 
@@ -201,7 +201,7 @@ export function ArmyBuilder({
     handleSaveLocalAction({
       warband,
       flashMsg,
-      successMessage: 'Army saved to library!',
+      successMessage: t('builder.savedToLibrary'),
     });
   };
 
@@ -217,8 +217,8 @@ export function ArmyBuilder({
       gloryLimit,
       warband,
       flashMsg,
-      successMessage: 'Share link copied to clipboard!',
-      failureMessage: 'Failed to generate share link.',
+      successMessage: t('builder.shareLinkCopied'),
+      failureMessage: t('builder.shareLinkFailed'),
     });
   };
 
@@ -230,10 +230,10 @@ export function ArmyBuilder({
       onImported: loadWarband,
       onSuccess: (imported) => {
         setShowImportModal(false);
-        flashMsg(`Loaded "${imported.name}" from file.`, true);
+        flashMsg(t('builder.loadedFromFile', { name: imported.name }), true);
       },
       flashMsg,
-      invalidMessage: 'Import failed: invalid file.',
+      invalidMessage: t('builder.importInvalidFile'),
     });
     // Reset so the same file can be re-imported
     e.target.value = '';
@@ -247,10 +247,10 @@ export function ArmyBuilder({
       onSuccess: (imported) => {
         setImportPasteText('');
         setShowImportModal(false);
-        flashMsg(`Loaded "${imported.name}"`, true);
+        flashMsg(t('builder.loaded', { name: imported.name }), true);
       },
       flashMsg,
-      invalidMessage: 'Invalid data — check the text and try again.',
+      invalidMessage: t('builder.importInvalidData'),
     });
   };
 
@@ -315,7 +315,7 @@ export function ArmyBuilder({
     }
     const maxCount = getUnitMaxCountForWarband(warband, unit.id, unit.maxCount);
     if (maxCount < 1) {
-      flashMsg('Cannot add this unit: the cultist cap is already reached.', false);
+      flashMsg(t('builder.cultistCapReached'), false);
       return;
     }
     commitAddUnit(unit, null);
@@ -419,7 +419,7 @@ export function ArmyBuilder({
       quantity: 1,
       isDefault: true,
       isSubfactionRule: true,
-      description: autoMarkWargearDef?.description ?? `Automatic subfaction mark. Grants: ${autoMark!.grantedKeywords.join(', ')}.`,
+      description: autoMarkWargearDef?.description ?? t('builder.autoMarkGrants', { keywords: autoMark!.grantedKeywords.join(', ') }),
       grantsKeywords: autoMark!.grantedKeywords,
     }] : [];
 
@@ -573,7 +573,7 @@ export function ArmyBuilder({
         const weapon = lookupWeapon(sw.id);
         const limit = currentSubFaction?.wargearLimitOverrides?.[sw.id] ?? weapon?.limit;
         if (limit !== undefined && (counts[sw.id] ?? 0) + sw.quantity > limit) {
-          flashMsg(`Cannot clone: ${sw.name} is limited to ${limit} per warband.`, false);
+          flashMsg(t('builder.cloneLimit', { name: sw.name, limit }), false);
           return prev;
         }
       }
@@ -2064,7 +2064,7 @@ export function ArmyBuilder({
             setGloryLimit(glory);
             setWarband({
               id: `warband-${Date.now()}`,
-              name: 'My Warband',
+              name: t('builder.defaultWarbandName'),
               faction: fId,
               subfaction: sf,
               subfactionName: getSubFactionById(fId, sf)?.name,

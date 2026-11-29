@@ -42,6 +42,9 @@ function applyDocumentMetadata(language: string) {
 
   const description = document.querySelector('meta[name="description"]')
   if (description) description.setAttribute('content', i18n.t('meta.description'))
+
+  const manifest = document.querySelector<HTMLLinkElement>('link[rel="manifest"]')
+  if (manifest) manifest.href = language === 'pt-BR' ? './manifest.pt-BR.json' : './manifest.json'
 }
 
 void i18n.use(initReactI18next).init({

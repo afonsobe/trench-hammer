@@ -14,6 +14,7 @@ import {
 import { allFactions } from '../data/factions_complete.js';
 import { factionHasSubFactions, getSubFactions, getDefaultSubFactionId } from '../data/subfactions.js';
 import type { WarbandUnit } from '../types/index.js';
+import i18n from '../i18n';
 import './QuickBuildWizard.css';
 
 interface Props {
@@ -65,6 +66,17 @@ export function QuickBuildWizard({ onClose, onApplyBuild }: Props) {
     setDetail(isBeginnerMode ? null : (built[0] ?? null));
     setStep(2);
   }
+
+  // Rebuild generated prose when the language changes on the results step.
+  // Depend only on the language so merely entering/leaving step 2 does not regenerate.
+  const language = i18n.language;
+  useEffect(() => {
+    if (step !== 2) return;
+    const id = isBeginnerMode ? null : factionId;
+    const built = quickBuild({ factionId: id, creditLimit, gloryLimit, playStyle, subfactionId: isBeginnerMode ? undefined : subfactionId });
+    setResults(built);
+    setDetail(isBeginnerMode ? null : (built[0] ?? null));
+  }, [language]);
 
   function handleLoad(result: QuickBuildResult) {
     onApplyBuild(result.factionId, subfactionId, creditLimit, gloryLimit, result.warbandUnits);

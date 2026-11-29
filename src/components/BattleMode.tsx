@@ -50,10 +50,12 @@ interface BattleModeProps {
 
 // ── Helpers (shared with UnitInfoModal) ─────────────────────────────────────
 
-function movementType(keywords: string[]): string {
-  if (keywords.includes('FLYING')) return 'Flying';
-  if (keywords.includes('VEHICLE')) return 'Vehicle';
-  return 'Infantry';
+type MovementTypeKey = 'battle.movementFlying' | 'battle.movementVehicle' | 'battle.movementInfantry';
+
+function movementType(keywords: string[]): MovementTypeKey {
+  if (keywords.includes('FLYING')) return 'battle.movementFlying';
+  if (keywords.includes('VEHICLE')) return 'battle.movementVehicle';
+  return 'battle.movementInfantry';
 }
 
 function weaponTypeLabel(w: Weapon): string {
@@ -140,7 +142,7 @@ function UnitCard({
         <div className="bm-card-header-left">
           <h3 className="bm-card-name">{displayName}</h3>
           <span className="bm-card-meta">
-            {resolved.unitType === 'elite' ? 'Elite' : 'Troop'} · ×{warbandUnit.count} · {warbandUnit.totalCost} {t('battle.credits')}
+            {resolved.unitType === 'elite' ? t('battle.elite') : t('battle.troop')} · ×{warbandUnit.count} · {warbandUnit.totalCost} {t('battle.credits')}
           </span>
         </div>
         {warbandUnit.isPromoted && <span className="bm-promoted-badge">{t('battle.promoted')}</span>}
@@ -173,7 +175,7 @@ function UnitCard({
                   {movDelta > 0 ? `(+${movDelta}")` : `(−${Math.abs(movDelta)}")`}
                 </span>
               )}
-              <span className="bm-move-type">/{mType}</span>
+              <span className="bm-move-type">/{t(mType)}</span>
             </td>
             <td>
               {base.rangedSkill >= 0 ? `+${base.rangedSkill}` : `${base.rangedSkill}`}
@@ -369,8 +371,8 @@ function UnitCard({
       <div className="bm-section">
         <h4 className="bm-section-title">
           {isEliteEligible(warbandUnit)
-            ? `★ Elite Progression — XP: ${warbandUnit.xp ?? 0}`
-            : '☠ Campaign Record'}
+            ? t('battle.eliteProgressionXp', { xp: warbandUnit.xp ?? 0 })
+            : t('battle.campaignRecord')}
           <button className="bm-edit-campaign-btn" onClick={onEditCampaign} title={t('battle.editScars')}>{t('battle.edit')}</button>
         </h4>
         {isEliteEligible(warbandUnit) && (warbandUnit.campaignSkills?.length ?? 0) > 0 && (
@@ -472,11 +474,11 @@ function MercenaryCard({ wm }: { wm: WarbandMercenary }) {
       {stats && (
         <div className="bm-merc-stats-row">
           {[
-            { label: 'MOVEMENT', value: stats.movement },
-            { label: 'RANGED', value: stats.ranged },
-            { label: 'MELEE', value: stats.melee },
-            { label: 'ARMOUR', value: stats.armour },
-            { label: 'BASE', value: stats.base },
+            { label: t('battle.movement'), value: stats.movement },
+            { label: t('battle.ranged'), value: stats.ranged },
+            { label: t('battle.melee'), value: stats.melee },
+            { label: t('battle.armour'), value: stats.armour },
+            { label: t('battle.base'), value: stats.base },
           ].map(({ label, value }) => (
             <div key={label} className="bm-merc-stat-cell">
               <div className="bm-merc-stat-label">{label}</div>
@@ -690,7 +692,7 @@ export function BattleMode({
     }
     const wb = importWarbandFromJSON(text);
     if (wb) { setOpponent(wb); setShowMatchupLoader(false); return; }
-    setMatchupError('Could not parse. Paste a share link or .md/.thjson content.');
+    setMatchupError(t('battle.importParseFailed'));
   };
 
   const handleLoadOpponentLibrary = (id: string) => {
@@ -748,9 +750,9 @@ export function BattleMode({
                   if (opponent) { setOpponent(null); }
                   else { setShowMatchupLoader(v => !v); }
                 }}
-                title={opponent ? 'Close opponent view' : 'Load opponent army for matchup'}
+                title={opponent ? t('battle.closeOpponentView') : t('battle.loadOpponent')}
               >
-                {opponent ? '⚔ Clear Matchup' : '⚔ Matchup'}
+                {opponent ? t('battle.clearMatchup') : t('battle.matchup')}
               </button>
               <button
                 className={`bm-report-btn ${showBattleReport ? 'bm-report-btn--active' : ''}`}

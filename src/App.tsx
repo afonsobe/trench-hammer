@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import i18n from './i18n'
 import { ArmyBuilder } from './components/ArmyBuilder'
 import { MobileApp } from './components/mobile/MobileApp'
 import { useMobile } from './hooks/useMobile'
@@ -7,6 +8,7 @@ import { allFactions } from './data/factions_complete'
 import { getDefaultSubFactionId } from './data/subfactions'
 import { hasSharePayload, extractSharePayload, clearShareHash } from './utils/shareUrl'
 import { migrateAutoMarkCost, migrateLegacyMarkIds } from './utils/export'
+import { isDefaultWarbandName } from './utils/warbandState'
 import type { Warband } from './types/index'
 import './App.css'
 
@@ -40,7 +42,7 @@ const _defaultSubFaction = getDefaultSubFactionId(_defaultFaction)
 
 const _blankWarband: Warband = {
   id: `warband-${Date.now()}`,
-  name: 'My Warband',
+  name: i18n.t('builder.defaultWarbandName'),
   faction: _defaultFaction,
   pointLimit: 700,
   gloryLimit: 0,
@@ -77,7 +79,7 @@ function App() {
     if (
       _savedDraft?.warband &&
       ((_savedDraft.warband.units?.length ?? 0) > 0 ||
-        _savedDraft.warband.name !== 'My Warband')
+        !isDefaultWarbandName(_savedDraft.warband.name))
     ) return t('app.sessionRestored')
     return null
   })

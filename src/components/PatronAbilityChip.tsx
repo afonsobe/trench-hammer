@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { PatronAbility } from '../data/patrons.js';
 import './PatronAbilityChip.css';
 
@@ -12,6 +13,7 @@ interface PatronAbilityChipProps {
  * Clicking outside (or the chip again) closes it.
  */
 export function PatronAbilityChip({ ability }: PatronAbilityChipProps) {
+  const { t } = useTranslation();
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const popupRef = useRef<HTMLSpanElement>(null);
   const btnRef   = useRef<HTMLButtonElement>(null);
@@ -55,7 +57,7 @@ export function PatronAbilityChip({ ability }: PatronAbilityChipProps) {
         className="pa-chip__btn"
         onClick={handleClick}
         aria-expanded={isOpen}
-        aria-label={`${ability.name} – tap for description`}
+        aria-label={`${ability.name} – ${t('tooltips.abilityTapDescription')}`}
       >
         {ability.name}
       </button>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getKeywordDescription } from '../data/keywordGlossary.js';
 import './KeywordChip.css';
 
@@ -18,6 +19,7 @@ interface KeywordChipProps {
  * - If there is no glossary entry it renders as a plain inline `<span>`.
  */
 export function KeywordChip({ keyword, className }: KeywordChipProps) {
+  const { t } = useTranslation();
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const popupRef = useRef<HTMLSpanElement>(null);
   const btnRef  = useRef<HTMLButtonElement>(null);
@@ -71,7 +73,7 @@ export function KeywordChip({ keyword, className }: KeywordChipProps) {
         className="kw-chip__btn"
         onClick={handleClick}
         aria-expanded={isOpen}
-        aria-label={`${keyword} – tap for rule`}
+        aria-label={`${keyword} – ${t('tooltips.keywordTapRule')}`}
       >
         {keyword}
       </button>

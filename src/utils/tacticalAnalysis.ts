@@ -9,6 +9,7 @@
  */
 
 import type { Warband, UnitOption } from '../types/index.js';
+import i18n from '../i18n/index.js';
 
 // ─── Output types ─────────────────────────────────────────────────────────────
 
@@ -292,149 +293,149 @@ export function analyseTactical(
   // ── Labels ────────────────────────────────────────────────────────────────
 
   const combatStyleLabel =
-    combatStyle <= 1 ? 'Pure Melee' :
-    combatStyle <= 3 ? 'Melee-Heavy' :
-    combatStyle <= 4 ? 'Melee-Leaning' :
-    combatStyle <= 6 ? 'Balanced' :
-    combatStyle <= 7 ? 'Ranged-Leaning' :
-    combatStyle <= 9 ? 'Ranged-Heavy' : 'Pure Ranged';
+    combatStyle <= 1 ? i18n.t('tactical.combatPureMelee') :
+    combatStyle <= 3 ? i18n.t('tactical.combatMeleeHeavy') :
+    combatStyle <= 4 ? i18n.t('tactical.combatMeleeLeaning') :
+    combatStyle <= 6 ? i18n.t('tactical.balanced') :
+    combatStyle <= 7 ? i18n.t('tactical.combatRangedLeaning') :
+    combatStyle <= 9 ? i18n.t('tactical.combatRangedHeavy') : i18n.t('tactical.combatPureRanged');
 
   const playstyleLabel =
-    playstyleScore <= 2 ? 'Objective Specialist' :
-    playstyleScore <= 4 ? 'Objective-Focused' :
-    playstyleScore <= 6 ? 'Balanced' :
-    playstyleScore <= 8 ? 'Combat-Oriented' : 'Combat Monster';
+    playstyleScore <= 2 ? i18n.t('tactical.playObjectiveSpecialist') :
+    playstyleScore <= 4 ? i18n.t('tactical.playObjectiveFocused') :
+    playstyleScore <= 6 ? i18n.t('tactical.balanced') :
+    playstyleScore <= 8 ? i18n.t('tactical.playCombatOriented') : i18n.t('tactical.playCombatMonster');
 
   const playstyleNote =
     playstyleScore <= 2
-      ? 'Built to control the board. Spread across objectives and avoid unnecessary fights — your model count is your greatest weapon.'
+      ? i18n.t('tactical.noteObjectiveSpecialist')
     : playstyleScore <= 4
-      ? 'Good at capturing objectives while maintaining reasonable combat capability. Prioritize position over elimination.'
+      ? i18n.t('tactical.noteObjectiveFocused')
     : playstyleScore <= 6
-      ? 'Can fight and hold objectives equally. Adapt to the scenario — some rounds fight, some rounds run for objectives.'
+      ? i18n.t('tactical.noteBalanced')
     : playstyleScore <= 8
-      ? 'Wins through attrition and firepower. Eliminate threats first, then claim objectives from an uncontested position.'
-      : 'Lives and dies by combat. Engage aggressively, destroy enemy activation count, then sweep objectives at will.';
+      ? i18n.t('tactical.noteCombatOriented')
+      : i18n.t('tactical.noteCombatMonster');
 
   // ── Advantages ────────────────────────────────────────────────────────────
 
   const advantages: string[] = [];
 
-  if      (mobilityScore >= 8) advantages.push('Exceptional mobility — can sprint to distant objectives and reposition each turn');
-  else if (mobilityScore >= 6) advantages.push('Good mobility — able to contest multiple objectives across a standard board');
+  if      (mobilityScore >= 8) advantages.push(i18n.t('tactical.advExceptionalMobility'));
+  else if (mobilityScore >= 6) advantages.push(i18n.t('tactical.advGoodMobility'));
 
-  if (hasKw('FLYING'))      advantages.push('FLYING units bypass terrain entirely and can attack from unexpected angles');
-  if (hasKw('INFILTRATOR')) advantages.push('INFILTRATORS deploy ahead of your lines for aggressive early-game pressure on objectives');
-  if (hasKw('DEEP STRIKE')) advantages.push('DEEP STRIKE units can threaten any part of the board from Turn 2 onward');
-  if (hasKw('SCOUT'))       advantages.push('SCOUT models can redeploy before battle — very hard for opponents to plan around');
-  if (hasKw('STEALTH'))     advantages.push('STEALTH units are harder to target, excelling at holding objectives under fire');
+  if (hasKw('FLYING'))      advantages.push(i18n.t('tactical.advFlying'));
+  if (hasKw('INFILTRATOR')) advantages.push(i18n.t('tactical.advInfiltrators'));
+  if (hasKw('DEEP STRIKE')) advantages.push(i18n.t('tactical.advDeepStrike'));
+  if (hasKw('SCOUT'))       advantages.push(i18n.t('tactical.advScout'));
+  if (hasKw('STEALTH'))     advantages.push(i18n.t('tactical.advStealth'));
 
-  if      (durabilityScore >= 8) advantages.push('Heavily armoured — can sustain significant punishment before models go down');
-  else if (durabilityScore >= 6) advantages.push('Solid armour saves — resilient against standard weapons');
+  if      (durabilityScore >= 8) advantages.push(i18n.t('tactical.advHeavilyArmoured'));
+  else if (durabilityScore >= 6) advantages.push(i18n.t('tactical.advSolidArmour'));
 
-  if (hasKw('TOUGH'))       advantages.push('TOUGH models are extremely hard to remove — ideal objective anchors');
-  if (hasKw('VEHICLE'))     advantages.push('VEHICLE unit(s) provide heavy firepower and act as powerful battlefield anchors');
-  if (hasKw('FEAR'))        advantages.push('FEAR imposes -1 DICE on melee attackers — strong in extended close combats');
-  if (hasKw('BLESSED'))     advantages.push('BLESSED markers allow spending to reduce injury rolls — spikes survivability in key moments');
+  if (hasKw('TOUGH'))       advantages.push(i18n.t('tactical.advTough'));
+  if (hasKw('VEHICLE'))     advantages.push(i18n.t('tactical.advVehicle'));
+  if (hasKw('FEAR'))        advantages.push(i18n.t('tactical.advFear'));
+  if (hasKw('BLESSED'))     advantages.push(i18n.t('tactical.advBlessed'));
 
-  if      (meleeScore >= 8) advantages.push('Dominant melee force — close combat is where you devastate opponents');
-  else if (meleeScore >= 6) advantages.push('Strong melee capability — wins most close-combat exchanges');
+  if      (meleeScore >= 8) advantages.push(i18n.t('tactical.advDominantMelee'));
+  else if (meleeScore >= 6) advantages.push(i18n.t('tactical.advStrongMelee'));
 
-  if      (rangedScore >= 8) advantages.push('Superior firepower — can suppress and eliminate targets without closing distance');
-  else if (rangedScore >= 6) advantages.push('Good ranged output — effectively controls fire lanes');
+  if      (rangedScore >= 8) advantages.push(i18n.t('tactical.advSuperiorFirepower'));
+  else if (rangedScore >= 6) advantages.push(i18n.t('tactical.advGoodRanged'));
 
-  if (hasBlast)     advantages.push('BLAST weapons punish clustered enemies — hit multiple targets per activation');
-  if (hasAutomatic) advantages.push('AUTOMATIC weapons generate overwhelming fire volume — multiple attacks per activation');
-  if (hasAP)        advantages.push('ARMOUR PIERCING weapons punch through heavy armour that other warbands cannot crack');
-  if (hasCleave)    advantages.push('CLEAVE weapons cut through multiple enemies in one Fight action');
-  if (hasCritical)  advantages.push('CRITICAL weapons deliver extreme burst damage on critical hits');
-  if (hasDeadly)    advantages.push('DEADLY weapons roll 3D6 injury — almost guarantee removing targets from action');
+  if (hasBlast)     advantages.push(i18n.t('tactical.advBlast'));
+  if (hasAutomatic) advantages.push(i18n.t('tactical.advAutomatic'));
+  if (hasAP)        advantages.push(i18n.t('tactical.advArmourPiercing'));
+  if (hasCleave)    advantages.push(i18n.t('tactical.advCleave'));
+  if (hasCritical)  advantages.push(i18n.t('tactical.advCritical'));
+  if (hasDeadly)    advantages.push(i18n.t('tactical.advDeadly'));
 
-  if (psychicScore >= 5) advantages.push('Psychic support provides battlefield-wide buffs and disruption options opponents must respect');
+  if (psychicScore >= 5) advantages.push(i18n.t('tactical.advPsychic'));
 
   if (totalModels >= 12)
-    advantages.push(`Large warband (${totalModels} models) can hold multiple objectives simultaneously`);
+    advantages.push(i18n.t('tactical.advLargeWarband', { count: totalModels }));
 
   // ── Disadvantages ─────────────────────────────────────────────────────────
 
   const disadvantages: string[] = [];
 
-  if      (totalModels <= 5) disadvantages.push(`Very small warband (${totalModels} models) — cannot realistically hold more than 1 objective`);
-  else if (totalModels <= 7) disadvantages.push(`Small model count (${totalModels} models) — limited presence across a full board`);
+  if      (totalModels <= 5) disadvantages.push(i18n.t('tactical.disVerySmall', { count: totalModels }));
+  else if (totalModels <= 7) disadvantages.push(i18n.t('tactical.disSmall', { count: totalModels }));
 
-  if      (mobilityScore <= 3) disadvantages.push('Very slow — careful route planning from deployment is essential; opponents will out-position you');
-  else if (mobilityScore <= 4) disadvantages.push('Below-average movement — faster warbands may out-position you on objectives');
+  if      (mobilityScore <= 3) disadvantages.push(i18n.t('tactical.disVerySlow'));
+  else if (mobilityScore <= 4) disadvantages.push(i18n.t('tactical.disBelowAverageMovement'));
 
-  if      (durabilityScore <= 2) disadvantages.push('Extremely fragile — losing a single model can cripple your activation count');
-  else if (durabilityScore <= 4) disadvantages.push('Light armour — heavily dependent on terrain cover to survive');
+  if      (durabilityScore <= 2) disadvantages.push(i18n.t('tactical.disFragile'));
+  else if (durabilityScore <= 4) disadvantages.push(i18n.t('tactical.disLightArmour'));
 
   if (!hasKw('STEALTH') && !hasKw('INFILTRATOR'))
-    disadvantages.push('No stealth or infiltration — opponents always know your positions from Turn 1; you will absorb the first activation');
+    disadvantages.push(i18n.t('tactical.disNoStealth'));
 
   if (totalWeaponModels > 0 && rangedScore <= 2)
-    disadvantages.push('Very limited ranged capability — must close distance; exposed to fire on approach');
+    disadvantages.push(i18n.t('tactical.disLimitedRanged'));
   if (totalWeaponModels > 0 && meleeScore <= 2)
-    disadvantages.push('Weak in melee — avoid close combat with dedicated fighters');
+    disadvantages.push(i18n.t('tactical.disWeakMelee'));
 
   if (!hasAP)
-    disadvantages.push('No Armour Piercing — heavily armoured targets (TOUGH, VEHICLE, -3 save or better) will shrug off most attacks');
+    disadvantages.push(i18n.t('tactical.disNoAP'));
 
   if (eliteCount === 0)
-    disadvantages.push('No Elite models — unable to gain XP or Campaign Skills in extended campaign play');
+    disadvantages.push(i18n.t('tactical.disNoElite'));
   if (troopCount === 0)
-    disadvantages.push('No troop bodies — powerful models but critically thin for objective holding across a board');
+    disadvantages.push(i18n.t('tactical.disNoTroops'));
 
   // ── Recommendations ───────────────────────────────────────────────────────
 
   const recommendations: string[] = [];
 
   if (playstyleScore <= 3) {
-    recommendations.push('Focus on board control: activate multiple models towards objectives each turn rather than chasing kills — your model count is your core advantage');
-    recommendations.push('Trade defensively — only fight when you must; protecting activation count matters more than eliminating threats');
+    recommendations.push(i18n.t('tactical.recControlFocus'));
+    recommendations.push(i18n.t('tactical.recDefensiveTrade'));
   } else if (playstyleScore <= 6) {
-    recommendations.push('Balance aggression and objectives: contest one objective aggressively and hold one defensively each game');
-    recommendations.push('Read the scenario — some missions reward combat more than others; adjust your approach game by game');
+    recommendations.push(i18n.t('tactical.recBalanceAggression'));
+    recommendations.push(i18n.t('tactical.recReadScenario'));
   } else {
-    recommendations.push('Play aggressively: close distance fast and eliminate high-priority targets early to gut your opponent\'s scoring capability');
-    recommendations.push('Objectives are secondary to denial — kill first, then claim objectives from an uncontested position');
+    recommendations.push(i18n.t('tactical.recAggressive'));
+    recommendations.push(i18n.t('tactical.recDenial'));
   }
 
   if (hasKw('INFILTRATOR') && hasKw('STEALTH')) {
-    recommendations.push('Place INFILTRATORS on key objectives early, then use STEALTH models to screen and protect them — use STEALTH to body-block fire lanes');
+    recommendations.push(i18n.t('tactical.recInfiltratorStealth'));
   } else if (hasKw('INFILTRATOR')) {
-    recommendations.push('Deploy INFILTRATORS aggressively onto central or enemy-side objectives before they can be contested');
+    recommendations.push(i18n.t('tactical.recInfiltrator'));
   }
 
   if (hasKw('DEEP STRIKE')) {
-    recommendations.push('Hold Deep Strike units off-board; deploy reactively in Turn 2 to threaten objectives or flanks your opponent is ignoring');
+    recommendations.push(i18n.t('tactical.recDeepStrike'));
   }
 
   if (mobilityScore >= 7 && playstyleScore >= 5) {
-    recommendations.push('Use superior mobility to pick fights on your terms — engage isolated units and disengage before reinforcements arrive');
+    recommendations.push(i18n.t('tactical.recMobility'));
   }
 
   if (durabilityScore <= 3) {
-    recommendations.push('Always move into cover — every terrain piece is your ally; never advance in the open unless you can reach melee this activation');
+    recommendations.push(i18n.t('tactical.recCover'));
   }
 
   if (psychicScore >= 4) {
-    recommendations.push('Position psykers centrally so their powers can reach both flanks — psychic models are multipliers for everything around them');
+    recommendations.push(i18n.t('tactical.recPsykers'));
   }
 
   if (hasBlast) {
-    recommendations.push('Force opponents to choose between bunching for objective control or spreading to avoid BLAST — both play into your hands');
+    recommendations.push(i18n.t('tactical.recBlast'));
   }
 
   if (avgArmourSave <= -3) {
-    recommendations.push('Your armour is strong enough to advance in the open — use it to apply pressure and force your opponent to react to you');
+    recommendations.push(i18n.t('tactical.recStrongArmour'));
   }
 
   if (meleeScore >= 7 && mobilityScore >= 6) {
-    recommendations.push('Pair mobile melee units with a ranged threat — opponents defending against your gun line expose themselves to your charge');
+    recommendations.push(i18n.t('tactical.recMobileMelee'));
   }
 
   if (!hasAP && durabilityScore <= 3) {
-    recommendations.push('Consider hiring mercenaries with AP weapons or BLAST to cover the gap in your anti-armour and anti-horde capability');
+    recommendations.push(i18n.t('tactical.recMercenaries'));
   }
 
   // ── Return ────────────────────────────────────────────────────────────────
@@ -468,9 +469,9 @@ function emptyReport(): TacticalReport {
     stealthScore: 0,  psychicScore: 0,
     combatStyle: 5, playstyleScore: 5,
     combatStyleLabel: '—', playstyleLabel: '—',
-    playstyleNote: 'Add units to your warband to generate a tactical analysis.',
+    playstyleNote: i18n.t('tactical.emptyNote'),
     advantages: [], disadvantages: [],
-    recommendations: ['Add units to your warband to see tactical recommendations.'],
+    recommendations: [i18n.t('tactical.emptyRecommendation')],
     totalModels: 0, eliteCount: 0, troopCount: 0,
     avgMovement: 0, avgArmourSave: 0,
   };

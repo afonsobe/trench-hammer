@@ -1,0 +1,32 @@
+{
+  "name": "Trench Hammer - Construtor de Exércitos",
+  "short_name": "TrenchHammer",
+  "description": "Monte e gerencie warbands para o wargame Trench Hammer",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1722",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["games", "utilities"],
+  "lang": "pt-BR"
+}

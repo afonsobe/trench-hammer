@@ -209,10 +209,10 @@ export function WargearPanel({
   function formatSelectedItemCost(item: SelectedItem): string {
     const totals = getSelectedItemTotals(item);
     const parts = [
-      totals.credits > 0 ? `${totals.credits} Credits` : '',
-      totals.glory > 0 ? `${totals.glory} Glory` : '',
+      totals.credits > 0 ? t('wargear.summaryCredits', { count: totals.credits }) : '',
+      totals.glory > 0 ? t('wargear.summaryGlory', { count: totals.glory }) : '',
     ].filter(Boolean);
-    return parts.join(' + ') || '0 Credits';
+    return parts.join(' + ') || t('wargear.zeroCredits');
   }
 
   const wargearTotals = selectedItems.reduce(
@@ -227,9 +227,9 @@ export function WargearPanel({
   const totalWargearCredits = wargearTotals.credits;
   const totalWargearGlory = wargearTotals.glory;
   const wargearSummary = [
-    totalWargearCredits > 0 ? `${totalWargearCredits} Credits` : '',
-    totalWargearGlory > 0 ? `${totalWargearGlory} Glory` : '',
-  ].filter(Boolean).join(' + ') || '0 Credits';
+    totalWargearCredits > 0 ? t('wargear.summaryCredits', { count: totalWargearCredits }) : '',
+    totalWargearGlory > 0 ? t('wargear.summaryGlory', { count: totalWargearGlory }) : '',
+  ].filter(Boolean).join(' + ') || t('wargear.zeroCredits');
 
   /** Filter to faction-allowed items, and also by search query when active. */
   function filterItems(items: (Weapon | WargearOption)[]): (Weapon | WargearOption)[] {
@@ -332,17 +332,17 @@ export function WargearPanel({
   }
 
   const CATEGORIES: Category[] = [
-    { label: 'Basic Ranged',      items: filterRestricted(sharedBasicRangedWeapons),                                                                 type: 'weapon' },
-    { label: 'Pistols',           items: filterRestricted([...sharedPistols.filter(w => !fwAllIds.has(w.id)), ...fwPistol]),                         type: 'weapon' },
-    { label: 'Special Ranged',    items: filterRestricted([...sharedSpecialRangedWeapons.filter(w => !fwAllIds.has(w.id)), ...fwSpecRanged]),         type: 'weapon' },
-    { label: 'Heavy Ranged',      items: filterRestricted([...sharedHeavyRangedWeapons.filter(w => !fwAllIds.has(w.id)), ...fwHeavyRanged]),         type: 'weapon' },
-    { label: 'Thrown / Grenades', items: filterRestricted([...sharedThrownWeapons.filter(w => !fwAllIds.has(w.id)), ...fwThrown]),                   type: 'weapon' },
-    { label: 'Basic Melee',       items: filterRestricted(sharedBasicMeleeWeapons),                                                                  type: 'weapon' },
-    { label: 'Special Melee',     items: filterRestricted([...sharedSpecialMeleeWeapons.filter(w => !fwAllIds.has(w.id)), ...fwSpecMelee]), type: 'weapon' },
-    { label: 'Heavy Melee',       items: filterRestricted([...sharedHeavyMeleeWeapons.filter(w => !fwAllIds.has(w.id)), ...fwHeavyMelee]),           type: 'weapon' },
-    { label: 'Armour',            items: filterRestricted(mergedArmour),  type: 'armor' },
-    { label: 'Equipment',         items: filterRestricted(mergedEquip),   type: 'equipment' },
-    { label: 'Marks of Chaos',    items: filterRestricted(factionMarkItems), type: 'equipment' },
+    { label: t('wargear.catBasicRanged'),   items: filterRestricted(sharedBasicRangedWeapons),                                                                 type: 'weapon' },
+    { label: t('wargear.catPistols'),       items: filterRestricted([...sharedPistols.filter(w => !fwAllIds.has(w.id)), ...fwPistol]),                         type: 'weapon' },
+    { label: t('wargear.catSpecialRanged'), items: filterRestricted([...sharedSpecialRangedWeapons.filter(w => !fwAllIds.has(w.id)), ...fwSpecRanged]),         type: 'weapon' },
+    { label: t('wargear.catHeavyRanged'),   items: filterRestricted([...sharedHeavyRangedWeapons.filter(w => !fwAllIds.has(w.id)), ...fwHeavyRanged]),         type: 'weapon' },
+    { label: t('wargear.catThrown'),        items: filterRestricted([...sharedThrownWeapons.filter(w => !fwAllIds.has(w.id)), ...fwThrown]),                   type: 'weapon' },
+    { label: t('wargear.catBasicMelee'),    items: filterRestricted(sharedBasicMeleeWeapons),                                                                  type: 'weapon' },
+    { label: t('wargear.catSpecialMelee'),  items: filterRestricted([...sharedSpecialMeleeWeapons.filter(w => !fwAllIds.has(w.id)), ...fwSpecMelee]), type: 'weapon' },
+    { label: t('wargear.catHeavyMelee'),    items: filterRestricted([...sharedHeavyMeleeWeapons.filter(w => !fwAllIds.has(w.id)), ...fwHeavyMelee]),           type: 'weapon' },
+    { label: t('wargear.catArmour'),        items: filterRestricted(mergedArmour),  type: 'armor' },
+    { label: t('wargear.catEquipment'),     items: filterRestricted(mergedEquip),   type: 'equipment' },
+    { label: t('wargear.catMarks'),         items: filterRestricted(factionMarkItems), type: 'equipment' },
   ];
 
   // Campaign shop categories (glory items only, faction-specific)
@@ -355,13 +355,13 @@ export function WargearPanel({
   const csSpecMelee   = csWeapons.filter(w => w.type === 'melee' && !w.keywords.includes('HEAVY'));
 
   const CAMPAIGN_CATEGORIES: Category[] = [
-    { label: 'Ranged Weapons',    items: filterRestricted([...csSpecRanged, ...csPistol]),  type: 'weapon' },
-    { label: 'Heavy Ranged',      items: filterRestricted(csHeavyRanged),                  type: 'weapon' },
-    { label: 'Thrown / Grenades', items: filterRestricted(csThrown),                       type: 'weapon' },
-    { label: 'Melee Weapons',     items: filterRestricted(csSpecMelee),                    type: 'weapon' },
-    { label: 'Heavy Melee',       items: filterRestricted(csHeavyMelee),                   type: 'weapon' },
-    { label: 'Armour',            items: filterRestricted(factionCsArmour),                type: 'armor' },
-    { label: 'Equipment',         items: filterRestricted(factionCsEquip),                 type: 'equipment' },
+    { label: t('wargear.catRangedWeapons'), items: filterRestricted([...csSpecRanged, ...csPistol]),  type: 'weapon' },
+    { label: t('wargear.catHeavyRanged'),   items: filterRestricted(csHeavyRanged),                  type: 'weapon' },
+    { label: t('wargear.catThrown'),        items: filterRestricted(csThrown),                       type: 'weapon' },
+    { label: t('wargear.catMeleeWeapons'),  items: filterRestricted(csSpecMelee),                    type: 'weapon' },
+    { label: t('wargear.catHeavyMelee'),    items: filterRestricted(csHeavyMelee),                   type: 'weapon' },
+    { label: t('wargear.catArmour'),        items: filterRestricted(factionCsArmour),                type: 'armor' },
+    { label: t('wargear.catEquipment'),     items: filterRestricted(factionCsEquip),                 type: 'equipment' },
   ];
   const CAMPAIGN_CATEGORIES_VISIBLE = CAMPAIGN_CATEGORIES.filter(cat => cat.items.length > 0);
   /**
@@ -373,14 +373,14 @@ export function WargearPanel({
     // regardless of whether it has been "replaced" by another slot item. The default
     // item is always part of the unit – you cannot buy a second copy for extra cost.
     if (defaultItems.some(d => d.id === item.id)) {
-      return `${item.name} is already included in this unit's default equipment.`;
+      return t('wargear.alreadyIncluded', { name: item.name });
     }
     // Warband-wide weapon limit (LIMIT: N in battlekit)
     if ((item as Weapon).type && lookupWeapon(item.id)) {
       const limit = getEffectiveLimit(item.id);
       const globalCount = warbandWeaponCounts?.[item.id] ?? 0;
       if (limit !== undefined && globalCount >= limit) {
-        return `${item.name} is limited to ${limit} per warband.`;
+        return t('wargear.warbandLimit', { name: item.name, limit });
       }
     }
 
@@ -484,11 +484,11 @@ export function WargearPanel({
         {/* ── Slot usage bar ─────────────────────────────────────── */}
         {!cannotEquip && <div className="wg-slot-bar">
           <div className={`wg-slot-pill ${usage.rangedHandsUsed >= usage.maxRangedHands ? 'slot-full' : ''}`}
-               title={usage.heldRangedPenalty > 0 ? `${usage.heldRangedPenalty} hand(s) blocked by HELD melee weapon(s)` : undefined}>
+               title={usage.heldRangedPenalty > 0 ? t('wargear.heldRangedPenaltyTitle', { count: usage.heldRangedPenalty }) : undefined}>
             🎯 {t('wargear.ranged')} {usage.rangedHandsUsed}/{usage.maxRangedHands}{usage.heldRangedPenalty > 0 ? ` (${usage.heldRangedPenalty} ${t('wargear.held')})` : ''}
           </div>
           <div className={`wg-slot-pill ${usage.meleeHandsUsed >= usage.maxMeleeHands ? 'slot-full' : ''}`}
-               title={usage.heldMeleePenalty > 0 ? `${usage.heldMeleePenalty} hand(s) blocked by HELD ranged weapon(s)` : undefined}>
+               title={usage.heldMeleePenalty > 0 ? t('wargear.heldMeleePenaltyTitle', { count: usage.heldMeleePenalty }) : undefined}>
             ⚔ {t('wargear.melee')} {usage.meleeHandsUsed}/{usage.maxMeleeHands}{usage.heldMeleePenalty > 0 ? ` (${usage.heldMeleePenalty} ${t('wargear.held')})` : ''}
           </div>
           <div className={`wg-slot-pill ${usage.hasShield ? 'slot-used' : ''} ${usage.hasTwoHandedRanged ? 'slot-blocked' : ''}`}>

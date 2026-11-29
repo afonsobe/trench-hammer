@@ -184,8 +184,8 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
           {subcategories.length === 0 ? (
             <div className="mercenary-empty">
               {search
-                ? 'No mercenaries match your search.'
-                : 'No mercenaries are available for this warband.'}
+                ? t('mercenaries.noSearchResults')
+                : t('mercenaries.noneAvailable')}
             </div>
           ) : (
             subcategories.map((sub) => (

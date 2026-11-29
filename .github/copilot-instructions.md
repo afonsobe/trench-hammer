@@ -14,9 +14,9 @@ combining Trench Crusade core mechanics with Warhammer 40K lore/factions. Built 
 - **⚠ DEPLOY RULE**: changes only reach the live site after `git commit` + `git push origin master`. There is no manual deploy step; the legacy `gh-pages` branch is unused (do not run `gh-pages`).
 
 ### Current Version
-- **App version**: Trench Hammer **2.0.9** / date: **November 29, 2026** (source of truth: `version` in `package.json`, injected as `__APP_VERSION__`)
+- **App version**: Trench Hammer **2.0.10** / date: **November 29, 2026** (source of truth: `version` in `package.json`, injected as `__APP_VERSION__`)
 - **Versioning rule**: bump the patch by `0.0.1` for each release (2.0.2, 2.0.3, ...)
-- **Service worker cache**: `trench-hammer-v54` (in `public/sw.js`)
+- **Service worker cache**: `trench-hammer-v55` (in `public/sw.js`)
 - **Version string locations**: `src/components/ArmyBuilder.tsx` and `src/components/mobile/MobileApp.tsx` (both render `__APP_VERSION__`)
 
 ### Key File Locations
@@ -53,7 +53,7 @@ combining Trench Crusade core mechanics with Warhammer 40K lore/factions. Built 
 - Both components must be kept in sync for any UI feature added
 
 ### App Version Convention
-`version` in `package.json` is the single source of truth: it is injected at build time as `__APP_VERSION__` and rendered by both `ArmyBuilder.tsx` and `MobileApp.tsx`. Bump it by `0.0.1` per release and add a `CHANGELOG.md` entry. The service worker (`trench-hammer-v54`) is network-first, but bump its cache name when cached assets (for example icons) change so returning visitors get the new files immediately.
+`version` in `package.json` is the single source of truth: it is injected at build time as `__APP_VERSION__` and rendered by both `ArmyBuilder.tsx` and `MobileApp.tsx`. Bump it by `0.0.1` per release and add a `CHANGELOG.md` entry. The service worker (`trench-hammer-v55`) is network-first, but bump its cache name when cached assets (for example icons or the localized PWA manifests) change so returning visitors get the new files immediately.
 
 ### Localization (i18n)
 - All user-facing UI text goes through `t('common.key')` from `react-i18next`; do not hardcode new strings in components.

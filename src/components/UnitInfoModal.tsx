@@ -37,11 +37,13 @@ interface UnitInfoModalProps {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Returns the movement type label (Infantry / Flying / Vehicle) based on resolved keywords. */
-function movementType(resolvedKeywords: string[]): string {
-  if (resolvedKeywords.includes('FLYING')) return 'Flying';
-  if (resolvedKeywords.includes('VEHICLE')) return 'Vehicle';
-  return 'Infantry';
+type MovementTypeKey = 'battle.movementFlying' | 'battle.movementVehicle' | 'battle.movementInfantry';
+
+/** Returns the translation key for the movement type based on resolved keywords. */
+function movementType(resolvedKeywords: string[]): MovementTypeKey {
+  if (resolvedKeywords.includes('FLYING')) return 'battle.movementFlying';
+  if (resolvedKeywords.includes('VEHICLE')) return 'battle.movementVehicle';
+  return 'battle.movementInfantry';
 }
 
 function baseSize(unit: UnitOption): string {
@@ -171,7 +173,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                           {movDelta > 0 ? `(+${movDelta}")` : `(−${Math.abs(movDelta)}")`}
                         </span>
                       )}
-                      <span className="stat-type">/{mType}</span>
+                      <span className="stat-type">/{t(mType)}</span>
                     </td>
                     <td>
                       {base.rangedSkill >= 0 ? `+${base.rangedSkill}` : `${base.rangedSkill}`}
@@ -325,7 +327,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                     {equippedBattlekit.map(({ sw, g }) => (
                       <tr key={sw.id}>
                         <td><strong>{g.name}</strong>{sw.quantity > 1 ? ` ×${sw.quantity}` : ''}</td>
-                        <td>{g.type === 'armor' ? 'Armour' : 'Equipment'}</td>
+                        <td>{g.type === 'armor' ? t('wargearInfo.armour') : t('wargearInfo.equipment')}</td>
                         <td>{g.slot ?? '—'}</td>
                         <td className="keywords-cell"><KeywordList keywords={g.keywords} /></td>
                         <td>{sw.cost * sw.quantity} {sw.costCurrency === 'glory' ? t('builder.glory') : t('builder.credits')}</td>
@@ -402,7 +404,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                       <div className="unit-psychic-card-header">
                         <span className="unit-psychic-card-name">{sp.name}</span>
                         <span className="unit-psychic-card-meta">
-                          {sp.disciplineName} · +{sp.cost}{sp.costCurrency === 'glory' ? ' Glory' : ' Cr'}
+                          {sp.disciplineName} · +{sp.cost}{sp.costCurrency === 'glory' ? ` ${t('builder.glory')}` : ' Cr'}
                         </span>
                       </div>
                       {full && (
@@ -431,16 +433,16 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
                 {selectedGiftsOfChaos.map(g => {
                   const full = GIFTS_OF_CHAOS.find(x => x.id === g.id);
                   const statLines: string[] = [];
-                  if (full?.statModifiers?.movement)    statLines.push(`+${full.statModifiers.movement}" Movement`);
-                  if (full?.statModifiers?.rangedSkill) statLines.push(`+${full.statModifiers.rangedSkill} Ranged Skill`);
-                  if (full?.statModifiers?.meleeSkill)  statLines.push(`+${full.statModifiers.meleeSkill} Melee Skill`);
-                  if (full?.statModifiers?.armourSave)  statLines.push(`${full.statModifiers.armourSave > 0 ? '+' : ''}${full.statModifiers.armourSave} Armour Save`);
+                  if (full?.statModifiers?.movement)    statLines.push(t('unitInfo.movementBonus', { value: full.statModifiers.movement }));
+                  if (full?.statModifiers?.rangedSkill) statLines.push(t('unitInfo.rangedSkillBonus', { value: full.statModifiers.rangedSkill }));
+                  if (full?.statModifiers?.meleeSkill)  statLines.push(t('unitInfo.meleeSkillBonus', { value: full.statModifiers.meleeSkill }));
+                  if (full?.statModifiers?.armourSave)  statLines.push(t('unitInfo.armourSaveBonus', { value: full.statModifiers.armourSave > 0 ? `+${full.statModifiers.armourSave}` : `${full.statModifiers.armourSave}` }));
                   return (
                     <div key={g.id} className="unit-mutation-card">
                       <div className="unit-mutation-card-header">
                         <span className="unit-mutation-card-name">{g.name}</span>
                         <span className="unit-mutation-card-meta">
-                          D66: {g.diceResult} · +{g.cost}{g.costCurrency === 'glory' ? ' Glory' : ' Cr'}
+                          D66: {g.diceResult} · +{g.cost}{g.costCurrency === 'glory' ? ` ${t('builder.glory')}` : ' Cr'}
                         </span>
                       </div>
                       {statLines.length > 0 && (
@@ -472,7 +474,7 @@ export function UnitInfoModal({ unit, baseUnit, selectedWargear, selectedUpgrade
           {warbandUnit && (isEliteEligible(warbandUnit) || (warbandUnit.scarCount ?? 0) > 0 || (warbandUnit.traumas?.length ?? 0) > 0) && (
             <section className="unit-info-section unit-elite-progression-section">
               <h3 className="unit-info-section-title unit-elite-progression-title">
-                {isEliteEligible(warbandUnit) ? '★ Elite Progression' : '☠ Campaign Record'}
+                {isEliteEligible(warbandUnit) ? t('unitInfo.eliteProgression') : t('unitInfo.campaignRecord')}
               </h3>
 
               {/* XP + Skills — Elite only */}

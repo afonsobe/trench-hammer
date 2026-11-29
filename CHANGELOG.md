@@ -4,6 +4,18 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.10] - 2026-11-29
+
+### Added
+- Completed the remaining `pt-BR` translations across desktop and mobile: toast/import messages, campaign tabs, battle/matchup labels, unit-info badges, wargear categories/tool tips, Quick Build tips/prose, tactical analysis prose, and the PWA manifest metadata.
+- Generated Quick Build and tactical text now follows the selected language, including when the language changes while results are open.
+
+### Fixed
+- Default warband names are translated at creation without falsely flagging saved drafts as restored/unsaved.
+- Bumped the service worker cache so returning visitors pick up the localized manifest and latest assets.
+
+---
+
 ## [2.0.9] - 2026-11-29
 
 ### Changed

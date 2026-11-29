@@ -224,7 +224,7 @@ export function MobileApp({
     setWarband(createEmptyWarband(defaultFaction, 700, 0));
     setExpandedUnit(null);
     setActiveTab('build');
-    flashMsg('New build started!', true);
+    flashMsg(t('builder.newBuildStarted'), true);
   };
 
   const handleNewBuild = () => {
@@ -242,7 +242,7 @@ export function MobileApp({
       setShowNewBuildConfirm,
       createFreshWarband,
       flashMsg,
-      saveAndNewMessage: 'Saved! Starting new build…',
+      saveAndNewMessage: t('builder.savedStartingNew'),
     });
   };
 
@@ -299,7 +299,7 @@ export function MobileApp({
     }
     const maxCount = getUnitMaxCountForWarband(warband, unit.id, unit.maxCount);
     if (maxCount < 1) {
-      flashMsg('Cannot add this unit: the cultist cap is already reached.', false);
+      flashMsg(t('builder.cultistCapReached'), false);
       return;
     }
     commitAddUnit(unit, null);
@@ -394,7 +394,7 @@ export function MobileApp({
       quantity: 1,
       isDefault: true,
       isSubfactionRule: true,
-      description: autoMarkWargearDef?.description ?? `Automatic subfaction mark. Grants: ${autoMark!.grantedKeywords.join(', ')}.`,
+      description: autoMarkWargearDef?.description ?? t('builder.autoMarkGrants', { keywords: autoMark!.grantedKeywords.join(', ') }),
       grantsKeywords: autoMark!.grantedKeywords,
     }] : [];
     const autoMarkKeywords = shouldApplyMark ? autoMark!.grantedKeywords : [];
@@ -470,7 +470,7 @@ export function MobileApp({
         const weapon = lookupWeapon(sw.id);
         const limit = currentSubFaction?.wargearLimitOverrides?.[sw.id] ?? weapon?.limit;
         if (limit !== undefined && (counts[sw.id] ?? 0) + sw.quantity > limit) {
-          flashMsg(`Cannot clone: ${sw.name} is limited to ${limit} per warband.`, false);
+          flashMsg(t('builder.cloneLimit', { name: sw.name, limit }), false);
           return prev;
         }
       }
@@ -737,7 +737,7 @@ export function MobileApp({
     handleSaveLocalAction({
       warband,
       flashMsg,
-      successMessage: 'Army saved!',
+      successMessage: t('builder.savedToLibrary'),
     });
   };
 
@@ -745,7 +745,7 @@ export function MobileApp({
     await handleExportMarkdownAction({
       warband,
       flashMsg,
-      errorMessage: 'Export failed',
+      errorMessage: t('builder.exportFailed'),
     });
   };
 
@@ -757,8 +757,8 @@ export function MobileApp({
       gloryLimit,
       warband,
       flashMsg,
-      successMessage: 'Share link copied!',
-      failureMessage: 'Failed to generate share link.',
+      successMessage: t('builder.shareLinkCopied'),
+      failureMessage: t('builder.shareLinkFailed'),
     });
   };
 
@@ -771,10 +771,10 @@ export function MobileApp({
       onImported: loadWarband,
       onSuccess: (imported) => {
         setShowImportModal(false);
-        flashMsg(`Loaded "${imported.name}"`, true);
+        flashMsg(t('builder.loaded', { name: imported.name }), true);
       },
       flashMsg,
-      invalidMessage: 'Import failed: invalid file.',
+      invalidMessage: t('builder.importInvalidFile'),
     });
     e.target.value = '';
   };
@@ -787,10 +787,10 @@ export function MobileApp({
       onSuccess: (imported) => {
         setImportPasteText('');
         setShowImportModal(false);
-        flashMsg(`Loaded "${imported.name}"`, true);
+        flashMsg(t('builder.loaded', { name: imported.name }), true);
       },
       flashMsg,
-      invalidMessage: 'Invalid data — check the text and try again.',
+      invalidMessage: t('builder.importInvalidData'),
     });
   };
 
@@ -2133,7 +2133,7 @@ export function MobileApp({
             setGloryLimit(glory);
             setWarband({
               id: `warband-${Date.now()}`,
-              name: 'My Warband',
+              name: t('builder.defaultWarbandName'),
               faction: fId,
               subfaction: sf,
               subfactionName: getSubFactionById(fId, sf)?.name,
