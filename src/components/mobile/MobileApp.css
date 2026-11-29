@@ -348,7 +348,10 @@
   padding: 11px 16px;
   cursor: pointer;
   transition: opacity 0.15s, transform 0.1s;
-  white-space: nowrap;
+  /* Let longer translations wrap instead of pushing button rows wider. */
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
   -webkit-tap-highlight-color: transparent;
 }
 .mbtn:active { transform: scale(0.97); opacity: 0.85; }
@@ -979,6 +982,7 @@
 
 .mbtn-half {
   flex: 1;
+  min-width: 0;
 }
 
 /* ── New Build button variant ───────────────────────────────────── */

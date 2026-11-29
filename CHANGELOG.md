@@ -4,6 +4,14 @@ All notable changes to the Trench Hammer Army Builder application are documented
 
 ---
 
+## [2.0.5] - 2026-11-29
+
+### Fixed
+- Fixed the Warband Settings buttons overflowing the sidebar in `pt-BR`: the two-column grid now keeps equal columns and long translated labels wrap instead of pushing the buttons outside the panel.
+- Applied the same fix to the mobile button rows so long translations wrap without widening the row.
+
+---
+
 ## [2.0.4] - 2026-11-16
 
 ### Added
