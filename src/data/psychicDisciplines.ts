@@ -166,7 +166,7 @@ export const discipline_pyromancy: PsychicDiscipline = {
       range: '6"',
       target: 'Self or One Ally',
       timing: 'Immediate and End of Turn',
-      description: '6", Self or One Ally. Each enemy in close combat with the target immediately suffers 1 BLOOD MARKER, and each time an enemy enters close combat with the target. Enemy with NEGATE FIRE is immune.',
+      description: '6", Self or One Ally. Each enemy in close combat with the target immediately suffers 1 BLOOD MARKER, and each time an enemy enters close combat with the target and after each time an enemy attacks it in melee, that enemy suffers 1 BLOOD MARKER. An enemy with NEGATE FIRE is immune to this power.',
     },
     {
       id: 'flame_breath',
