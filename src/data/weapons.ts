@@ -317,6 +317,16 @@ export const sharedSpecialRangedWeapons: Weapon[] = [
     description: '48" +1 DICE, VICIOUS 11, CRITICAL, RELOAD, TWO-HANDED. Has Scope.'
   },
   {
+    id: 'heavy_bolt_rifle',
+    name: 'Heavy Bolt Rifle',
+    type: 'ranged',
+    range: 30,
+    cost: 30,
+    limit: 2,
+    keywords: ['AUTOMATIC 2', 'VICIOUS 11', 'CRITICAL', 'HEAVY', 'TWO-HANDED'],
+    description: '30" AUTOMATIC 2, VICIOUS 11, CRITICAL, HEAVY, TWO-HANDED. Has Scope.'
+  },
+  {
     id: 'condemnor_boltgun',
     name: 'Condemnor Boltgun',
     type: 'ranged',
@@ -495,14 +505,6 @@ export const sharedSpecialRangedWeapons: Weapon[] = [
 // ============================================================================
 export const sharedHeavyRangedWeapons: Weapon[] = [
   {
-    id: 'heavy_heavy_stubber',
-    name: 'Heavy Heavy Stubber',
-    type: 'ranged',
-    range: 36,
-    cost: 15,
-    keywords: ['HEAVY', 'SUSTAINED 4']
-  },
-  {
     id: 'incinerator',
     name: 'Incinerator',
     type: 'ranged',
@@ -539,7 +541,7 @@ export const sharedHeavyRangedWeapons: Weapon[] = [
     cost: 25,
     handedness: 'no-hands',
     keywords: ['BLAST 2"', 'SHRAPNEL', 'IGNORE COVER', 'HEAVY'],
-    description: '36" BLAST 2", SHRAPNEL, IGNORE COVER, HEAVY, takes no hands.'
+    description: '36" BLAST 2", SHRAPNEL, IGNORE COVER, HEAVY, takes no hands. This weapon can be used in addition to any other when taking the Shoot Action, but can be used to make an attack only once per battle.'
   },
   {
     id: 'grav_cannon',
@@ -648,7 +650,7 @@ export const sharedHeavyRangedWeapons: Weapon[] = [
   },
   {
     id: 'multi_melta',
-    name: 'Multi-Melta',
+    name: 'Multi Melta',
     type: 'ranged',
     range: 12,
     cost: 4,
@@ -840,6 +842,26 @@ export const sharedThrownWeapons: Weapon[] = [
     description: '6", +1 INJURY DICE, IGNORE ARMOUR, ASSAULT, FUMBLE, RISKY, THROWN.'
   },
   {
+    id: 'throwing_axes',
+    name: 'Throwing Axes',
+    type: 'thrown',
+    range: 8,
+    cost: 7,
+    limit: 1,
+    keywords: ['ASSAULT', 'CRITICAL', 'IGNORE LONG RANGE', 'HEAVY', 'THROWN'],
+    description: '8" ASSAULT, CRITICAL, IGNORE LONG RANGE, HEAVY, THROWN. A model can use their Melee Skill when making attacks with this weapon.'
+  },
+  {
+    id: 'photon_flash_grenades',
+    name: 'Photon Flash Grenades',
+    type: 'thrown',
+    range: 8,
+    cost: 10,
+    limit: 1,
+    keywords: ['ASSAULT', 'BLAST 3"', 'IGNORE COVER', 'IGNORE LONG RANGE', 'STUN', 'THROWN', 'FUMBLE'],
+    description: '8" ASSAULT, BLAST 3", IGNORE COVER, IGNORE LONG RANGE, STUN, THROWN, FUMBLE. Can be used in melee using Ranged Skill, in place of melee weapons. Causes no injury, but does cause a STUN MARKER as an attack that uses the STUN Keyword. Instead, on a hit, the target cannot make attacks against enemies that Retreat from it until the end of the current Turn.'
+  },
+  {
     id: 'throwing_knives',
     name: 'Throwing Knives',
     type: 'thrown',
@@ -1004,6 +1026,15 @@ export const sharedSpecialMeleeWeapons: Weapon[] = [
     keywords: ['BLOCK', 'CUMBERSOME', 'PSYCHIC', 'HELD', 'TWO-HANDED'],
     description: 'Strike: Melee +1 INJURY DICE vs DAEMON/PSYKER. Smite: 18". BLOCK, CUMBERSOME, PSYCHIC, HELD, TWO-HANDED. Psyker Only.',
     restrictedTo: ['PSYKER'],
+  },
+  {
+    id: 'toxin_whip',
+    name: 'Toxin Whip',
+    type: 'melee',
+    cost: 15,
+    isMainHandOnly: true,
+    keywords: ['BLOCK', 'GAS', 'WHIP 6"', 'MAIN HAND ONLY'],
+    description: 'Melee, BLOCK, GAS, WHIP 6", MAIN HAND ONLY.'
   },
   {
     id: 'force_weapon',

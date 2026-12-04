@@ -1450,7 +1450,7 @@ export const FACTION_WARGEAR: Record<string, string[]> = {
                         ],
   world_eaters:          [...HA_SUBFACTION_WARGEAR['world_eaters']],
   // grenadier_gauntlet is Ogryn-only in Chaos Cult — gated via UNIT_WARGEAR_OVERRIDES for cc_chaos_ogryn.
-  chaos_cult:            [...CHAOS_ALL.filter(id => id !== 'grenadier_gauntlet'), ...CHAOS_CULT_IDS, 'heavy_stubber', 'heavy_heavy_stubber'], 
+  chaos_cult:            [...CHAOS_ALL.filter(id => id !== 'grenadier_gauntlet'), ...CHAOS_CULT_IDS, 'heavy_stubber'], 
   chaos_daemons:         [...DAEMON_BASIC, ...CHAOS_DAEMON_IDS, ...CHAOS_DAEMONS_WEAPON_IDS],
   the_vermintide:        [...GANGER, ...VERMINTIDE_IDS, 'augury_scanner', 'troop_flag', 'power_armour'],
 
