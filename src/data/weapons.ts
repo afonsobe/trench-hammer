@@ -1136,8 +1136,8 @@ export const sharedSpecialMeleeWeapons: Weapon[] = [
     cost: 10,
     limit: 2,
     isMainHandOnly: true,
-    keywords: ['IGNORE ARMOUR on Critical Hit', 'CRITICAL', 'STUN', 'WHIP 3"', 'MAIN HAND ONLY'],
-    description: 'Melee, IGNORE ARMOUR on Critical Hit, CRITICAL, STUN, WHIP 3". (Sororitas only, LIMIT: 2)'
+    keywords: ['IGNORE ARMOUR on Critical Hit', 'CRITICAL',     'STUN', 'WHIP 6"', 'MAIN HAND ONLY'],
+        description: 'Melee, IGNORE ARMOUR on Critical Hit, CRITICAL, STUN, WHIP 6". (Sororitas only, LIMIT: 2)'
   },
   {
     id: 'null_rod_sor',
@@ -1716,8 +1716,8 @@ export const sharedSpecialMeleeWeapons: Weapon[] = [
     type: 'melee',
     cost: 15,
     limit: 1,
-    keywords: ['BLOCK', 'WHIP 3"'],
-    description: 'Melee, BLOCK, WHIP 3". Elite Only, LIMIT: 1. (Genestealer Cults only)'
+    keywords: [    'BLOCK', 'WHIP 6"'],
+        description: 'Melee, BLOCK, WHIP 6". Elite Only, LIMIT: 1. (Genestealer Cults only)'
   },
   {
     id: 'toxin_injector_claw',
@@ -1737,8 +1737,8 @@ export const sharedSpecialMeleeWeapons: Weapon[] = [
     cost: 12,
     limit: 1,
     isMainHandOnly: true,
-    keywords: ['CRITICAL', 'STUN', 'VICIOUS 10', 'WHIP 3"', 'MAIN HAND ONLY'],
-    description: 'Melee, CRITICAL, STUN, VICIOUS 10, WHIP 3", MAIN HAND ONLY. LIMIT: 1. (Pirate Crew only)'
+    keywords: ['CRITICAL', 'STUN',     'VICIOUS 10', 'WHIP 6"', 'MAIN HAND ONLY'],
+        description: 'Melee, CRITICAL, STUN, VICIOUS 10, WHIP 6", MAIN HAND ONLY. LIMIT: 1. (Pirate Crew only)'
   },
 ];
 
@@ -2818,8 +2818,8 @@ export const vermintideWeapons: Weapon[] = [
     type: 'melee',
     cost: 7,
     limit: 1,
-    keywords: ['ASSAULT', 'IGNORE LONG RANGE', 'WHIP 3"'],
-    description: 'Melee, ASSAULT, IGNORE LONG RANGE, WHIP 3". Friendly BEAST within 6" get +1 DICE to Dash. LIMIT: 1. (Packmaster Only)',
+    keywords: ['ASSAULT',     'IGNORE LONG RANGE', 'WHIP 6"'],
+        description: 'Melee, ASSAULT, IGNORE LONG RANGE, WHIP 6". Friendly BEAST within 6" get +1 DICE to Dash. LIMIT: 1. (Packmaster Only)',
   },
   {
     id: 'piston_claw_ver',
@@ -3532,7 +3532,7 @@ export const drukahriWeapons: Weapon[] = [
   { id: 'djin_blade_drukhari', name: 'Djin Blade', type: 'melee', cost: 8, costCurrency: 'glory', limit: 1, handedness: 'two-handed', keywords: ['CLEAVE 2', '+2 INJURY DICE', 'CRITICAL', 'TWO-HANDED'], description: 'Melee, CLEAVE 2, +2 INJURY DICE, CRITICAL, TWO-HANDED. 8 Glory. LIMIT: 1. Archon Only.', restrictedTo: ['ELITE'] },
   { id: 'parasite_kiss_drukhari', name: "Parasite's Kiss", type: 'ranged', range: 12, cost: 4, costCurrency: 'glory', limit: 1, keywords: ['ASSAULT', 'GAS', 'SHRAPNEL', 'PISTOL'], description: '12", ASSAULT, GAS, SHRAPNEL, PISTOL. 4 Glory. LIMIT: 1.' },
   { id: 'tormentrix_drukhari', name: 'Tormentrix', type: 'melee', cost: 4, costCurrency: 'glory', limit: 1, keywords: ['CRITICAL', 'GAS', 'ARMOUR PIERCING 2'], description: 'Melee, CRITICAL, GAS, ARMOUR PIERCING 2. 4 Glory. LIMIT: 1. Elite Only.', restrictedTo: ['ELITE'] },
-  { id: 'triptych_whip_drukhari', name: 'Triptych Whip', type: 'melee', cost: 2, costCurrency: 'glory', limit: 1, isMainHandOnly: true, keywords: ['CRITICAL', 'GAS', 'ARMOUR PIERCING 1', 'WHIP 3"', 'MAIN HAND ONLY'], description: 'Melee, CRITICAL, GAS, ARMOUR PIERCING 1, WHIP 3", MAIN HAND ONLY. 2 Glory. LIMIT: 1. Succubus Only.', restrictedTo: ['ELITE'] },
+  { id: 'triptych_whip_drukhari', name: 'Triptych Whip', type: 'melee', cost: 2, costCurrency: 'glory', limit: 1, isMainHandOnly: true, keywords: ['CRITICAL', 'GAS', 'ARMOUR PIERCING 1', 'WHIP 6"', 'MAIN HAND ONLY'], description: 'Melee, CRITICAL, GAS, ARMOUR PIERCING 1, WHIP 6", MAIN HAND ONLY. 2 Glory. LIMIT: 1. Succubus Only.', restrictedTo: ['ELITE'] },
 ];
 
 // ============================================================================
@@ -3649,7 +3649,7 @@ export const tyranidsWeapons: Weapon[] = [
   { id: 'bone_cleaver', name: 'Bone Cleaver', type: 'melee', cost: 120, limit: 1, isMainHandOnly: true, keywords: ['+2 INJURY DICE', 'HEAVY', 'MAIN HAND ONLY'], description: 'Melee, +2 INJURY DICE, HEAVY, MAIN HAND ONLY. 4 Glory. LIMIT: 1.' },
   { id: 'bonesword_tyranid', name: 'Bonesword', type: 'melee', cost: 15, isMainHandOnly: true, keywords: ['+1 INJURY DICE', 'CRITICAL', 'HEAVY', 'MAIN HAND ONLY'], description: 'Melee, +1 INJURY DICE, CRITICAL, HEAVY, MAIN HAND ONLY.' },
   { id: 'crushing_claw', name: 'Crushing Claw', type: 'melee', cost: 15, keywords: ['+1 INJURY MODIFIER', 'HEAVY'], description: 'Melee, +1 INJURY MODIFIER, HEAVY.' },
-  { id: 'lash_whip_tyranid', name: 'Lash Whip', type: 'melee', cost: 10, keywords: ['BLOCK', 'HEAVY', 'WHIP 3"'], description: 'Melee, BLOCK, HEAVY, WHIP 3". Max 1 per model.' },
+  { id: 'lash_whip_tyranid', name: 'Lash Whip', type: 'melee', cost: 10, keywords: ['BLOCK', 'HEAVY', 'WHIP 6"'], description: 'Melee, BLOCK, HEAVY, WHIP 6". Max 1 per model.' },
   { id: 'slayer_sabre', name: 'Slayer Sabre', type: 'melee', cost: 30, limit: 1, isMainHandOnly: true, keywords: ['+1 INJURY DICE', 'CRITICAL', 'FIRE', 'HEAVY', 'MAIN HAND ONLY'], description: 'Melee, +1 INJURY DICE, CRITICAL, FIRE, HEAVY, MAIN HAND ONLY. 1 Glory. LIMIT: 1. Elite Only.', restrictedTo: ['ELITE'] },
   // Ranged
   { id: 'devourer', name: 'Devourer', type: 'ranged', range: 18, cost: 5, handedness: 'two-handed', keywords: ['TWO-HANDED'], description: '18", TWO-HANDED.' },
@@ -3678,9 +3678,9 @@ export const tyranidsWeapons: Weapon[] = [
   { id: 'toxic_glands', name: 'Toxic Glands', type: 'ranged', range: 6, cost: 12, limit: 1, keywords: ['ASSAULT', 'FUMBLE', 'IGNORE LONG RANGE', 'INFECTION MARKERS', 'THROWN'], description: '6", ASSAULT, FUMBLE, IGNORE LONG RANGE, INFECTION MARKERS, THROWN. LIMIT: 1. Ravener Only.' },
   { id: 'venom_blast', name: 'Venom Blast', type: 'ranged', range: 8, cost: 30, limit: 1, keywords: ['FLAMETHROWER', 'IGNORE ARMOUR', 'GAS', 'THROWN'], description: '8", FLAMETHROWER, IGNORE ARMOUR, GAS, THROWN. LIMIT: 1. Ravener Only.' },
   // Tail Weapons
-  { id: 'bone_mace', name: 'Bone Mace', type: 'melee', cost: 12, limit: 1, keywords: ['ASSAULT', 'HEAVY', 'STUN', 'WHIP 3"'], description: 'Melee, ASSAULT, HEAVY, STUN, WHIP 3". Takes no hands; extra attack on Fight. LIMIT: 1. Hive Tyrant or Ravener Only.' },
-  { id: 'pincer_tail', name: 'Pincer Tail', type: 'melee', cost: 10, keywords: ['ASSAULT', 'WHIP 3"'], description: 'Melee, ASSAULT, WHIP 3". Takes no hands; extra attack on Fight. Hive Tyrant or Ravener Only.' },
-  { id: 'tail_blade', name: 'Tail Blade', type: 'melee', cost: 12, keywords: ['ASSAULT', 'CRITICAL', 'WHIP 3"'], description: 'Melee, ASSAULT, CRITICAL, WHIP 3". Takes no hands; extra attack on Fight. Hive Tyrant or Ravener Only.' },
+  { id: 'bone_mace', name: 'Bone Mace', type: 'melee', cost: 12, limit: 1, keywords: ['ASSAULT', 'HEAVY', 'STUN', 'WHIP 6"'], description: 'Melee, ASSAULT, HEAVY, STUN, WHIP 6". Takes no hands; extra attack on Fight. LIMIT: 1. Hive Tyrant or Ravener Only.' },
+  { id: 'pincer_tail', name: 'Pincer Tail', type: 'melee', cost: 10, keywords: ['ASSAULT', 'WHIP 6"'], description: 'Melee, ASSAULT, WHIP 6". Takes no hands; extra attack on Fight. Hive Tyrant or Ravener Only.' },
+  { id: 'tail_blade', name: 'Tail Blade', type: 'melee', cost: 12, keywords: ['ASSAULT', 'CRITICAL', 'WHIP 6"'], description: 'Melee, ASSAULT, CRITICAL, WHIP 6". Takes no hands; extra attack on Fight. Hive Tyrant or Ravener Only.' },
   // Campaign Shop Weapons
   { id: 'shardgullet_ty', name: 'Shardgullet', type: 'ranged', range: 36, cost: 4, costCurrency: 'glory', limit: 1, handedness: 'two-handed', keywords: ['+1 INJURY DICE', 'IGNORE ARMOUR', 'ASSAULT', 'HEAVY', 'TWO-HANDED'], description: '36", +1 INJURY DICE, IGNORE ARMOUR, ASSAULT, HEAVY, TWO-HANDED. 4 Glory. LIMIT: 1. Elite Only.', restrictedTo: ['ELITE'] },
   { id: 'reaper_of_obliterax', name: 'Reaper of Obliterax', type: 'melee', cost: 2, costCurrency: 'glory', limit: 1, isMainHandOnly: true, keywords: ['VICIOUS 11', '+1 INJURY DICE', 'CRITICAL', 'HEAVY', 'MAIN HAND ONLY'], description: 'Melee, VICIOUS 11, +1 INJURY DICE, Injury roll cannot benefit from any -DICE, CRITICAL, HEAVY, MAIN HAND ONLY. 2 Glory. LIMIT: 1.' },

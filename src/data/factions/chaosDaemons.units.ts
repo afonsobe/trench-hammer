@@ -183,7 +183,7 @@ export const cd_contorted_epitome: UnitOption = {
   description: 'Slaanesh greater daemon construct.',
   defaultWargear: [
     { id: 'cd_coiled_tentacles', name: 'Coiled Tentacles', type: 'melee', cost: 0, handedness: 'two-handed',
-      keywords: ['CLEAVE 2', 'BLOCK', 'CRITICAL', 'CUMBERSOME', 'TWO-HANDED', 'WHIP 3"'] },
+      keywords: ['CLEAVE 2', 'BLOCK', 'CRITICAL', 'CUMBERSOME', 'TWO-HANDED', 'WHIP 6"'] },
   ], availableWargear: [],
   cannotEquip: true,
 };

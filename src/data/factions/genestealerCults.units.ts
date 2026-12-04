@@ -78,7 +78,7 @@ export const gc_aberrant: UnitOption = {
   defaultWargear: [], availableWargear: [],
   upgrades: [
     { id: 'gc_hypermorph', name: 'Hypermorph', cost: 10, maxCount: 1,
-      description: 'Up to one Aberrant can be a Hypermorph. Gains Hypermorph Tail: Melee, ASSAULT, WHIP 3", takes no hands, can be used in addition to other weapons with no off-hand penalties.' },
+      description: 'Up to one Aberrant can be a Hypermorph. Gains Hypermorph Tail: Melee, ASSAULT, WHIP 6", takes no hands, can be used in addition to other weapons with no off-hand penalties.' },
   ],
 };
 export const gc_abominant: UnitOption = {
