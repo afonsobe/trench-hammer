@@ -38,10 +38,10 @@ export const armourOptions: WargearOption[] = [
     slot: 'body-armour',
     cost: 65,
     keywords: ['-3 INJURY MODIFIER', 'DEEP STRIKE', 'STRONG', 'VEHICLE', 'LARGE'],
-    description: '-3 INJURY MODIFIER. Model gains the DEEP STRIKE, STRONG, and VEHICLE Keywords, as well as LARGE if not already LARGE. Due to its bulk, the wearer rolls only a D3 for extra charge distance instead of a D6. Terminator Armour cannot be combined with a Shield, nor used with a Jump Pack.',
+    description: '-3 INJURY MODIFIER. Model gains the DEEP STRIKE, STRONG, and VEHICLE Keywords, as well as LARGE if not already LARGE.     It can wield a TWO-HANDED ranged weapon in one hand instead of a TWO-HANDED melee weapon due to its STRONG Keyword. Due to its bulk the wearer has -1" movement speed. Terminator Armour cannot be combined with a Shield, nor used with a Jump Pack.',
     conflictsWith: ['shield', 'heavy_shield', 'jump_pack', 'astartes_bike'],
     grantsKeywords: ['DEEP STRIKE', 'STRONG', 'VEHICLE', 'LARGE'],
-    statModifiers: { armourSave: -3 },
+        statModifiers: { armourSave: -3, movement: -1 },
   },
   {
     id: 'shield',

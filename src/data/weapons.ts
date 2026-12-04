@@ -215,8 +215,8 @@ export const sharedPistols: Weapon[] = [
     type: 'ranged',
     range: 12,
     cost: 20,
-    keywords: ['AUTOMATIC 2', '-1 INJURY DICE', 'ASSAULT', 'PISTOL'],
-    description: '12" AUTOMATIC 2, -1 INJURY DICE, ASSAULT, PISTOL. Has Scope.'
+    keywords: ['AUTOMATIC 2', 'ASSAULT', 'PISTOL'],
+    description: '12" AUTOMATIC 2, ASSAULT, PISTOL. Has Scope.'
   },
   {
     id: 'twin_bolt_pistols',
@@ -266,8 +266,8 @@ export const sharedPistols: Weapon[] = [
     type: 'ranged',
     range: 12,
     cost: 5,
-    keywords: ['IGNORE ARMOUR', '+2 INJURY DICE', 'ASSAULT', 'STUN MARKERS', 'STUN', 'NONLETHAL', 'PISTOL'],
-    description: '12" IGNORE ARMOUR, +2 INJURY DICE, STUN MARKERS, ASSAULT, STUN, NONLETHAL, PISTOL. Has Scope.'
+    keywords: ['IGNORE ARMOUR', '+1 INJURY DICE', 'ASSAULT', 'STUN MARKERS', 'STUN', 'NONLETHAL', 'PISTOL'],
+    description: '12" IGNORE ARMOUR, +1 INJURY DICE, STUN MARKERS, ASSAULT, STUN, NONLETHAL, PISTOL. Has Scope.'
   },
 ];
 
@@ -313,8 +313,8 @@ export const sharedSpecialRangedWeapons: Weapon[] = [
     cost: 30,
     limit: 2,
     handedness: 'two-handed',
-    keywords: ['+1 DICE', 'VICIOUS 11', 'CRITICAL', 'HEAVY', 'RISKY', 'TWO-HANDED'],
-    description: '48" +1 DICE, VICIOUS 11, CRITICAL, HEAVY, RISKY, TWO-HANDED. Has Scope.'
+    keywords: ['+1 DICE', 'VICIOUS 11', 'CRITICAL', 'RELOAD', 'TWO-HANDED'],
+    description: '48" +1 DICE, VICIOUS 11, CRITICAL, RELOAD, TWO-HANDED. Has Scope.'
   },
   {
     id: 'condemnor_boltgun',
@@ -474,8 +474,8 @@ export const sharedSpecialRangedWeapons: Weapon[] = [
     cost: 10,
     limit: 1,
     handedness: 'two-handed',
-    keywords: ['IGNORE ARMOUR', '+2 INJURY DICE', 'STUN MARKERS', 'STUN', 'NONLETHAL', 'BLAST 2"', 'TWO-HANDED'],
-    description: '18" IGNORE ARMOUR, +2 INJURY DICE, STUN MARKERS, NONLETHAL, BLAST 2", STUN, TWO-HANDED. Has Scope.'
+    keywords: ['IGNORE ARMOUR', '+1 INJURY DICE', 'STUN MARKERS', 'STUN', 'NONLETHAL', 'BLAST 2"', 'TWO-HANDED'],
+    description: '18" IGNORE ARMOUR, +1 INJURY DICE, STUN MARKERS, NONLETHAL, BLAST 2", STUN, TWO-HANDED. Has Scope.'
   },
   {
     id: 'explosive_crossbow',
@@ -633,7 +633,7 @@ export const sharedHeavyRangedWeapons: Weapon[] = [
     range: 18,
     cost: 40,
     handedness: 'two-handed',
-    keywords: ['BLAST 3"', 'RISKY', 'SHRAPNEL', 'TWO-HANDED', 'IGNORE LINE OF SIGHT'],
+    keywords: ['BLAST 3"', 'RISKY', 'SHRAPNEL', 'HEAVY', 'TWO-HANDED', 'IGNORE LINE OF SIGHT'],
     description: 'Cannot target any model with FLYING unless it is Down, nor a model on overhanging terrain or on top of any building with an interior (even if only imagined); essentially, the attack must come up from the ground. Has -1 DICE if the attacker cannot see the target.'
   },
   {
@@ -865,8 +865,8 @@ export const sharedThrownWeapons: Weapon[] = [
     type: 'thrown',
     range: 8,
     cost: 20,
-    keywords: ['IGNORE ARMOUR', '-1 INJURY DICE', 'ASSAULT', 'BLAST 2"', 'FUMBLE', 'IGNORE COVER', 'IGNORE LONG RANGE', 'STUN', 'THROWN'],
-    description: '8" IGNORE ARMOUR, -1 INJURY DICE, ASSAULT, BLAST 2", FUMBLE, STUN, THROWN.'
+    keywords: ['IGNORE ARMOUR', '-1 INJURY DICE', '+1 INJURY DICE vs DAEMON/PSYKER', 'ASSAULT', 'BLAST 2"', 'FUMBLE', 'IGNORE COVER', 'IGNORE LONG RANGE', 'STUN', 'THROWN'],
+    description: '8" IGNORE ARMOUR, -1 INJURY DICE, +1 INJURY DICE against targets with DAEMON or PSYKER, ASSAULT, BLAST 2", FUMBLE, STUN, THROWN.'
   },
   {
     id: 'smoke_grenades',
@@ -940,8 +940,8 @@ export const sharedBasicMeleeWeapons: Weapon[] = [
     type: 'melee',
     cost: 12,
     handedness: 'two-handed',
-    keywords: ['CRITICAL', 'IGNORE OFF-HAND', 'TWO-HANDED'],
-    description: 'Melee, CRITICAL, IGNORE OFF-HAND. Comes as a pair of two weapons.'
+    keywords: ['CLEAVE 2', 'CRITICAL', 'CUMBERSOME'],
+    description: 'Melee, CLEAVE 2, CRITICAL, CUMBERSOME. Comes as a pair of two weapons.'
   },
 ];
 
@@ -1085,8 +1085,8 @@ export const sharedSpecialMeleeWeapons: Weapon[] = [
     type: 'melee',
     cost: 15,
     handedness: 'two-handed',
-    keywords: ['CUMBERSOME', 'TWO-HANDED', 'HELD'],
-    description: 'Strike: Melee STUN. Bolt: 12" STUN. CUMBERSOME, TWO-HANDED, HELD.'
+    keywords: ['CRITICAL', 'STUN', 'MAIN HAND ONLY'],
+    description: 'Melee, CRITICAL, STUN, MAIN HAND ONLY.'
   },
   {
     id: 'twin_butchers_chain_cleavers',
