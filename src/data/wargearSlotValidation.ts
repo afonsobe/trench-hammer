@@ -106,6 +106,18 @@ export function getRangedHandCost(weapon: Weapon): number {
 /**
  * Hand slots consumed in the melee pool (0 for ranged weapons).
  */
+/** True when a STRONG model wields this TWO-HANDED melee weapon in one hand (it then counts as MAIN HAND ONLY). */
+export function isStrongOneHanded(weapon: Weapon, isStrong: boolean, isSekhetar: boolean = false): boolean {
+  return isStrong && !isSekhetar && isMeleeWeapon(weapon)
+    && getWeaponHandedness(weapon) === 'two-handed'
+    && !weapon.keywords.includes('CUMBERSOME');
+}
+
+/** Heavy Bolt Pistol is TWO-HANDED for models without STRONG. */
+function pistolHandCost(weapon: Weapon, isStrong: boolean, cost: number): number {
+  return (weapon.id === 'heavy_bolt_pistol' && !isStrong) ? 2 : cost;
+}
+
 export function getMeleeHandCost(weapon: Weapon): number {
   if (!isMeleeWeapon(weapon)) return 0;
   const h = getWeaponHandedness(weapon);
@@ -222,6 +234,7 @@ export function computeSlotUsage(
   let heavyRangedCount = 0;
   let heldRangedPenalty = 0;
   let heldMeleePenalty  = 0;
+  let pistolCount = 0;
 
   for (const item of selectedItems) {
     if (item.type === 'weapon') {
@@ -234,9 +247,11 @@ export function computeSlotUsage(
         rangedWeaponCount += item.quantity;
         const cost = getRangedHandCost(weapon);
         // SEKHETAR_ROBOT: TWO-HANDED ranged weapons cost only 1 hand
-        const effectiveCost = (isSekhetar && cost === 2) ? 1 : cost;
+        const baseCost = pistolHandCost(weapon, isStrong, cost);
+        const effectiveCost = (isSekhetar && baseCost === 2) ? 1 : baseCost;
         rangedHandsUsed += effectiveCost * item.quantity;
-        if (getWeaponHandedness(weapon) === 'two-handed') hasTwoHandedRanged = true;
+        if (weapon.keywords.includes('PISTOL') && effectiveCost === 1) pistolCount += item.quantity;
+        if (getWeaponHandedness(weapon) === 'two-handed' || effectiveCost === 2) hasTwoHandedRanged = true;
         // Track HEAVY ranged for SEKHETAR_ROBOT limit
         if (weapon.keywords.includes('HEAVY') || weapon.type === 'heavy') {
           heavyRangedCount += item.quantity;
@@ -246,9 +261,10 @@ export function computeSlotUsage(
         // STRONG models treat TWO-HANDED melee weapons as one-handed
         // SEKHETAR_ROBOT overrides STRONG: cannot hold TWO-HANDED melee in one hand
         const rawCost = getMeleeHandCost(weapon);
-        const effectiveCost = (isStrong && !isSekhetar && rawCost === 2) ? 1 : rawCost;
+        const oneHanded = isStrongOneHanded(weapon, isStrong, isSekhetar);
+        const effectiveCost = oneHanded ? 1 : rawCost;
         meleeHandsUsed += effectiveCost * item.quantity;
-        if (weapon.isMainHandOnly || weapon.keywords.includes('MAIN HAND ONLY')) {
+        if (oneHanded || weapon.isMainHandOnly || weapon.keywords.includes('MAIN HAND ONLY')) {
           hasMainHandWeapon = true;
         }
       }
@@ -305,6 +321,12 @@ export function computeSlotUsage(
         hasMountShieldCombo = true;
       }
     }
+  }
+
+  // A single one-handed PISTOL may occupy a melee hand instead of a ranged hand
+  if (rangedHandsUsed > maxRangedHands && pistolCount > 0 && meleeHandsUsed < maxMeleeHands) {
+    rangedHandsUsed -= 1;
+    meleeHandsUsed += 1;
   }
 
   // SEKHETAR_ROBOT: each HEAVY ranged weapon blocks 1 melee hand
@@ -461,10 +483,11 @@ export function validateAddWargear(
 
     if (isRangedWeapon(weapon)) {
       const handCost = getRangedHandCost(weapon);
-      const isTwo = getWeaponHandedness(weapon) === 'two-handed';
       const isSekhetar = modelKeywords.includes('SEKHETAR_ROBOT');
+      const baseHandCost = pistolHandCost(weapon, modelKeywords.includes('STRONG'), handCost);
+      const isTwo = getWeaponHandedness(weapon) === 'two-handed' || baseHandCost === 2;
       // SEKHETAR_ROBOT: TWO-HANDED ranged costs only 1 hand
-      const effectiveHandCost = (isSekhetar && handCost === 2) ? 1 : handCost;
+      const effectiveHandCost = (isSekhetar && baseHandCost === 2) ? 1 : baseHandCost;
       const isHeavy = weapon.keywords.includes('HEAVY') || weapon.type === 'heavy';
 
       // SEKHETAR_ROBOT: max 1 HEAVY ranged weapon
@@ -476,7 +499,15 @@ export function validateAddWargear(
       }
 
       // Check ranged hands available
-      if (effectiveHandCost > 0 && usage.rangedHandsUsed + effectiveHandCost > usage.maxRangedHands) {
+      let noRangedRoom = effectiveHandCost > 0 && usage.rangedHandsUsed + effectiveHandCost > usage.maxRangedHands;
+      if (noRangedRoom && effectiveHandCost === 1 && weapon.keywords.includes('PISTOL')) {
+        const after = computeSlotUsage(
+          [...currentItems, { id: newItemId, name: weapon.name, cost: 0, type: 'weapon', quantity: 1 }],
+          modelKeywords,
+        );
+        noRangedRoom = after.rangedHandsUsed > after.maxRangedHands || after.meleeHandsUsed > after.maxMeleeHands;
+      }
+      if (noRangedRoom) {
         if (isTwo) {
           errors.push({
             code: 'NO_RANGED_HANDS_TWO',
@@ -541,10 +572,12 @@ export function validateAddWargear(
       // SEKHETAR_ROBOT overrides STRONG: cannot hold TWO-HANDED melee in one hand
       const isStrong = modelKeywords.includes('STRONG');
       const isSekhetarMelee = modelKeywords.includes('SEKHETAR_ROBOT');
-      const effectiveHandCost = (isStrong && !isSekhetarMelee && isTwo) ? 1 : handCost;
+      const oneHandedStrong = isStrongOneHanded(weapon, isStrong, isSekhetarMelee);
+      const effectiveHandCost = oneHandedStrong ? 1 : handCost;
 
-      // Only one MAIN HAND ONLY weapon allowed (there is only one main hand)
-      if (isMainHandOnly && usage.hasMainHandWeapon) {
+      // Only one MAIN HAND ONLY weapon allowed (there is only one main hand);
+      // a TWO-HANDED weapon held one-handed via STRONG counts as MAIN HAND ONLY
+      if ((isMainHandOnly || oneHandedStrong) && usage.hasMainHandWeapon) {
         errors.push({
           code: 'MAIN_HAND_ALREADY_USED',
           message: i18n.t('wargearValidation.mainHandAlreadyUsed'),
@@ -582,6 +615,18 @@ export function validateAddWargear(
 
   // ---- Armour / equipment slot checks ------------------------------------
   if (gear) {
+    // Gun Skull: max 1 per model
+    if (newItemId === 'gun_skull_delegation') {
+      const equipped = currentItems.find(i => i.id === newItemId);
+      if (equipped && equipped.quantity >= unitCount) {
+        errors.push({
+          code: 'WEAPON_LIMIT',
+          message: i18n.t('wargearValidation.weaponLimit', { name: gear.name, limit: 1 }),
+        });
+        return errors;
+      }
+    }
+
     // Shield slot
     if (gear.slot === 'shield') {
       if (usage.hasShield) {
@@ -690,6 +735,19 @@ export function validateLoadout(
     errors.push({
       code: 'MELEE_HANDS_EXCEEDED',
       message: i18n.t('wargearValidation.meleeHandsExceeded', { used: usage.meleeHandsUsed, max: usage.maxMeleeHands }),
+    });
+  }
+
+  // MAIN HAND ONLY: only one per model
+  const mainHandCount = selectedItems.reduce((n, i) => {
+    if (i.type !== 'weapon') return n;
+    const w = lookupWeapon(i.id);
+    return w && (w.isMainHandOnly || w.keywords.includes('MAIN HAND ONLY')) ? n + i.quantity : n;
+  }, 0);
+  if (mainHandCount > 1) {
+    errors.push({
+      code: 'MAIN_HAND_ALREADY_USED',
+      message: i18n.t('wargearValidation.mainHandAlreadyUsed'),
     });
   }
 
