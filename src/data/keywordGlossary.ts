@@ -89,7 +89,7 @@ export const KEYWORD_GLOSSARY: Record<string, string> = {
 
   // ── D ────────────────────────────────────────────────────────────────────
   'DANGEROUS':
-    '(TrenchHammer) When the model misses with this weapon (or in the context stated), make an Injury Roll against the model itself. Replaces older "injure self on a miss" phrasing. DANGEROUS (+X INJURY DICE) adds extra dice to the self-injury roll.',
+    'After a model makes an attack with a DANGEROUS weapon, it must make a Success Roll. On a failure, the attacker must roll on the injury table. If any Keywords appear in parentheses after DANGEROUS, this injury roll has those Keywords.',
   'DANGEROUS TERRAIN':
     'When a model Activates in this terrain or moves into it, take a Risky Success Roll. On a Success, continue as normal (no further rolls for moving through more DANGEROUS TERRAIN this move). On a Failure, make an Injury Roll for the model and its Activation ends. DANGEROUS TERRAIN (KEYWORD) adds that keyword to any resulting Injury Rolls.',
   'DEADLY':
@@ -97,7 +97,7 @@ export const KEYWORD_GLOSSARY: Record<string, string> = {
   'DEATH CULT':
     '(TrenchHammer) Adeptus Ministorum unit sub-type tag. Marks a model as a Death Cult Assassin. Required for access to Death Cult-restricted battlekit in the Ministorum armoury (e.g. Paired Blades, Throwing Knives marked \u201cDeath Cult Only\u201d). Death Cult Assassins also carry INFILTRATOR and STEALTH.',
   'DEEP STRIKE':
-    '(TrenchHammer) Deploy off-table. From Turn 2 onward, place the model anywhere at least 8" from the nearest enemy (or in your deployment zone if no valid spot exists). Opponent then adjusts it D3" horizontally in a direction of their choice. Cannot score objectives or interact with mission objects on its first Turn.',
+    'Models with this Keyword are initially kept off the battlefield and can be deployed later, still counting towards your model count for who activates first and for morale. You can choose not to set them up at the start of the battle. At the start of any turn after the first, so long as you have at least one other model on the battlefield, you can place any of them anywhere at least 8" away from the closest enemy, or anywhere in your deployment zone that is not in close combat with an enemy. Your opponent then adjusts it D3" horizontally in a direction of their choice (ignoring terrain and models, but not ending in Impassable Terrain). If multiple levels are available you choose the surface. During its first Turn on the battlefield, the model cannot take mission-added Actions, interact with mission objects or objectives, leave the battlefield of its own accord, or count for objective control or scoring (except by your opponent). If both players have DEEP STRIKE models, alternate placing them, starting with the player with the most models; if a player declines to place one, they cannot place any more that Turn. A model kept off the battlefield for the whole battle does not count as having participated.',
   'DEEP STRIKE (TUNNEL)':
     '(TrenchHammer) Uses DEEP STRIKE rules but cannot be placed on overhanging terrain or building rooftops — must emerge from the ground.',
   'DEMONIC':
@@ -150,7 +150,7 @@ export const KEYWORD_GLOSSARY: Record<string, string> = {
 
   // ── I ────────────────────────────────────────────────────────────────────
   'ICON':
-    '(TrenchHammer) This model is better at mission-specific objectives. While this model is not Down, it counts as fulfilling any warband-size requirement for mission objectives by itself. Standardises older special wording on banners, flags, and similar items that granted bonuses for holding objectives.',
+    'A model with this Keyword has +1 DICE to all Success Rolls added by the current mission\'s description, counts as two models for the purpose of counting how many models you have within a certain location, and counts as being worth 50 more credits for the purposes of any VP you earn. While this model is on the battlefield and not Down, it counts as an additional model for the purpose of morale (but it is not counted as 2 for your starting number of models).',
   'IGNORE ARMOUR':
     'Ignore all -INJURY DICE and -INJURY MODIFIERS from the target\'s Armour Characteristic and any Armour or Shield Battlekit it has.',
   'IGNORE ARMOUR on Critical Hit':
@@ -227,7 +227,11 @@ export const KEYWORD_GLOSSARY: Record<string, string> = {
   'PILGRIM':
     'This model is part of the Trench Pilgrim Faction (Tag).',
   'PISTOL':
-    'Can be used as either a Melee or Ranged Weapon, and as both in the same Activation. As Ranged: use listed range and attacker\'s Ranged Characteristic. As Melee: use attacker\'s Ranged or Melee Characteristic; may be used as an Off-Hand weapon.',
+    'A model can equip a single PISTOL weapon in a melee hand instead of a ranged hand. It still counts as a ranged weapon for the purposes of battlekit a model can equip, and if used to make ranged attacks, other ranged weapons cannot be used in that hand during that Action.',
+  'MERCENARY':
+    'This model is a mercenary. It cannot be promoted to Elite, but whenever it fails a casualty roll, instead of being immediately killed, it suffers a Battle Scar in the same manner as an Elite, though without an accompanying Trauma. Like an Elite, a Mercenary dies when it suffers its third Battle Scar.',
+  'COMPANION':
+    'This model is a pet or other subservient entity, and relies on its owner for orders. When it Activates within X" of its owner, it acts normally. If it Activates and is not within X" of its owner, it can do only one of the following (standing up first if Down): Move towards its owner, and then Dash towards its owner if it is not within X" of its owner, taking the most direct route possible (it can avoid Difficult and/or Dangerous Terrain if you choose). If this brings it within X" of its owner, it can act normally for the remainder of its Activation.',
   'PSYKER':
     '(TrenchHammer) Capable of using psychic powers. The X value is added as +DICE when using psychic powers, and replaces Ranged or Melee Skill for attacks with PSYCHIC weapons.',
   'PSYKER 0': '(TrenchHammer) Can use psychic powers with +0 bonus dice. The Weirdboy starts at PSYKER 0 and increases to a maximum of PSYKER 3 via its Waaagh! Energy ability (+1 per friendly ORK within 6", maximum 3).',
@@ -261,7 +265,7 @@ export const KEYWORD_GLOSSARY: Record<string, string> = {
   'STEALTH':
     '(TrenchHammer) Long Range attacks against this model suffer an additional -1 DICE to Hit. Attacks that already ignore the Long Range penalty also ignore STEALTH.',
   'STRONG':
-    'This model is not affected by Battlekit with the HEAVY Keyword. In addition, it can wield one TWO-HANDED Melee Weapon as if it were 1-Handed for melee. (TrenchHammer) It can also wield a TWO-HANDED HELD weapon in one hand for melee (not ranged); CUMBERSOME prevents this exception.',
+    'This model is not affected by Battlekit with the HEAVY Keyword. In addition, it can wield one TWO-HANDED Melee Weapon as if it were 1-Handed for melee. (TrenchHammer) It can also wield a TWO-HANDED HELD weapon in one hand for melee (not ranged); CUMBERSOME prevents this exception. A TWO-HANDED melee weapon wielded in one hand this way is treated as MAIN HAND ONLY.',
   'STUN':
     '(TrenchHammer) This weapon causes a STUN MARKER in addition to the normal Injury Roll result, even if no BLOOD MARKER was gained. If the weapon also has STUN MARKERS, STUN provides an additional STUN MARKER on top.',
   'STUN MARKERS':
@@ -352,7 +356,7 @@ export function getKeywordDescription(keyword: string): string | undefined {
   const prefixes = [
     'ARMOUR PIERCING', 'AUTOMATIC', 'VICIOUS', 'BLAST', 'BLESSED',
     'CLEAVE', 'DANGEROUS', 'DANGEROUS TERRAIN', 'FUMBLE', 'GOETIC', 'ICON', 'IGNORE ARMOUR', 'PERILOUS',
-    'PUTRESCERE', 'PSYKER', 'REGENERATE', 'LIMIT', 'NEGATE', 'WHIP',
+    'PUTRESCERE', 'PSYKER', 'REGENERATE', 'LIMIT', 'NEGATE', 'WHIP', 'COMPANION',
   ];
   for (const prefix of prefixes) {
     if (normalised.startsWith(prefix)) {
