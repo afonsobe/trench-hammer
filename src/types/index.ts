@@ -743,6 +743,12 @@ export interface CampaignState {
   shopContacts: CampaignShopContact[];
   /** Free-text notes the player can keep. */
   notes: string;
+  /** Optional Smaller Start rule: Field Strength / Merc Limit follow the campaign game table. */
+  smallerStart?: boolean;
+  /** Missions played so far (Reinforcing: Glory Threshold = 2 x missions played). */
+  missionsPlayed?: number;
+  /** Battles participated in (Glory shop gate). */
+  battlesPlayed?: number;
 }
 
 export interface CampaignShopContact {

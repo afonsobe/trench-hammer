@@ -6,6 +6,7 @@ import {
   getAvailableExplorationTables, EXPLORATION_TABLES, EXPLORATION_SKILL_DEFS,
 } from '../data/campaignMissions.js';
 import { getFactionResources, buildInitialFactionResources } from '../data/factionResources.js';
+import { getSmallerStart, getReinforceGloryAllowance, calculateWarbandPower } from '../data/validation.js';
 import {
   getPatronById, filterAbilitiesForSubfaction,
   PATRON_WARBAND_EFFECTS, PATRON_WARBAND_EFFECT_CATEGORY_LABELS,
@@ -245,6 +246,53 @@ export function CampaignManager({
                     <span className="campaign-stat-value">{campaign.reserveGlory}</span>
                     <button onClick={() => update({ reserveGlory: campaign.reserveGlory + 1 })}>+</button>
                   </div>
+                </div>
+
+                <div className="campaign-stat">
+                  <label>{t('campaign.missionsPlayed')}</label>
+                  <div className="campaign-stat-controls">
+                    <button onClick={() => update({ missionsPlayed: Math.max(0, (campaign.missionsPlayed ?? 0) - 1) })}>−</button>
+                    <span className="campaign-stat-value">{campaign.missionsPlayed ?? 0}</span>
+                    <button onClick={() => update({ missionsPlayed: (campaign.missionsPlayed ?? 0) + 1 })}>+</button>
+                  </div>
+                  <div className="campaign-stat-sub">
+                    {t('campaign.reinforceAllowance', { glory: getReinforceGloryAllowance(campaign.missionsPlayed ?? 0, warband.totalGlory || 0), threshold: 2 * (campaign.missionsPlayed ?? 0) })}
+                  </div>
+                </div>
+
+                <div className="campaign-stat">
+                  <label>{t('campaign.battlesPlayed')}</label>
+                  <div className="campaign-stat-controls">
+                    <button onClick={() => update({ battlesPlayed: Math.max(0, (campaign.battlesPlayed ?? 0) - 1) })}>−</button>
+                    <span className="campaign-stat-value">{campaign.battlesPlayed ?? 0}</span>
+                    <button onClick={() => update({ battlesPlayed: (campaign.battlesPlayed ?? 0) + 1 })}>+</button>
+                  </div>
+                  <div className="campaign-stat-sub">{t('campaign.gloryShopHint', { max: campaign.battlesPlayed ?? 0 })}</div>
+                </div>
+
+                <div className="campaign-stat">
+                  <label>{t('campaign.smallerStart')}</label>
+                  <div className="campaign-stat-controls">
+                    <input
+                      type="checkbox"
+                      checked={!!campaign.smallerStart}
+                      onChange={e => update({ smallerStart: e.target.checked })}
+                    />
+                  </div>
+                  <div className="campaign-stat-sub">
+                    {t('campaign.smallerStartInfo', {
+                      threshold: getSmallerStart(campaign.gameNumber).threshold,
+                      glory: getSmallerStart(campaign.gameNumber).glory,
+                      field: getSmallerStart(campaign.gameNumber).fieldStrength,
+                      merc: getSmallerStart(campaign.gameNumber).mercLimit,
+                    })}
+                  </div>
+                </div>
+
+                <div className="campaign-stat">
+                  <label>{t('campaign.warbandPower')}</label>
+                  <span className="campaign-stat-value">{calculateWarbandPower(warband)}</span>
+                  <div className="campaign-stat-sub">{t('campaign.warbandPowerHint')}</div>
                 </div>
               </div>
 

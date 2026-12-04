@@ -24,9 +24,41 @@ export function calculateWarbandPoints(warband: Warband): number {
   return warband.units.reduce((total, unit) => total + (unit.totalCost || 0), 0);
 }
 
-/** Field Strength estimated from the point limit (Smaller Start table: 500 → 8 … 1600 → 19). */
-export function getFieldStrength(pointLimit: number): number {
+/** Smaller Start table, indexed by campaign game 1-12. */
+export const SMALLER_START_TABLE: ReadonlyArray<{ threshold: number; glory: number; fieldStrength: number; mercLimit: number }> =
+  [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600].map((threshold, i) => ({
+    threshold,
+    glory: i * 2,
+    fieldStrength: 8 + i,
+    mercLimit: 3 + Math.floor(i / 3),
+  }));
+
+export function getSmallerStart(game: number) {
+  return SMALLER_START_TABLE[Math.min(12, Math.max(1, Math.round(game))) - 1];
+}
+
+/** Field Strength: from the Smaller Start table when a game is given, otherwise estimated from the point limit. */
+export function getFieldStrength(pointLimit: number, smallerStartGame?: number): number {
+  if (smallerStartGame) return getSmallerStart(smallerStartGame).fieldStrength;
   return Math.min(19, Math.max(8, Math.round(pointLimit / 100) + 3));
+}
+
+/** Reinforcing: Glory Threshold is 2 x missions played; returns the allowance beyond Glory already held. */
+export function getReinforceGloryAllowance(missionsPlayed: number, gloryHeld: number): number {
+  return Math.max(0, 2 * Math.max(0, missionsPlayed) - gloryHeld);
+}
+
+/** Warband Power: 1 per 25 credits (rounded up) + 1 per Glory + 1 per 2 Elite Skills - 1 per 2 Traumas. */
+export function calculateWarbandPower(warband: Warband): number {
+  const skills = warband.units.reduce((n, u) => n + (u.campaignSkills?.length ?? 0), 0);
+  const traumas = warband.units.reduce((n, u) => n + (u.traumas?.length ?? 0), 0);
+  return Math.ceil(calculateWarbandPoints(warband) / 25) + calculateWarbandGlory(warband)
+    + Math.floor(skills / 2) - Math.floor(traumas / 2);
+}
+
+/** Underdog: 1 BLESSING MARKER per full 2 points of Warband Power the opponent has over this warband. */
+export function getUnderdogMarkers(ownPower: number, opponentPower: number): number {
+  return Math.max(0, Math.floor((opponentPower - ownPower) / 2));
 }
 
 /** Models counted for Field Strength: Conscripts and Skavenslaves count as half, rounded up overall. */
@@ -39,7 +71,8 @@ export function calculateFieldStrengthModels(warband: Warband): number {
 }
 
 /** Max Mercenaries: one third of Field Strength (estimated from the point limit), rounded. */
-export function getMercenaryLimit(pointLimit: number): number {
+export function getMercenaryLimit(pointLimit: number, smallerStartGame?: number): number {
+  if (smallerStartGame) return getSmallerStart(smallerStartGame).mercLimit;
   return Math.round(getFieldStrength(pointLimit) / 3);
 }
 
@@ -123,7 +156,8 @@ export function validateWarband(warband: Warband): ValidationResult {
   }
 
   // Mercenary Limit: one third of max Field Strength (Smaller Start table: 500 → 8 … 1600 → 19), rounded
-  const mercLimit = getMercenaryLimit(warband.pointLimit);
+  const ssGame = warband.campaign?.smallerStart ? warband.campaign.gameNumber : undefined;
+  const mercLimit = getMercenaryLimit(warband.pointLimit, ssGame);
   const mercCount = (warband.mercenaries ?? []).reduce((n, m) => n + (m.count || 1), 0);
   if (mercCount > mercLimit) {
     errors.push({
@@ -133,7 +167,20 @@ export function validateWarband(warband: Warband): ValidationResult {
     });
   }
 
-  const fieldStrengthMax = getFieldStrength(warband.pointLimit);
+  // Glory shop gate: Glory-priced battlekit costs at most the number of battles participated in
+  const battles = warband.campaign?.battlesPlayed;
+  if (battles != null) {
+    const gated = warband.units.flatMap(u => u.selectedWargear ?? [])
+      .filter(w => w.costCurrency === 'glory' && !w.isDefault && w.cost > battles);
+    if (gated.length > 0) {
+      warnings.push({
+        code: 'GLORY_SHOP_GATE',
+        message: i18n.t('validation.gloryShopGate', { items: [...new Set(gated.map(w => w.name))].join(', '), battles }),
+      });
+    }
+  }
+
+  const fieldStrengthMax = getFieldStrength(warband.pointLimit, ssGame);
   const fieldStrengthModels = calculateFieldStrengthModels(warband);
   if (fieldStrengthModels > fieldStrengthMax) {
     warnings.push({
