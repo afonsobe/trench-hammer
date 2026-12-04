@@ -24,10 +24,23 @@ export function calculateWarbandPoints(warband: Warband): number {
   return warband.units.reduce((total, unit) => total + (unit.totalCost || 0), 0);
 }
 
+/** Field Strength estimated from the point limit (Smaller Start table: 500 → 8 … 1600 → 19). */
+export function getFieldStrength(pointLimit: number): number {
+  return Math.min(19, Math.max(8, Math.round(pointLimit / 100) + 3));
+}
+
+/** Models counted for Field Strength: Conscripts and Skavenslaves count as half, rounded up overall. */
+export function calculateFieldStrengthModels(warband: Warband): number {
+  const total = warband.units.reduce(
+    (sum, unit) => sum + (unit.count || 1) * (/conscript|skavenslave/i.test(unit.unitId) ? 0.5 : 1),
+    0,
+  );
+  return Math.ceil(total);
+}
+
 /** Max Mercenaries: one third of Field Strength (estimated from the point limit), rounded. */
 export function getMercenaryLimit(pointLimit: number): number {
-  const fieldStrength = Math.min(19, Math.max(8, Math.round(pointLimit / 100) + 3));
-  return Math.round(fieldStrength / 3);
+  return Math.round(getFieldStrength(pointLimit) / 3);
 }
 
 /** Total glory spent across all units, wargear, and hired mercenaries. */
@@ -117,6 +130,15 @@ export function validateWarband(warband: Warband): ValidationResult {
       code: 'MERCENARY_LIMIT',
       message: i18n.t('validation.mercenaryLimit', { count: mercCount, limit: mercLimit }),
       severity: 'error',
+    });
+  }
+
+  const fieldStrengthMax = getFieldStrength(warband.pointLimit);
+  const fieldStrengthModels = calculateFieldStrengthModels(warband);
+  if (fieldStrengthModels > fieldStrengthMax) {
+    warnings.push({
+      code: 'FIELD_STRENGTH',
+      message: i18n.t('validation.fieldStrength', { count: fieldStrengthModels, limit: fieldStrengthMax }),
     });
   }
 
