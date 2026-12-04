@@ -54,6 +54,7 @@ const THROWN_IDS: string[] = [
   'blasting_charge', 'electro_grenades', 'frag_grenades', 'gunk_bombs',
   'incendiary_grenades', 'krak_grenades', 'melta_bombs',
   'smoke_grenades', 'throwing_knives', 'toxin_grenades',
+  'throwing_axes', 'photon_flash_grenades',
 ];
 
 /** Basic melee weapons available to most factions (bayonet added per-faction below) */
@@ -65,7 +66,7 @@ const SPECIAL_MELEE_IDS: string[] = [
   'butchers_cleaver', 'butchers_chain_cleaver', 'chain_blade', 'chain_glaive',
   'force_rod', 'force_staff', 'force_weapon', 'goad_lance', 'lightning_claw',
   'plasma_blade', 'poison_blade', 'power_weapon', 'shock_baton', 'shock_stave',
-  'twin_butchers_chain_cleavers', 'las_cutter'
+  'twin_butchers_chain_cleavers', 'las_cutter', 'toxin_whip'
 ];
 
 const HEAVY_MELEE_IDS: string[] = [
@@ -87,6 +88,8 @@ const EQUIPMENT_IDS: string[] = [
   'grapnel_launcher', 'grav_chute', 'holy_relic', 'iron_halo',
   'jump_pack', 'medicae_kit', 'photo_goggles', 'psychic_hood',
   'purity_seal', 'rosarius', 'scope', 'shovel', 'troop_flag', 'vox_unit',
+  'medi_skull', 'servo_skull', 'psychic_familiar', 'imperial_icon', 'blade_venom',
+  'bionic_arm', 'bionic_cogitator', 'bionic_eye', 'bionic_leg', 'bionic_organ', 'bionic_skull',
 ];
 
 // ---------------------------------------------------------------------------
@@ -96,7 +99,7 @@ const EQUIPMENT_IDS: string[] = [
 // Astartes / Primaris Specific
 const PRIMARIS_WEAPONS_IDS = [
   'automatic_bolt_rifle', 'bolt_rifle', 'bolt_sniper_rifle', 'bolt_carbine',
-  'heavy_bolt_pistol', 'assault_bolter', 'heavy_melta_rifle',
+  'heavy_bolt_pistol', 'assault_bolter', 'heavy_melta_rifle', 'heavy_bolt_rifle',
 ];
 const ASTARTES_HEAVY_IDS = ['reaper_chaincannon', 'cyclone_missile_launcher', 'combi_bolter'];
 const TWIN_LINKED_IDS = ['twin_bolt_pistols', 'twin_heavy_stubber', 'twin_lascannon'];
