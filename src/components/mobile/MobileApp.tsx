@@ -11,6 +11,7 @@ import {
   calculateTotalModels,
   validateWarband,
   getUnitMaxCountForWarband,
+  getMercenaryLimit,
 } from '../../data/validation.js';
 import { getAllowedWargearIds, getFactionWargearNotes } from '../../data/faction_wargear';
 import { validateLoadout, lookupWargear, lookupWeapon } from '../../data/wargearSlotValidation.js';
@@ -1844,6 +1845,7 @@ export function MobileApp({
           mercenaries={warband.mercenaries ?? []}
           currentGlory={totalGlory}
           gloryLimit={gloryLimit}
+          mercenaryLimit={getMercenaryLimit(warband.pointLimit)}
           onChange={handleMercenariesChange}
           onGloryLimitChange={handleGloryLimitFromPanel}
           onClose={() => setShowMercenaryPanel(false)}

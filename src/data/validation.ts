@@ -24,6 +24,12 @@ export function calculateWarbandPoints(warband: Warband): number {
   return warband.units.reduce((total, unit) => total + (unit.totalCost || 0), 0);
 }
 
+/** Max Mercenaries: one third of Field Strength (estimated from the point limit), rounded. */
+export function getMercenaryLimit(pointLimit: number): number {
+  const fieldStrength = Math.min(19, Math.max(8, Math.round(pointLimit / 100) + 3));
+  return Math.round(fieldStrength / 3);
+}
+
 /** Total glory spent across all units, wargear, and hired mercenaries. */
 export function calculateWarbandGlory(warband: Warband): number {
   const unitGlory = warband.units.reduce((total, unit) => total + (unit.totalGloryCost || 0), 0);
@@ -104,8 +110,7 @@ export function validateWarband(warband: Warband): ValidationResult {
   }
 
   // Mercenary Limit: one third of max Field Strength (Smaller Start table: 500 → 8 … 1600 → 19), rounded
-  const fieldStrength = Math.min(19, Math.max(8, Math.round(warband.pointLimit / 100) + 3));
-  const mercLimit = Math.round(fieldStrength / 3);
+  const mercLimit = getMercenaryLimit(warband.pointLimit);
   const mercCount = (warband.mercenaries ?? []).reduce((n, m) => n + (m.count || 1), 0);
   if (mercCount > mercLimit) {
     errors.push({

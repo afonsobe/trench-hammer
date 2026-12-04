@@ -4,7 +4,7 @@ import { LanguageSwitcher } from './LanguageSwitcher.js';
 import { formatDate } from '../i18n/format.js';
 import { Warband, UnitOption, UnitSubType, SelectedWargear, WargearOption, SelectedPsychicPower, SelectedGiftOfChaos, UnitUpgrade, WarbandMercenary, Mercenary, WarbandUnit, MercenaryStats, SharedWarbandProps } from '../types/index.js';
 import { getFactionById, allFactions } from '../data/factions_complete.js';
-import { calculateWarbandPoints, calculateWarbandGlory, calculateTotalModels, validateWarband, getUnitMaxCountForWarband } from '../data/validation.js';
+import { calculateWarbandPoints, calculateWarbandGlory, calculateTotalModels, validateWarband, getUnitMaxCountForWarband, getMercenaryLimit } from '../data/validation.js';
 import { getAllowedWargearIds, getFactionWargearNotes } from '../data/faction_wargear.js';
 import { validateLoadout } from '../data/wargearSlotValidation.js';
 import { lookupWargear, lookupWeapon } from '../data/wargearSlotValidation.js';
@@ -1849,6 +1849,7 @@ export function ArmyBuilder({
           mercenaries={warband.mercenaries ?? []}
           currentGlory={totalGlory}
           gloryLimit={gloryLimit}
+          mercenaryLimit={getMercenaryLimit(warband.pointLimit)}
           onChange={handleMercenariesChange}
           onGloryLimitChange={handleGloryLimitFromPanel}
           onClose={() => setShowMercenaryPanel(false)}

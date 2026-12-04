@@ -17,6 +17,8 @@ interface MercenaryPanelProps {
   currentGlory: number;
   /** Glory cap (0 = no cap). */
   gloryLimit: number;
+  /** Max number of Mercenaries that can be hired (0/undefined = no cap). */
+  mercenaryLimit?: number;
   /** Called when the list of hired mercenaries changes. */
   onChange: (mercenaries: WarbandMercenary[]) => void;
   /** Called when the user sets a new glory cap value. */
@@ -31,6 +33,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
   mercenaries,
   currentGlory,
   gloryLimit,
+  mercenaryLimit,
   onChange,
   onGloryLimitChange,
   onClose,
@@ -57,6 +60,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
   const handleAdd = (merc: Mercenary) => {
     const current = getCount(merc.id);
     if (current >= merc.maxCount) return;
+    if (mercenaryLimit && mercenaries.reduce((n, m) => n + m.count, 0) >= mercenaryLimit) return;
     const existing = mercenaries.find((m) => m.mercenaryId === merc.id);
     if (existing) {
       onChange(
@@ -193,7 +197,7 @@ const MercenaryPanel: React.FC<MercenaryPanelProps> = ({
                 <div className="merc-subcategory-title">{sub}</div>
                 {filteredGroups[sub].map((merc) => {
                   const count = getCount(merc.id);
-                  const atMax = count >= merc.maxCount;
+                  const atMax = count >= merc.maxCount || (!!mercenaryLimit && totalHired >= mercenaryLimit);
 
                   const hired = mercenaries.find((m) => m.mercenaryId === merc.id);
                   const chosenOption = hired?.selectedRecruitOptionId
