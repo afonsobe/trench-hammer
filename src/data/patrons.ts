@@ -202,6 +202,90 @@ const PIRATE_LORD: Patron = {
 // FACTION PATRONS
 // ══════════════════════════════════════════════════════════════════════════════
 
+const PIOUS_OVERLORD: Patron = {
+    id: 'pious_overlord',
+    name: 'Pious Overlord',
+    description: 'Pious Overlord',
+    abilities: [
+      { name: 'Blazing Faith', description: 'This model has NEGATE FEAR and NEGATE FIRE.' },
+      { name: 'Devotional Frenzy', description: 'This model can choose to gain a BLESSING MARKER at the start of its Activation. If it does, it must make a Success Roll at the end of its Activation, suffering 1 BLOOD MARKER on a failure.' },
+      { name: 'Lord of Rats', description: 'Bonepickers, Zealots, and Bomb Delivery Rats within 6" of this model have +1 DICE to Hit with all attacks.' },
+      { name: 'Restless Faith', description: 'When this rolls on the Elite Trauma table, you can roll twice and choose either result.' },
+      { name: 'Scavenger\'s Eye', description: 'This model gains the Extra Dice and Careful Exploration skills.' },
+      { name: 'Unshakeable Conviction', description: 'This model treats Down results as Minor Hits (does not affect Down results that replace Out of Action via TOUGH Keyword).', condition: 'LIMIT: 1' },
+    ],
+  };
+
+const OBFUSCATED_OVERLORD: Patron = {
+    id: 'obfuscated_overlord',
+    name: 'Obfuscated Overlord',
+    description: 'Obfuscated Overlord',
+    abilities: [
+      { name: 'Doppelganger', description: 'This model does not count towards the maximum number of Elite models you can have in your Warband, nor towards your maximum Field Strength for a mission.' },
+      { name: 'Faceless', description: 'Enemies cannot target this model with ranged attacks if another of your models is closer to that enemy, and visible to it.' },
+      { name: 'Fake Out', description: 'This model gains the Delete and Duplicate Exploration Skills.' },
+      { name: 'Psi-Touched', description: 'This model has +1 DICE when Denying the Witch, and enemies have -1 DICE to Deny the Witch against it.', condition: 'Psyker Only' },
+      { name: 'Rumour-Monger', description: 'At the end of each battle, if this model is in your Warband, you earn 1 additional Glory. (It need not be fielded or remain on the battlefield.)' },
+      { name: 'Take Down', description: 'Enemy models within 1" of this model cannot stand up from Down.' },
+    ],
+  };
+
+const FINESSEFUL_OVERLORD: Patron = {
+    id: 'finesseful_overlord',
+    name: 'Finesseful Overlord',
+    description: 'Finesseful Overlord',
+    abilities: [
+      { name: 'Acrobatic', description: 'This model ignores Difficult Terrain, has +1 DICE to Climb and Jump Success Rolls, and can ignore enemies while moving. It still must Charge to end its movement within 1" of an enemy, and must still Retreat to move away from enemies.' },
+      { name: 'Combat Focus', description: 'If this model has taken at least one enemy model Out of Action during this battle, this model has +1 DICE to Hit and +1 INJURY DICE with all attacks.' },
+      { name: 'Combat Virtuoso', description: 'This model\'s melee weapons have WHIP 6".' },
+      { name: 'Hit and Run', description: 'Enemies do not get free attacks against this model when it Retreats.' },
+      { name: 'Lightning Reflexes', description: 'This model gains the SKIRMISHER Keyword if it does not already have it, and when it uses its SKIRMISHER Keyword, it can move up to an additional 2".' },
+      { name: 'Somersault', description: 'This model can take an additional Dash Action during each of its Activations. It can move only up to a maximum of 3" when it does so.' },
+    ],
+  };
+
+const MUSCLED_OVERLORD: Patron = {
+    id: 'muscled_overlord',
+    name: 'Muscled Overlord',
+    description: 'Muscled Overlord',
+    abilities: [
+      { name: 'Fists of Steel', description: 'This model has +1 INJURY DICE in melee.' },
+      { name: 'Immovable Stance', description: 'This model cannot be forced to move by any effect an enemy model causes, and it never falls as a result of being Downed.' },
+      { name: 'Iron Man', description: 'The opposing player cannot spend BLOOD MARKERS from this model to add +1 INJURY DICE for a Melee or Ranged Attack.' },
+      { name: 'NAAARGAH!', description: '(LIMIT: 1). This model can take one of the Fight, Shoot, or Dash Action an additional time during each of its Activations. If it does, it suffers 1 BLOOD MARKER at the end of that Action.' },
+      { name: 'Unleash the Beast', description: 'As an Action with a Success Roll, this model can attempt to shove an enemy within 1" of it. On a success, the enemy is pushed D3" directly away from this model. This movement counts as a Retreat, and can end within 1" of an enemy, but does not count as a Charge if it does.' },
+      { name: 'Walk it Off', description: 'The first time during any Activation (this model\'s or another\'s) that this model moves at least 3", remove 1 BLOOD MARKER from it.' },
+    ],
+  };
+
+const BRAVE_OVERLORD: Patron = {
+    id: 'brave_overlord',
+    name: 'Brave Overlord',
+    description: 'Brave Overlord',
+    abilities: [
+      { name: 'Big Brother', description: 'This model and each of its non-ELITE allies within 8" of it have NEGATE FEAR.' },
+      { name: 'Bring It On!', description: 'While this model is the closest legal target, enemies cannot make ranged attacks or Charge any other model.' },
+      { name: 'Guilder Contacts', description: 'While this model is in your Warband, you can purchase Alliances from the Necromunda Gang Campaign Shop, and they cost 2 fewer Glory. In addition, it costs you 1 fewer Glory to replace any of its Delegation mercenaries.', condition: 'LIMIT: 1' },
+      { name: 'King Hit', description: 'This model has the following weapon: Melee, +1 INJURY DICE, STUN, can be used in addition to any other weapon when taking the Fight Action.' },
+      { name: 'Shotgun Savant', description: 'This model\'s attacks with SHOTGUN have an additional +1 DICE and IGNORE LONG RANGE.' },
+      { name: 'Steady Hands', description: 'This model has ASSAULT with all ranged weapons it wields, and it ignores the RELOAD Keyword.' },
+    ],
+  };
+
+const TECH_OVERLORD: Patron = {
+    id: 'tech_overlord',
+    name: 'Tech Overlord',
+    description: 'Tech Overlord',
+    abilities: [
+      { name: 'Cold and Calculating', description: 'This model has NEGATE FEAR, and your Warband has +1 DICE to Morale checks while it is on the battlefield.', condition: 'LIMIT: 1' },
+      { name: 'Gadgeteer', description: 'At the start of the battle, choose one to apply to one of this model\'s weapons: ASSAULT, CRITICAL, FIRE, GAS, SHRAPNEL, STUN. You cannot choose a weapon that already has AUTOMATIC, FIRE, GAS, or SHRAPNEL.' },
+      { name: 'Mental Mastery', description: 'PSYCHIC powers and attacks that target this model have -2 DICE.' },
+      { name: 'Photonic Engineer', description: 'Laspistols, Las Rifles, Las Carbines, Longlas, and Lascannons this model wields have +1 INJURY DICE.' },
+      { name: 'Rad-Phaged', description: 'This model has NEGATE GAS, and injuries with GAS have -1 INJURY DICE against it.' },
+      { name: 'Weaponsmith', description: 'The cost of any ranged weapon worth 20 credits or more is reduced by 5 credits if the model with this skill is part of the Warband.', condition: 'LIMIT: 1' },
+    ],
+  };
+
 export const FACTION_PATRONS: Record<string, Patron[]> = {
 
   // ── ADEPTUS ASTARTES ──────────────────────────────────────────────────────
@@ -276,12 +360,15 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
   grey_knights: [
     {
       id: 'chapter_master',
-      name: 'Chapter Master',
-      description: 'The supreme commander of the Grey Knights, a paragon of purity and psychic might.',
+      name: 'Supreme Grand Master',
+      description: 'Or a similar high ranking member of the Grey Knight.',
       abilities: [
-        { name: 'First To The Fray', description: 'At the start of each battle, after deployment, this model can move up to 6".', condition: 'Grey Knights Only' },
-        { name: 'Psychic Epitome', description: 'This model has +1 DICE to Hit with all attacks that have the PSYCHIC Keyword.', condition: 'Grey Knights Only' },
-        { name: 'Unyielding Anvil', description: 'This model cannot be forced to move.', condition: 'Grey Knights Only' },
+        { name: 'Champion Of Humanity', description: 'This model has +1 DICE to Hit and +1 INJURY DICE with melee attacks against Elite enemies, but must attack an Elite target when making a melee attack if possible.' },
+        { name: 'The Imperium\'s Sword', description: 'Select any skill you want from the Melee & Strength Skills.' },
+        { name: 'Storm Of Fire', description: 'Select any skill you want from the Ranged Skills.' },
+        { name: 'First To The Fray', description: 'At the start of each battle, after deployment, this model can move up to 6".' },
+        { name: 'Psychic Epitome', description: 'This model has +1 DICE to Hit with all attacks that have the PSYCHIC Keyword.' },
+        { name: 'Unyielding Anvil', description: 'This model cannot be forced to move.' },
       ],
     },
     THE_INDOMITUS_CRUSADE,
@@ -363,6 +450,19 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
   // ── ASTRA MILITARUM ──────────────────────────────────────────────────────
   astra_militarum: [
     {
+      id: 'lord_admiral',
+      name: 'Lord Admiral',
+      description: 'Or a similar Imperial Naval officer.',
+      abilities: [
+        { name: 'Blitz', description: 'This model has +1 DICE to Hit and +1 INJURY DICE with ranged attacks made against targets within 6".' },
+        { name: 'Deck Hand', description: 'This model ignores Difficult and Dangerous Terrain.' },
+        { name: 'Grand Strategist', description: 'Select any skill you want from the Explorer Skills.' },
+        { name: 'Honoured Duellist', description: 'This model has +1 DICE to Hit and +1 INJURY DICE with melee attacks against Elite enemies, but must attack an Elite target when making a melee attack if possible.' },
+        { name: 'Lead By Example', description: 'When this model successfully issues an Order, it benefits from that Order as well until the end of the current Turn.' },
+        { name: 'Precision Targeting', description: 'This model can ignore all -DICE to Hit with ranged attacks it makes.' },
+      ],
+    },
+    {
       id: 'lord_general_militant',
       name: 'Lord General Militant',
       description: 'A decorated senior commander of the Astra Militarum whose voice carries the weight of entire campaigns.',
@@ -421,6 +521,19 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
 
   // ── NECROMUNDA GANG (also Adeptus Arbites) ───────────────────────────────
   necromunda_gang: [
+    {
+      id: 'wasteland_warlord',
+      name: 'Wasteland Warlord',
+      description: 'Wasteland Warlord',
+      abilities: [
+        { name: 'Beast Handler', description: 'While this model has the MOUNTED Keyword granted to it be a piece of equipment, it can make an additional attack when it takes the Fight Action with the following weapon: Melee, IGNORE ARMOUR, can target only a Down enemy' },
+        { name: 'Born to the Wastes', description: 'While this model is in cover from such an attack, enemies cannot make attacks against this model at Long Range.' },
+        { name: 'Bring It Down', description: 'When this model hits an enemy with an attack, allies must spend only 3 BLOOD MARKERS to cause a Bloodbath against that enemy, even if it is not Down, until the end of the Turn.' },
+        { name: 'Ever Vigilant', description: 'Whenever an enemy Retreats from this model, that enemy suffers 1 BLOOD MARKER, before any free attacks.' },
+        { name: 'Eyes of the Wasteland', description: 'This model\'s ranged attacks cannot have -DICE applied to them except by Long Range, and the range of these attacks cannot be reduced.' },
+        { name: 'Stormwalker', description: 'This model ignores Difficult and Dangerous Terrain.' },
+      ],
+    },
     {
       id: 'gang_overlord',
       name: 'Gang Overlord',
@@ -535,6 +648,19 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
   // ── AELDARI ──────────────────────────────────────────────────────────────
   aeldari: [
     {
+      id: 'ynnead',
+      name: 'Ynnead, the Whispering God',
+      description: 'Ynnead, the Whispering God',
+      abilities: [
+        { name: 'Favoured Of Ynnead', description: 'When this model takes an enemy Out of Action or Downs an enemy, it can immediately move up to half its movement speed. This movement can cause it to enter close combat, and it does not trigger free attacks as with Retreat.' },
+        { name: 'Fear Of The Grave', description: 'This model gains FEAR.' },
+        { name: 'Lord of Rebirth', description: 'This model gains REGENERATE 1.' },
+        { name: 'Master Of Death', description: 'When this model scores a Critical Hit, the injury has +1 INJURY DICE, in addition to the normal bonus for a Critical Hit and the CRITICAL Keyword, as well as ARMOUR PIERCING 1, stacking with other sources of ARMOUR PIERCING.' },
+        { name: 'Walker Of Many Paths', description: 'This model has +1 DICE to Hit with all attacks.' },
+        { name: 'Warden Of Souls', description: 'When this model benefits from Strength From Death, it gains 2 BLESSING MARKERS instead of 1.' },
+      ],
+    },
+    {
       id: 'autarch_council',
       name: 'Autarch Council',
       description: "A council of Autarchs whose mastery of the Paths grants unparalleled strategic and martial insight.",
@@ -607,6 +733,32 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
 
   // ── DRUKHARI ─────────────────────────────────────────────────────────────
   drukhari: [
+    {
+      id: 'dark_science',
+      name: 'Dark Science',
+      description: 'Dark Science',
+      abilities: [
+        { name: 'Crucible Of Malediction', description: 'Whenever a model uses a psychic power within 12" of this model, it must roll on the Injury table after resolving that power.', condition: 'LIMIT: 1' },
+        { name: 'Diabolical Soothsayer', description: 'Once during each battle, you can reroll one Success Roll this model takes, or an injury roll made against it.' },
+        { name: 'Master Artisan', description: 'The cost of any suit of armour or equipment worth 15 credits or more is reduced by 5 credits if the model with this skill is part of the Warband.', condition: 'LIMIT: 1' },
+        { name: 'Master Nemesine', description: 'This model has VICIOUS 10 with all melee attacks it makes with non-PISTOL weapons.' },
+        { name: 'Master Regenesist', description: 'This model gains REGENERATE 1.' },
+        { name: 'Scarlet Epicurean', description: 'This model treats any Down result from the Injury Roll Table as a Minor Hit instead. This does not apply to Down results that already replaced another result, such as with TOUGH.' },
+      ],
+    },
+    {
+      id: 'the_arena',
+      name: 'The Arena',
+      description: 'The Arena',
+      abilities: [
+        { name: 'Blood Dancer', description: 'Once during each Turn, when an enemy ends its movement within 7" of this model, this model may immediately Charge that enemy.' },
+        { name: 'Hyper-Swift Reflexes', description: 'All attacks made against this model have -1 DICE to Hit.' },
+        { name: 'Precision Blows', description: 'This model has VICIOUS 10 with all melee attacks it makes with non-PISTOL weapons.' },
+        { name: 'Quicksilver Fighter', description: 'Enemy models never get free attacks against this model when it Retreats, and this model can move out of Melee Combat using its Standard Move, Charge, or Dash.' },
+        { name: 'Stimm Addict', description: 'This model begins each battle with D3 BLESSING MARKERS.' },
+        { name: 'Treacherous Deceiver', description: 'Whenever an enemy hits this model with a melee attack, that enemy suffers 1 BLOOD MARKER.' },
+      ],
+    },
     {
       id: 'commorragh',
       name: 'Commorragh',
@@ -684,6 +836,19 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
 
   // ── ORKS ─────────────────────────────────────────────────────────────────
   orks: [
+    {
+      id: 'da_red_gobbo',
+      name: 'Da Red Gobbo',
+      description: 'Da Red Gobbo',
+      abilities: [
+        { name: 'For Da Revolushun', description: 'This model ignores its Cowardice Ability, and gains NEGATE FEAR.', condition: 'Cowardice Only' },
+        { name: 'Junk Diver', description: 'This model gains the Extra Dice and Careful Exploration Skills.' },
+        { name: 'Lucky Git', description: 'All attacks have -1 DICE to Hit this model.' },
+        { name: 'Scatter!', description: 'This model gains the SKIRMISHER Keyword if it does not already have it, and when it uses its SKIRMISHER Keyword, it can move up to an additional 2".' },
+        { name: 'Speshul Training', description: 'Select any skill you want from the Ranged Skills.' },
+        { name: 'Under Your Feet', description: 'This model has +1 DICE to Hit LARGE enemies with all attacks, and it can ignore LARGE enemy models when moving, and can Dash, Move, or Charge out of melee with such an enemy. It still must Charge to end its movement within 1" of a LARGE enemy.' },
+      ],
+    },
     {
       id: 'gork',
       name: 'Gork',
@@ -902,8 +1067,16 @@ export const FACTION_PATRONS: Record<string, Patron[]> = {
 // ── Subfaction patron overrides ─────────────────────────────────────────────
 // Used when a subfaction requires a completely different patron pool than its base faction.
 // E.g. Traitor Guard uses astra_militarum faction but needs Chaos patrons.
+const HOUSE_COMMON_PATRONS = (): Patron[] => (FACTION_PATRONS.necromunda_gang ?? []).filter(p => p.id !== 'gang_overlord');
+
 const SUBFACTION_PATRON_OVERRIDES: Record<string, Patron[]> = {
   traitor_guard: [CHAOS_WARLORD, CHAOS_UNDIVIDED],
+  house_cawdor: [PIOUS_OVERLORD, ...HOUSE_COMMON_PATRONS()],
+  house_delaque: [OBFUSCATED_OVERLORD, ...HOUSE_COMMON_PATRONS()],
+  house_escher: [FINESSEFUL_OVERLORD, ...HOUSE_COMMON_PATRONS()],
+  house_goliath: [MUSCLED_OVERLORD, ...HOUSE_COMMON_PATRONS()],
+  house_orlock: [BRAVE_OVERLORD, ...HOUSE_COMMON_PATRONS()],
+  house_van_saar: [TECH_OVERLORD, ...HOUSE_COMMON_PATRONS()],
 };
 
 // ── Helper functions used by UI components ─────────────────────────────────
