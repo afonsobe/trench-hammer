@@ -39,7 +39,7 @@ const MISSIONS_LATE: MissionEntry[] = [
 ];
 
 const MISSIONS_FINALE: MissionEntry[] = [
-  { roll: 1, name: 'The Great War', description: 'Trench Crusade scenario XII (summary; see the official rulebook for full rules). Total war on any battlefield archetype: no Morale Checks and no fleeing ("To the Death!"). 5 Turns. Score VP for each enemy model taken Out of Action equal to its Cost divided by 10 (credits) or 3 (Glory), rounded up, including its gear. Alternate deployment in chosen zones.', isOriginal: true },
+  { roll: 1, name: 'The Great War', description: 'Trench Crusade scenario XII (summary; see the official rulebook for full rules). Total war on any battlefield archetype: no Morale Checks and no fleeing ("To the Death!"). 5 Turns. Score VP for each enemy model taken Out of Action equal to its Cost divided by 10 (credits) or 3 (Glory), rounded up, including its gear. Alternate deployment in chosen zones. No Glorious Deeds in this scenario; victory or death.', isOriginal: true },
   { roll: 2, name: 'The Inferno', description: 'New Trench Hammer scenario.' },
   { roll: 3, name: 'Player\'s Choice', description: 'The player with the fewest Campaign VP chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses.' },
 ];
