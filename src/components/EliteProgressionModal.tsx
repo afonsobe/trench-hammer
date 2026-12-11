@@ -212,18 +212,24 @@ interface AddSkillPanelProps {
   subfactionName?: string;
   unitKeywords: string[];
   alreadyPickedPatronSkillNames: string[];
+  skillCount: number;
 }
 
 function AddSkillPanel({
-  onAdd, patronId, factionId, subfactionName, unitKeywords, alreadyPickedPatronSkillNames,
+  onAdd, patronId, factionId, subfactionName, unitKeywords, alreadyPickedPatronSkillNames, skillCount,
 }: AddSkillPanelProps) {
   const { t } = useTranslation();
   const [table, setTable] = useState<CampaignSkillTable>('melee');
   const [roll, setRoll] = useState<number>(7);
 
-  const tableKeys = Object.keys(SKILL_TABLE_LABELS) as CampaignSkillTable[];
+  const isPsyker = unitKeywords.some(k => /^PSYKER(\s+\d+)?$/i.test(k));
+  const tableKeys = (Object.keys(SKILL_TABLE_LABELS) as CampaignSkillTable[]).filter(k => k !== 'psychic' || isPsyker);
   const currentEntry = SKILL_TABLES[table].find(e => e.roll === roll);
   const isPatronSkill = currentEntry?.name === 'Patron Skill';
+  const limitReached = unitKeywords.includes('LIMITED POTENTIAL') && skillCount >= 3;
+  const mustReroll = currentEntry?.name === 'Psychic Awakening'
+    && (unitKeywords.includes('ANATHEMA') || unitKeywords.includes('NECRON'));
+  const blocked = limitReached ? 'LIMITED POTENTIAL: max 3 skills' : mustReroll ? 'Must reroll (ANATHEMA / NECRON)' : '';
 
   return (
     <div className="ep-add-panel">
@@ -252,8 +258,9 @@ function AddSkillPanel({
           ))}
         </select>
       </div>
+      {blocked && <p className="ep-add-hint">{blocked}</p>}
       {isPatronSkill ? (
-        <PatronSkillPicker
+        limitReached ? null : <PatronSkillPicker
           triggerTable={table}
           triggerRoll={roll}
           patronId={patronId}
@@ -266,6 +273,7 @@ function AddSkillPanel({
       ) : (
         <button
           className="ep-add-btn"
+          disabled={!!blocked}
           onClick={() => onAdd(makeCampaignSkill(table, roll))}
         >
           {t('elite.addSkill')}
@@ -452,6 +460,7 @@ export function EliteProgressionModal({ unit, factionId, patronId, subfactionNam
                 subfactionName={subfactionName}
                 unitKeywords={unit.keywords}
                 alreadyPickedPatronSkillNames={skills.filter(s => s.source === 'patron').map(s => s.name)}
+                skillCount={skills.length}
               />
               {skills.length === 0
                 ? <p className="ep-empty">{t('elite.noSkills')}</p>

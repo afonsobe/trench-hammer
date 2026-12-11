@@ -19,6 +19,7 @@ export function getPromotionKeywords(
 /** Toggle promotion state and return an updated unit with synced cost and keywords. */
 export function applyPromotionToggle(unit: WarbandUnit, factionId: string): WarbandUnit {
   const isNowPromoted = !unit.isPromoted;
+  if (isNowPromoted && unit.keywords.includes('NO PROMOTION')) return unit;
 
   let newKeywords = [...unit.keywords];
   let newBaseCost = unit.baseCostPerModel;

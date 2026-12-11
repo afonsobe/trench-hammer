@@ -81,12 +81,12 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
   {
     result: 4, name: 'Fallen Champion',
     universalChoices: [
-      { name: 'Loot', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 9 Glory, paying for it as normal.' },
+      { name: 'Loot', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that       costs up to 9 Glory, paying for it, but its cost is reduced by 4 Glory.' },
     ],
     factionChoices: [
-      { name: 'Memorialize', description: 'You earn 2 Glory.', condition: ['NOT:tyranids'], conditionLabel: '(non-Tyranid Only)' },
+            { name: 'Memorialize', description: 'You earn 4 Glory.', condition: ['NOT:tyranids'], conditionLabel: '(non-Tyranid Only)' },
       { name: 'Consecrate', description: 'Treat this exploration as if you finished an additional battle for the purposes of the Trial of Purity or Trial of Valor.', condition: ['adepta_sororitas'], conditionLabel: '(Adepta Sororitas Only)' },
-      { name: 'Retrieve', description: 'You earn 2 Glory, and add a Gene Seed to your reserves.', condition: ['adeptus_astartes'], conditionLabel: '(Adeptus Astartes Only)' },
+      { name: 'Retrieve', description: 'You earn 4 Glory, and add a Gene Seed to your reserves.', condition: ['adeptus_astartes'], conditionLabel: '(Adeptus Astartes Only)' },
       { name: 'Procession', description: 'You earn 10 Flock Points.', condition: ['adeptus_ministorum'], conditionLabel: '(Adeptus Ministorum Only)' },
       { name: 'Lord Over', description: 'You earn 1 Glory and your Warband leader gains 4 Conniving Points.', condition: ['the_vermintide'], conditionLabel: '(Vermintide Only)' },
     ],
@@ -95,11 +95,12 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
     result: 5, name: 'Trained Beast',
     universalChoices: [],
     factionChoices: [
-      { name: 'Adopt', description: 'Add one beast mercenary to your Warband, ignoring normal limits. Roll a D6: 1. Grapplehawk, 2. Gyrinx Cat, 3. Borewyrm Swarm, 4. Giant Wasteland Rat, 5. Millisaur, 6. Giant Grapplehawk.', condition: ['NOT:tyranids'], conditionLabel: '(non-Tyranid Only)' },
+      { name: 'Adopt', description: 'Add one beast mercenary to your Warband, ignoring normal limits. Roll a D6: 1. Grapplehawk (Hive Beast), 2. Gyrinx Cat (Hive Beast), 3. Borewyrm Infestation (Wasteland Beast), 4. Giant Wasteland Rat (Wasteland Beast), 5. Millisaur (Wasteland Beast), 6. Sump Beast (Hive Beast).', condition: ['NOT:tyranids'], conditionLabel: '(non-Tyranid Only)' },
       { name: 'Sell', description: 'You earn 1 Glory.', condition: ['NOT:tyranids'], conditionLabel: '(non-Tyranid Only)' },
       { name: 'Slaughter', description: 'One of your Elite models gains 2D6 Claimed Skulls.', condition: ['heretic_astartes:world_eaters'], conditionLabel: '(World Eaters Only)' },
+      { name: 'Recruit', description: 'Add either a Dragon Huntmate or a Dragonling Swarm, chosen at random, to your Warband, ignoring normal limits.', condition: ['aeldari:exodites'], conditionLabel: '(Exodites Only)' },
       { name: 'Stomp', description: 'You earn 4 Stompin\' Points.', condition: ['orks'], conditionLabel: '(Orks Only)' },
-      { name: 'Consume', description: 'You earn 2 Glory.', condition: ['tyranids'], conditionLabel: '(Tyranid Only)' },
+      { name: 'Consume', description: 'You earn 20 Biomass.', condition: ['tyranids'], conditionLabel: '(Tyranid Only)' },
     ],
   },
   {
@@ -121,7 +122,7 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
       { name: 'Study', description: 'Each of your Elite models earns 1 additional XP.' },
     ],
     factionChoices: [
-      { name: 'Salvage', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it as normal.', condition: ['xenos', 'outlaw', 'the_vermintide', 'pirate_crew'], conditionLabel: '(Xenos, Rogue Trader, Vermintide, or Pirate Crew Only)' },
+      { name: 'Salvage', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it, but its cost is reduced by 2 Glory.', condition: ['xenos', 'outlaw', 'the_vermintide', 'pirate_crew'], conditionLabel: '(Xenos, Rogue Trader, Vermintide, or Pirate Crew Only)' },
       { name: 'Preach Against', description: 'You earn 5 Flock Points. (Must be chosen if possible.)', condition: ['adeptus_ministorum'], conditionLabel: '(Adeptus Ministorum Only, must be chosen)' },
       { name: 'Abhor', description: 'Treat this exploration as if you finished an additional battle for the purposes of the Trial of Faith or Trial of Righteousness.', condition: ['adepta_sororitas'], conditionLabel: '(Adepta Sororitas Only, must be chosen)' },
       { name: 'Destroy', description: 'You earn 2 Glory.', condition: ['adeptus_astartes:deathwatch', 'the_inquisition:ordo_xenos'], conditionLabel: '(Deathwatch or Ordo Xenos Only, must be chosen)' },
@@ -132,21 +133,20 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
   {
     result: 9, name: 'Supplier',
     universalChoices: [
-      { name: 'Establish Contact', description: 'For the remainder of the campaign, you can purchase battlekit from your Campaign Shop that costs 3 Glory or less during the Trade step, paying for it normally.' },
+      { name: 'Establish Contact', description:       'The next Campaign Shop battlekit you purchase costs 1 less Glory, including for the purposes of what battlekit is available to you.' },
     ],
     factionChoices: [
       { name: 'Infect Supplies', description: 'You earn 1 Glory. Add 4 to the Ascendancy of Nurgle.', condition: ['chaos_daemons'], conditionLabel: '(Chaos Daemons Only)' },
       { name: 'Recruit', description: 'You earn 1 additional Infiltration Point.', condition: ['genestealer_cults'], conditionLabel: '(Genestealer Cults Only)' },
       { name: 'Convert', description: 'You earn 1 additional Influence Point.', condition: ['t_au_empire'], conditionLabel: '(T\'au Empire Only)' },
-      { name: 'Make a Deal', description: 'The next Campaign Shop battlekit you purchase costs 1 less Glory.', condition: ['pirate_crew'], conditionLabel: '(Pirate Crew Only)' },
     ],
   },
   {
     result: 10, name: 'Ammunition Cache',
     universalChoices: [
-      { name: 'Take', description: 'Choose one Ammunition Equipment from the Shared Equipment list. You gain D3 of that ammunition, no cost, ignoring normal limits (bring only 1 per mission). Requires compatible weapons.' },
-      { name: 'Convert', description: 'Choose one Ammunition from your Armoury or Equipment List. You gain D3 of that ammunition, no cost, ignoring normal limits (bring only 1 per mission). This equipment has CONSUMABLE.' },
-      { name: 'Sell', description: 'You earn an additional 100 credits.' },
+      { name: 'Take', description: 'Requires access to compatible weapons (Autogun, Automatic Shotgun, Shotgun, Autopistol, Stub Pistol, Heavy Stubber, Bolt Carbine, Boltgun, Bolt Rifle, Bolt Sniper Rifle, Assault Bolter, Bolt Pistol, and/or Heavy Bolt Pistol in your Armoury/Battlekit List). Choose one Ammunition Equipment from the Shared Battlekit List. You gain D3 of that ammunition, no cost, ignoring normal limits (bring only 1 per mission).' },
+      { name: 'Convert', description: 'Choose one Ammunition equipment from your Armoury or Battlekit List. You gain D3 of that ammunition, no cost, ignoring normal limits (bring only 1 per mission).       This equipment has CONSUMABLE even if it normally would not (i.e. Deathwatch special ammunition).' },
+            { name: 'Sell (or Consume)', description: 'You earn an additional 100 credits.' },
     ],
     factionChoices: [],
   },
@@ -188,6 +188,8 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
       { name: 'Orks', description: 'A Boy with a Kustom Shoota and a Choppa.', condition: ['orks'], conditionLabel: '(Orks Only)' },
       { name: 'T\'au Empire', description: 'A Fire Warrior with the Pathfinder upgrade and a Pulse Blaster.', condition: ['t_au_empire'], conditionLabel: '(T\'au Empire Only)' },
       { name: 'Tyranids', description: 'A Termagant with two Chitinous Claws, a Strangleweb, and Adrenal Glands.', condition: ['tyranids'], conditionLabel: '(Tyranids Only)' },
+      { name: 'Necromunda Gang', description: 'A Ganger (choose Fighter or Shooter at random) with a Shotgun and a Close Combat Weapon.', condition: ['necromunda_gang'], conditionLabel: '(Necromunda Gang Only)' },
+      { name: 'Pirate Crew', description: 'A Pirate with a random Background and a random Specialty, an Autopistol, and a Close Combat Weapon.', condition: ['pirate_crew'], conditionLabel: '(Pirate Crew Only)' },
     ],
   },
   {
@@ -207,7 +209,7 @@ const COMMON_LOCATIONS: ExplorationLocation[] = [
     result: 18, name: 'Slag Field',
     universalChoices: [
       { name: 'Disassemble', description: 'You earn an additional 75 credits.' },
-      { name: 'Salvage', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it as normal.' },
+      { name: 'Salvage (or Convert)', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it, but its cost is reduced by 1 Glory.' },
     ],
     factionChoices: [
       { name: 'Acquire', description: 'You earn 30 Raw Minerals.', condition: ['leagues_of_votann'], conditionLabel: '(Leagues of Votann Only)' },
@@ -236,13 +238,13 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
   {
     result: 6, name: 'High Ranking Captive',
     universalChoices: [
-      { name: 'Ransom', description: 'You earn 300 credits.' },
-      { name: 'Imprison', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 10 Glory, paying for it as normal.' },
+      { name: 'Ransom', description:       'You earn 400 credits.' },
+            { name: 'Imprison', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 10 Glory, paying for it, but its cost is reduced by 4 Glory.' },
       { name: 'Indenture', description: 'You gain the Set Dice Exploration Skill.' },
     ],
     factionChoices: [
-      { name: 'Execute', description: 'You earn 3 Glory.', condition: ['tyranids'], conditionLabel: '(Tyranids must choose this option)' },
-      { name: 'Crump', description: 'You earn 6 Stompin\' Points.', condition: ['orks'], conditionLabel: '(Orks Only)' },
+      { name: 'Execute', description: 'You earn 4 Glory.', condition: ['tyranids'], conditionLabel: '(Tyranids must choose this option)' },
+            { name: 'Crump', description: 'You earn 8 Stompin\' Points.', condition: ['orks'], conditionLabel: '(Orks Only)' },
     ],
   },
   {
@@ -251,7 +253,7 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
       { name: 'Repurpose', description: 'Take up to 3 pieces of battlekit from any Xenos Factions\' Armoury or Equipment list, worth up to 100 credits combined. No cost, but counts towards credit limits.' },
     ],
     factionChoices: [
-      { name: 'Take', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 8 Glory, paying for it as normal.', condition: ['xenos', 'outlaw', 'the_vermintide', 'pirate_crew'], conditionLabel: '(Xenos, Rogue Trader, Vermintide, or Pirate Crew Only)' },
+      { name: 'Take', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 8 Glory, paying for it, but its cost is reduced by 3 Glory.', condition: ['xenos', 'outlaw', 'the_vermintide', 'pirate_crew'], conditionLabel: '(Xenos, Rogue Trader, Vermintide, or Pirate Crew Only)' },
       { name: 'Meditate', description: 'Reduce your current Threat by D3.', condition: ['aeldari'], conditionLabel: '(Aeldari Only)' },
       { name: 'Acquire', description: 'You earn 60 Energy Sources.', condition: ['leagues_of_votann'], conditionLabel: '(Leagues of Votann Only)' },
     ],
@@ -259,18 +261,17 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
   {
     result: 9, name: 'Black Market',
     universalChoices: [
-      { name: 'Establish Contact', description: 'For the remainder of the campaign, you can purchase battlekit from your Campaign Shop that costs 7 Glory or less during the Trade step, paying for it normally.' },
+      { name: 'Establish Contact', description:       'The next Campaign Shop battlekit you purchase costs 2 less Glory, including for the purposes of what battlekit is available to you.' },
     ],
     factionChoices: [
       { name: 'Recruit', description: 'The next time you choose an Institution, you earn 2 Infiltration Points immediately.', condition: ['genestealer_cults'], conditionLabel: '(Genestealer Cults Only)' },
       { name: 'Convert', description: 'The next time you choose a Demographic, you earn 2 Infiltration Points immediately.', condition: ['t_au_empire'], conditionLabel: '(T\'au Empire Only)' },
-      { name: 'Make a Deal', description: 'The next Campaign Shop battlekit you purchase costs 2 less Glory.', condition: ['pirate_crew'], conditionLabel: '(Pirate Crew Only)' },
     ],
   },
   {
     result: 11, name: 'Crash Site',
     universalChoices: [
-      { name: 'Salvage', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 6 Glory, paying for it as normal.' },
+      { name: 'Salvage', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 6 Glory, but its cost is reduced by 2 Glory.' },
       { name: 'Report', description: 'You earn 2 Glory.' },
     ],
     factionChoices: [
@@ -298,8 +299,8 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
   {
     result: 17, name: 'Mining Operation',
     universalChoices: [
-      { name: 'Trade', description: 'You earn 150 additional credits.' },
-      { name: 'Construct', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it as normal.' },
+      { name: 'Trade (or Consume)', description: 'You earn 150 additional credits.' },
+      { name: 'Construct', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop that costs up to 5 Glory, paying for it, but its cost is reduced by 1 Glory.' },
     ],
     factionChoices: [
       { name: 'Acquire', description: 'You earn 60 Raw Minerals.', condition: ['leagues_of_votann'], conditionLabel: '(Leagues of Votann Only)' },
@@ -319,7 +320,7 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
   {
     result: 24, name: 'Mercenary Company',
     universalChoices: [
-      { name: 'Recruit', description: 'Now or during any quartermaster step, you can recruit one mercenary, reducing its cost by up to 2 Glory.' },
+      { name: 'Recruit', description: 'Now or during any quartermaster step, you can recruit one mercenary, reducing its cost by up to 2 Glory. If your Warband is not Aeldari, Drukhari, Harlequins, Necrons, Orks, Slann, or Tyranids, you can recruit a Hired Gun Hive Mercenary instead of a mercenary normally available to your Warband in this way.' },
     ],
     factionChoices: [
       { name: 'Duel', description: 'You earn 1 Glory. Add D3 to your Personal Reputation.', condition: ['heretic_astartes'], conditionLabel: '(Heretic Astartes Only)' },
@@ -334,7 +335,7 @@ const RARE_LOCATIONS: ExplorationLocation[] = [
     factionChoices: [
       { name: 'Summon', description: 'Now or during any future quartermaster step, you can recruit one DAEMON mercenary, reducing its cost by 2 Glory.', condition: ['chaos'], conditionLabel: '(Chaos Only)' },
       { name: 'Syphon', description: 'Choose one PSYKER model, then roll D6: 1. Elite Trauma chart. 2–5. +2 XP. 6. Learn a random Shared Psychic Power for free.', condition: ['HAS_PSYKER'], conditionLabel: '(requires PSYKER model)' },
-      { name: 'Travel', description: 'Roll D6: 1. Random Elite rolls Trauma chart. 2–5. Gain Careful and Extra Dice Exploration Skills. 6. Choose another unexplored location from Common or Uncommon tables.', condition: ['NOT:aeldari', 'NOT:drukhari', 'NOT:harlequins', 'NOT:t_au_empire', 'NOT:tyranids'], conditionLabel: '(not Aeldari, Drukhari, Harlequins, T\'au, or Tyranids)' },
+      { name: 'Travel', description: 'Roll a D6 (a Vermintide Warband can roll twice and choose one result): 1. One of your Elite models, chosen at random, must roll on the Elite Trauma chart. 2–5. Your Warband gains the Careful and Extra Dice Exploration Skills. 6. Choose any other location you have not yet explored from the Common or Uncommon Exploration tables and explore it; you still earn credits based on your original roll.', condition: ['NOT:aeldari', 'NOT:drukhari', 'NOT:harlequins', 'NOT:t_au_empire', 'NOT:tyranids'], conditionLabel: '(not Aeldari, Drukhari, Harlequins, T\'au, or Tyranids)' },
       { name: 'Gaze', description: 'Reduce your current Threat by 2D3.', condition: ['aeldari'], conditionLabel: '(Aeldari Only)' },
       { name: 'Discover', description: 'Give your Nemesis 3 True Name Points.', condition: ['heretic_astartes:grey_knights'], conditionLabel: '(Grey Knights Only)' },
     ],
@@ -345,7 +346,8 @@ const LEGENDARY_LOCATIONS: ExplorationLocation[] = [
   {
     result: 6, name: 'Relic of the Ages',
     universalChoices: [
-      { name: 'Claim', description: 'You earn 10 Glory.' },
+      { name: 'Claim', description: 'You receive any single piece of battlekit from your Campaign Shop that costs up to 10 Glory for free.' },
+      { name: 'Return', description: 'You earn 10 Glory.' },
     ],
     factionChoices: [
       { name: 'Steal', description: 'You earn 20 additional Raid Spoils.', condition: ['drukhari'], conditionLabel: '(Drukhari Only)' },
@@ -363,21 +365,20 @@ const LEGENDARY_LOCATIONS: ExplorationLocation[] = [
   {
     result: 10, name: 'Secret Dealer',
     universalChoices: [
-      { name: 'Establish Contact', description: 'For the remainder of the campaign, you can purchase any battlekit from your Campaign Shop, paying for it normally.' },
+      { name: 'Establish Contact', description:       'The next Campaign Shop battlekit you purchase costs 3 less Glory, including for the purposes of what battlekit is available to you.' },
     ],
     factionChoices: [
       { name: 'Assassinate', description: 'You earn 2 Glory and one Elite model earns 2 additional XP.', condition: ['officio_assassinorum'], conditionLabel: '(Officio Assassinorum Only)' },
-      { name: 'Plot-Plan', description: 'You earn 1 Glory and one Elite model (besides leader) earns 10 Conniving Points.', condition: ['the_vermintide'], conditionLabel: '(Vermintide Only)' },
+      { name: 'Plot-Plan', description: 'You earn 2 Glory and one Elite model of your choice in your Warband besides your Warband Leader earns 10 Conniving Points.', condition: ['the_vermintide'], conditionLabel: '(Vermintide Only)' },
       { name: 'Recruit', description: 'Choose an Institution you do not Control. You now Control that Institution.', condition: ['genestealer_cults'], conditionLabel: '(Genestealer Cults Only)' },
       { name: 'Convert', description: 'Choose a Demographic you have not Converted. Convert that Demographic.', condition: ['t_au_empire'], conditionLabel: '(T\'au Empire Only)' },
-      { name: 'Make a Deal', description: 'The next Campaign Shop battlekit you purchase costs 3 less Glory.', condition: ['pirate_crew'], conditionLabel: '(Pirate Crew Only)' },
     ],
   },
   {
     result: 13, name: 'Legendary Weapon',
     universalChoices: [
       { name: 'Return', description: 'You earn 4 Glory.' },
-      { name: 'Wield', description: 'Now or during any quartermaster step, you can purchase a single piece of battlekit from your Campaign Shop, reducing its price by 1 Glory.' },
+      { name: 'Wield', description: 'Now or during any quartermaster step, you can purchase a single weapon from your Campaign Shop, reducing its price by 4 Glory.' },
     ],
     factionChoices: [],
   },
