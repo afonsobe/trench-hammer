@@ -12,16 +12,16 @@ import type { MissionEntry, ExplorationLocation, CampaignBracket } from '../type
 // ============================================================================
 
 const MISSIONS_EARLY: MissionEntry[] = [
-  { roll: 1, name: 'Claim No Man\'s Land', description: 'Trench Crusade scenario I (summary; see the official rulebook for full rules). Fight over 5 ruined-terrain objectives on a No Man\'s Land table; alternate deployment. 4 Turns. Score 2 VP per controlled objective at the end of each Turn and 1 VP per Glorious Deed; an immediate win if the enemy is wiped out or flees.', isOriginal: true },
-  { roll: 2, name: 'The High Ground', description: 'Trench Crusade scenario XI (summary; see the official rulebook for full rules). Capture five tall terrain pieces (the centre one is the tallest). 5 Turns. Score 2 VP per controlled objective at the end of each Turn, 1 VP per Diving Charge kill, 1 VP per Glorious Deed, and 3 VP each for controlling your own and the enemy\'s Top Priority Objective.', isOriginal: true },
-  { roll: 3, name: 'Supply Raid', description: 'Trench Crusade scenario VII (summary; see the official rulebook for full rules). Attacker (larger Warband) raids 6 Supply Caches held by the defender. Limited initial deployment (defender 6 models, attacker 6+D3) with D3 reinforcements per Turn. 4 Turns. Attacker scores 1 VP per destroyed cache, defender 2 VP per surviving cache; both score 1 VP per enemy model taken Out of Action and per Glorious Deed.', isOriginal: true },
+  { roll: 1, name: 'Claim No Man\'s Land', description: 'Trench Crusade scenario I (summary; see the official rulebook for full rules). Fight over 5 ruined-terrain objectives on a No Man\'s Land table; alternate deployment. 4 Turns. Score 2 VP per controlled objective at the end of each Turn and 1 VP per Glorious Deed; an immediate win if the enemy is wiped out or flees. Deployment: winner picks a zone, then models are placed alternately; Infiltrators deploy normally. Deeds include Bloodletting, Cast Them Down, Hold Your Ground, Lord of War, Resist and Bite, Sniper and Suicidal Bravery.', isOriginal: true },
+  { roll: 2, name: 'The High Ground', description: 'Trench Crusade scenario XI (summary; see the official rulebook for full rules). Capture five tall terrain pieces (the centre one is the tallest). 5 Turns. Score 2 VP per controlled objective at the end of each Turn, 1 VP per Diving Charge kill, 1 VP per Glorious Deed, and 3 VP each for controlling your own and the enemy\'s Top Priority Objective. Alternate deployment in chosen zones. Deeds include Back to the Mud and Death From Above.', isOriginal: true },
+  { roll: 3, name: 'Supply Raid', description: 'Trench Crusade scenario VII (summary; see the official rulebook for full rules). Attacker (larger Warband) raids 6 Supply Caches held by the defender. Limited initial deployment (defender 6 models, attacker 6+D3) with D3 reinforcements per Turn. 4 Turns. Attacker scores 1 VP per destroyed cache, defender 2 VP per surviving cache; both score 1 VP per enemy model taken Out of Action and per Glorious Deed. Reinforcements enter from the table edge more than 8" from enemies. Deeds include Daring Raid (attacker) and Hold Your Ground.', isOriginal: true },
   { roll: 4, name: 'Meatgrinder', description: 'New Trench Hammer scenario.' },
   { roll: 5, name: 'Toxic Crossing', description: 'New Trench Hammer scenario.' },
   { roll: 6, name: 'Player\'s Choice', description: 'The player with the fewest Campaign VP chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses.' },
 ];
 
 const MISSIONS_MID: MissionEntry[] = [
-  { roll: 1, name: 'Hunt for Heroes', description: 'Trench Crusade scenario II (summary; see the official rulebook for full rules). Both sides field as many Elites as possible and secretly pick enemy Marks and one friendly Asset. Objectives hold Reliquaries; Defence Works (gun battery, machine gun) and random Unforeseen Events add hazards. 5 Turns. Reliquaries score VP each Turn (double on Turn 4), plus Marks, Asset and Glorious Deeds at the end.', isOriginal: true },
+  { roll: 1, name: 'Hunt for Heroes', description: 'Trench Crusade scenario II (summary; see the official rulebook for full rules). Both sides field as many Elites as possible and secretly pick enemy Marks and one friendly Asset. Objectives hold Reliquaries; Defence Works (gun battery, machine gun) and random Unforeseen Events add hazards. 5 Turns. Reliquaries score VP each Turn (double on Turn 4), plus Marks, Asset and Glorious Deeds at the end. Alternate deployment; Infiltrators stay 8" from objectives. Deeds include Blood Sacrifice, Cast Them Down and Protect the Relic.', isOriginal: true },
   { roll: 2, name: 'Escort Supplies', description: 'New Trench Hammer scenario.' },
   { roll: 3, name: 'Industrial Zone', description: 'New Trench Hammer scenario.' },
   { roll: 4, name: 'High Speed', description: 'New Trench Hammer scenario. (Or Claim No Man\'s Land if appropriate terrain is not available.)' },
@@ -30,7 +30,7 @@ const MISSIONS_MID: MissionEntry[] = [
 ];
 
 const MISSIONS_LATE: MissionEntry[] = [
-  { roll: 1, name: 'From Below', description: 'Trench Crusade scenario VIII (summary; see the official rulebook for full rules). Call Hell Ticks "Xenos Beasts" instead. Each side deploys half its Force around 3 Ichor Pits and 4 Artillery Shell markers; extract Ichor Vials without waking the Beast. The game ends when the Beast awakens or by a Turn-4 roll. Score 1 VP per Ichor Vial and per Glorious Deed.', isOriginal: true },
+  { roll: 1, name: 'From Below', description: 'Trench Crusade scenario VIII (summary; see the official rulebook for full rules). Call Hell Ticks "Xenos Beasts" instead. Each side deploys half its Force around 3 Ichor Pits and 4 Artillery Shell markers; extract Ichor Vials without waking the Beast. The game ends when the Beast awakens or by a Turn-4 roll. Score 1 VP per Ichor Vial and per Glorious Deed. Deeds include Bloodlust, For Science, Ichor Frenzy and Risk Taker.', isOriginal: true },
   { roll: 2, name: 'Industrial Zone', description: 'New Trench Hammer scenario.' },
   { roll: 3, name: 'Spec Ops', description: 'New Trench Hammer scenario.' },
   { roll: 4, name: 'Fragile Bounty', description: 'New Trench Hammer scenario.' },
@@ -39,7 +39,7 @@ const MISSIONS_LATE: MissionEntry[] = [
 ];
 
 const MISSIONS_FINALE: MissionEntry[] = [
-  { roll: 1, name: 'The Great War', description: 'Trench Crusade scenario XII (summary; see the official rulebook for full rules). Total war on any battlefield archetype: no Morale Checks and no fleeing ("To the Death!"). 5 Turns. Score VP for each enemy model taken Out of Action equal to its Cost divided by 10 (credits) or 3 (Glory), rounded up, including its gear.', isOriginal: true },
+  { roll: 1, name: 'The Great War', description: 'Trench Crusade scenario XII (summary; see the official rulebook for full rules). Total war on any battlefield archetype: no Morale Checks and no fleeing ("To the Death!"). 5 Turns. Score VP for each enemy model taken Out of Action equal to its Cost divided by 10 (credits) or 3 (Glory), rounded up, including its gear. Alternate deployment in chosen zones.', isOriginal: true },
   { roll: 2, name: 'The Inferno', description: 'New Trench Hammer scenario.' },
   { roll: 3, name: 'Player\'s Choice', description: 'The player with the fewest Campaign VP chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses.' },
 ];
