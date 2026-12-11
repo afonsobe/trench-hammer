@@ -1,4 +1,4 @@
-/**
+﻿/**
  * campaignProgression.ts
  *
  * Static definitions for Elite campaign progression:
@@ -131,40 +131,37 @@ export function makeCampaignSkill(table: CampaignSkillTable, roll: number): Camp
 // ============================================================================
 
 export const ELITE_TRAUMAS: EliteTrauma[] = [
-  // ── From the Battle Scar table ────────────────────────────────────────────
-  { id: 'tr_impressive_scar',   name: 'Impressive Scar',      canRecover: false,
-    description: 'A cosmetic disfigurement. +1 DICE on Intimidation and similar social rolls. No mechanical penalty.' },
-  { id: 'tr_head_wound',        name: 'Head Wound',           canRecover: false,
-    description: '-1 DICE on all Psychic Success Rolls. If not a PSYKER, begins each battle with 1 BLOOD MARKER instead.' },
-  { id: 'tr_arm_wound',         name: 'Arm Wound',            canRecover: false,
-    description: 'Choose one ranged or melee weapon this model carries — that weapon permanently has -1 DICE to hit.' },
-  { id: 'tr_leg_wound',         name: 'Leg Wound',            canRecover: false,
-    description: 'This model’s movement is reduced by 1".' },
-  { id: 'tr_chest_wound',       name: 'Chest Wound',          canRecover: false,
-    description: 'This model begins each battle with 1 BLOOD MARKER.' },
-  { id: 'tr_eye_wound',         name: 'Eye Wound',            canRecover: false,
-    description: '-1 DICE on all ranged attack Hit rolls against targets beyond 12".' },
-  { id: 'tr_old_break',         name: 'Old Break',            canRecover: false,
-    description: '-1 DICE on all Dash Success Rolls.' },
-  { id: 'tr_nerve_damage',      name: 'Nerve Damage',         canRecover: false,
-    description: 'Once per battle, when making a Success Roll, must first remove 1 BLOOD MARKER if it has any, or cannot make that roll.' },
-  { id: 'tr_recurring_illness', name: 'Recurring Illness',    canRecover: true,
-    description: 'At the start of each battle, roll a D6. On a 1, begins the battle with D3 BLOOD MARKERS.' },
-  { id: 'tr_hardened_veteran',  name: 'Hardened Veteran',     canRecover: false,
-    description: 'This model has seen it all. Gains +1 Toughness characteristic (permanently -1 to opponent Injury rolls against this model).' },
-  // ── From the Trauma sub-table ─────────────────────────────────────────────
-  { id: 'tr_shell_shock',       name: 'Shell Shock',          canRecover: true,
-    description: '-1 DICE on the first Success Roll made during this model’s first Activation each battle.' },
-  { id: 'tr_paranoia',          name: 'Paranoia',             canRecover: true,
-    description: 'Must re-roll successful Retreat rolls once.' },
-  { id: 'tr_flashbacks',        name: 'Flashbacks',           canRecover: true,
-    description: 'At the start of the first Activation each battle, roll a D6. On a 1, suffers 1 STUN MARKER.' },
-  { id: 'tr_recklessness',      name: 'Recklessness',         canRecover: true,
-    description: 'Must always make at least one Charge or Dash action each Activation if able to do so.' },
-  { id: 'tr_overconfidence',    name: 'Overconfidence',       canRecover: true,
-    description: 'Can never voluntarily Retreat from melee while it has fewer than 3 BLOOD MARKERS.' },
-  { id: 'tr_battle_hardened',   name: 'Battle Hardened',      canRecover: false,
-    description: 'The ordeal helped this model grow stronger. No negative effect — the model has overcome its trauma.' },
+  // Trench Crusade v1.0.2 Trauma Table (D66) — injuries that persist on the roster.
+  { id: 'tr_severe_nerve_damage', name: 'Severe Nerve Damage (13)', canRecover: false,
+    description: 'All Success Rolls for this model are treated as Risky Success Rolls (no additional penalty if already Risky).' },
+  { id: 'tr_hand_wound',        name: 'Hand Wound (14)',      canRecover: false,
+    description: 'Randomly determine which hand is injured. -1 DICE to attacks with a Melee Weapon held (or jointly held) by that hand.' },
+  { id: 'tr_lost_eye',          name: 'Lost an Eye (15)',     canRecover: false,
+    description: '-1 DICE to Ranged Attacks. A second time: the model is blinded and removed from the Warband Roster. Full Recovery if a Sniper Priest.' },
+  { id: 'tr_chest_wound',       name: 'Chest Wound (16)',     canRecover: false,
+    description: '+1 INJURY DICE to Injury Rolls for attacks that target this model.' },
+  { id: 'tr_insomniac',         name: 'Insomniac (21)',       canRecover: false,
+    description: 'Must always be the first model deployed in any game it takes part in, and loses the INFILTRATOR Keyword if it has it.' },
+  { id: 'tr_head_wound',        name: 'Head Wound (22)',      canRecover: false,
+    description: 'No longer gains Experience Points. Can regain the ability through promotion, though the Battle Scar remains.' },
+  { id: 'tr_shell_shocked',     name: 'Shell-shocked (23)',   canRecover: false,
+    description: 'Roll a D6 the first time this model is deployed in a game. On a 1-2, -1 DICE to rolls for this model for the rest of the game.' },
+  { id: 'tr_dark_memory',       name: 'Dark Memory (24)',     canRecover: false,
+    description: 'Write down the Warband from the game where this was received. -1 DICE to Melee Attacks against models from that Warband.' },
+  { id: 'tr_paranoid',          name: 'Paranoid (25)',        canRecover: false,
+    description: 'Cannot be deployed within 8" of a friendly model. Friendly models can be deployed within 8" of it after it is deployed.' },
+  { id: 'tr_lost_arm',          name: 'Lost Arm (26)',        canRecover: false,
+    description: 'Cannot use Battlekit that requires 2 hands, and can only use one piece of Battlekit that requires 1 hand.' },
+  { id: 'tr_leg_wound',         name: 'Leg Wound (31)',       canRecover: false,
+    description: 'Subtract 2" from Movement. -1 DICE to the Risky Success Roll when taking a Dash ACTION.' },
+  { id: 'tr_expensive_treatment', name: 'Expensive Treatment (32)', canRecover: false,
+    description: 'Before deploying this model, deduct 10 Ducats from the Strongbox (does not count towards Threshold Value).' },
+  { id: 'tr_possessed',         name: 'Possessed (33)',       canRecover: false,
+    description: 'On Activation, if more than 1" from enemies, the first ACTION must be a Dash, and the first 3" must be straight away from its start position. If Down, it stands up and then must move 3" away.' },
+  { id: 'tr_muscle_damage',     name: 'Muscle Damage (34)',   canRecover: false,
+    description: 'Cannot have Battlekit with the HEAVY Keyword. Any it has when injured is lost.' },
+  { id: 'tr_prominent_scar',    name: 'Prominent Scar (66)',  canRecover: false,
+    description: 'Write down the Warband from the game where this was received. +1 DICE to Melee Attacks against models from that Warband. No Battle Scar.' },
 ];
 
 // ============================================================================
